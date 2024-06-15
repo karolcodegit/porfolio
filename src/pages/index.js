@@ -20,16 +20,18 @@ const IndexPage = ({ data }) => {
       <div className="max-w-screen-xl mx-auto">
         <div className="flex flex-col lg:flex-row justify-center items-center md:space-x-14">
           <div className="md:w-1/2 py-10">
-            <Img
-              fluid={data.datoCmsSitemain.picture.fluid}
-              className="h-full object-cover w-lg:rounded-full egg z-50 pr-6 max-lg:hidden"
-              alt={
-                data.datoCmsSitemain.picture.alt
-                  ? data.datoCmsSitemain.picture.alt
-                  : "Obrazek"
-              }
-              loading="eager"
-            />
+            {data && data.datoCmsSitemain && data.datoCmsSitemain.picture ? (
+              <Img
+                fluid={data.datoCmsSitemain.picture.fluid}
+                className="h-full object-cover w-lg:rounded-full egg z-50 pr-6 max-lg:hidden"
+                alt={
+                  data.datoCmsSitemain.picture.alt
+                    ? data.datoCmsSitemain.picture.alt
+                    : "Obrazek"
+                }
+                loading="eager"
+              />
+            ) : null}
           </div>
           <div className="lg:w-1/2 space-y-4 relative flex flex-col justify-between ">
             <div>
@@ -49,7 +51,7 @@ const IndexPage = ({ data }) => {
                 {data.datoCmsSitemain.paragraph}
               </p>
               <p className="xl:text-xl lg:text-lg sm:text-xl text-gray-900 font-light">
-              {data.datoCmsSitemain.paragraph2}
+                {data.datoCmsSitemain.paragraph2}
               </p>
             </div>
 
