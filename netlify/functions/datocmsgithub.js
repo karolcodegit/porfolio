@@ -13,7 +13,7 @@ exports.handler = async function (event, context) {
   const url = `https://api.github.com/repos/${repo}/actions/workflows/${workflow_id}/dispatches`;
 
   const headers = {
-    Authorization: `token ${github_token}`,
+    Authorization: `Bearer ${github_token}`,
     Accept: "application/vnd.github.v3+json",
   };
 
