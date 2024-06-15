@@ -1,16 +1,15 @@
 const axios = require("axios");
 
 exports.handler = async function (event, context) {
-  const workflow_dispatch = {
-    ref: "main", // The branch where your workflow file is
-    inputs: {}, // Any inputs your workflow needs
+  const repository_dispatch = {
+    event_type: "build_and_deploy", // The type of repository_dispatch event
+    client_payload: {} // Any additional data you want to send
   };
 
   const github_token = process.env.TOKEN_GITHUB; // Your GitHub token
   const repo = "karolcodegit/porfolio"; // Your GitHub username and repository
-  const workflow_id = "main.yml"; // The name of your workflow file
 
-  const url = `https://api.github.com/repos/${repo}/actions/workflows/${workflow_id}/dispatches`;
+  const url = `https://api.github.com/repos/${repo}/dispatches`; // Updated URL for repository_dispatch
 
   const headers = {
     Authorization: `Bearer ${github_token}`,
@@ -18,7 +17,7 @@ exports.handler = async function (event, context) {
   };
 
   try {
-    const response = await axios.post(url, workflow_dispatch, {
+    const response = await axios.post(url, repository_dispatch, {
       headers: headers,
     });
     return { statusCode: 200, body: "Workflow dispatched successfully" };
