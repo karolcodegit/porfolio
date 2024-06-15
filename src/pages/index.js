@@ -48,10 +48,14 @@ const IndexPage = ({ data }) => {
               </h2>
 
               <p className="xl:text-xl lg:text-lg sm:text-xl text-gray-900 font-light pb-8">
-                {data.datoCmsSitemain.paragraph}
+                {data && data.datoCmsSitemain
+                  ? data.datoCmsSitemain.paragraph
+                  : null}
               </p>
               <p className="xl:text-xl lg:text-lg sm:text-xl text-gray-900 font-light">
-                {data.datoCmsSitemain.paragraph2}
+                {data && data.datoCmsSitemain
+                  ? data.datoCmsSitemain.paragraph2
+                  : null}
               </p>
             </div>
 
