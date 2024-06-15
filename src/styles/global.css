@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+#___gatsby {
+  overflow-x: hidden;
+  overflow-y: auto;
+  height: 100%;
+}
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: rgba(219, 234, 254, 0.3);;
+  }
+  @media (min-width: 740px){
+    .egg {
+      object-fit: cover;
+      border-top-right-radius: 50%;
+      border-bottom-right-radius: 50%;
+    }
+  }
+
+  
