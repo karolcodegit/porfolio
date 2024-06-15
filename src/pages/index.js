@@ -1,4 +1,4 @@
-import * as React from "react";
+import React from "react";
 import { useSpring, animated } from "react-spring";
 import { graphql } from "gatsby";
 import Img from "gatsby-image";
