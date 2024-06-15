@@ -6,7 +6,7 @@ exports.handler = async function(event, context) {
     inputs: {}  // Any inputs your workflow needs
   };
 
-  const github_token = process.env.GITHUB_TOKEN;  // Your GitHub token
+  const github_token = process.env.TOKEN_GITHUB;  // Your GitHub token
   const repo = 'karolcodegit/porfolio';  // Your GitHub username and repository
   const workflow_id = 'main.yml';  // The name of your workflow file
 
