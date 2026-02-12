@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Mail, MapPin, Send, Check, Loader2 } from "lucide-react";
+import { Mail, MapPin, Send, Check, Loader2, PhoneCall } from "lucide-react";
 import "../styles/contact.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -141,7 +141,19 @@ const Contact: React.FC = () => {
               <div className="contact-info-content">
                 <span className="contact-info-label">Email</span>
                 <a href="mailto:kontakt@karolznojkiewicz.pl" className="contact-info-value">
-                  pomoc@karolznojkiewicz.pl
+                  kontakt@karolznojkiewicz.pl
+                </a>
+              </div>
+            </div>
+
+            <div className="contact-info-item">
+              <div className="contact-info-icon">
+                <PhoneCall size={24} />
+              </div>
+              <div className="contact-info-content">
+                <span className="contact-info-label">Telefon</span>
+                <a href="tel:+48534814344" className="contact-info-value">
+                  534814344
                 </a>
               </div>
             </div>
@@ -156,6 +168,7 @@ const Contact: React.FC = () => {
                 <span className="contact-info-value">Almere, Holandia</span>
               </div>
             </div>
+            
 
             <div className="contact-decoration">
               <div className="contact-blob" />
