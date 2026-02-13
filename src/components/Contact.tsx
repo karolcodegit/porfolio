@@ -170,9 +170,9 @@ const Contact: React.FC = () => {
             </div>
             
 
-            <div className="contact-decoration">
+            
               <div className="contact-blob" />
-            </div>
+  
           </div>
 
           {/* Contact Form */}
