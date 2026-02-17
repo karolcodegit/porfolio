@@ -157,12 +157,12 @@
   background: var(--color-primary);
   color: var(--color-white);
   border-radius: var(--radius-lg);
-  transition: all 0.4s var(--ease-expo-out);
+  transition: all 1s var(--ease-expo-out);
   box-shadow: 0 4px 20px rgba(45, 45, 45, 0.2);
 }
 
 .hero-cta:hover {
-  background: var(--color-black);
+  background: var(--color-light-gray);
   transform: translateY(-3px) scale(1.02);
   box-shadow: 0 10px 40px rgba(45, 45, 45, 0.3);
 }
