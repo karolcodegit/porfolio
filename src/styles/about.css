@@ -83,7 +83,7 @@
   margin-bottom: var(--space-4);
 }
 
-..about-text {
+.about-text {
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
