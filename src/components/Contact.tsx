@@ -313,7 +313,7 @@ const Contact: React.FC = () => {
               <div className="contact-info-content">
                 <span className="contact-info-label">Telefon</span>
                 <a href="tel:+48534814344" className="contact-info-value">
-                  534814344
+                  +48 534814344
                 </a>
               </div>
             </div>

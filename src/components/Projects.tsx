@@ -2,7 +2,9 @@ import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ExternalLink, ArrowUpRight } from "lucide-react";
-import ceeaImage from '../images/ceeaPoznan.png'
+import ceeaImage from '../images/ceeaPoznan.pl.jpeg'
+import ceeaAdminImage from '../images/admin-logowanie.png'
+import ceeaUserImage from '../images/uzytkownik-logowanie.jpeg'
 import "../styles/projects.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -28,6 +30,29 @@ const projects: Project[] = [
     link: "https://ceea.org.pl/",
     featured: true,
   },
+  // Panel admina
+{
+  id: "ceea-admin",
+  title: "CEEA Panel Administratora",
+  description:
+    "Bezpieczny panel admina z logowaniem TOTP (Microsoft Authenticator). Zarządzanie kursami, materiałami, uczestnikami. Synchronizacja z Airtable.",
+  image: ceeaAdminImage,
+  tags: ["Node.js", "Express", "TOTP", "Supabase"],
+  link: "https://panel.ceea.org.pl/admin",
+  featured: false,
+},
+
+// Panel użytkownika
+{
+  id: "ceea-user",
+  title: "CEEA Panel Uczestnika",
+  description:
+    "Panel dla uczestników kursów z dostępem do materiałów przez magic link. Logowanie bez hasła, lista kursów i materiałów edukacyjnych.",
+  image: ceeaUserImage,
+  tags: ["Node.js", "Express", "Magic Link", "Supabase", "EJS"],
+  link: "https://panel.ceea.org.pl/",
+  featured: false,
+},
 ];
 
 const Projects: React.FC = () => {
