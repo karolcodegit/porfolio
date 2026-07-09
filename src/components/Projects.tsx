@@ -38,7 +38,7 @@ const projects: Project[] = [
     "Bezpieczny panel admina z logowaniem TOTP (Microsoft Authenticator). Zarządzanie kursami, materiałami, uczestnikami. Synchronizacja z Airtable.",
   image: ceeaAdminImage,
   tags: ["Node.js", "Express", "TOTP", "Supabase"],
-  link: "https://panel.ceea.org.pl/admin",
+  link: "https://panel.ceea.org.pl/ceea-poznan-admin",
   featured: false,
 },
 
