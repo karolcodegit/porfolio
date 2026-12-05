@@ -29,12 +29,47 @@ html {
   color-scheme: dark;
 }
 
+html.has-smooth-scroll {
+  scroll-behavior: auto;
+}
+
+html.has-smooth-scroll,
+html.has-smooth-scroll body {
+  height: auto;
+}
+
 body {
   margin: 0;
   color: var(--fg);
   background: var(--bg);
   font-family: var(--body);
   overflow-x: hidden;
+}
+
+.word-reveal-word {
+  display: inline-block;
+  will-change: transform, filter, opacity;
+}
+
+.section-morph-veil {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  opacity: 0;
+  background:
+    radial-gradient(
+      ellipse 55% 45% at var(--morph-x, 50%) var(--morph-y, 50%),
+      rgb(232 214 180 / 0.22),
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 40% 35% at calc(var(--morph-x, 50%) + 20%) 30%,
+      rgb(142 180 200 / 0.14),
+      transparent 55%
+    );
+  transform: scale(var(--morph-scale, 1));
+  mix-blend-mode: screen;
 }
 
 a {
@@ -207,6 +242,34 @@ textarea {
   transform-origin: center 60%;
 }
 
+.portrait-plane--masked {
+  --mask-size: 18%;
+  --mask-soft: 28%;
+  -webkit-mask-image: radial-gradient(
+    ellipse var(--mask-size) var(--mask-soft) at 50% 42%,
+    #000 20%,
+    transparent 70%
+  );
+  mask-image: radial-gradient(
+    ellipse var(--mask-size) var(--mask-soft) at 50% 42%,
+    #000 20%,
+    transparent 70%
+  );
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+.portrait-silhouette {
+  position: absolute;
+  inset: 0;
+  background: #050505;
+  mix-blend-mode: multiply;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
 .portrait-plane img,
 .portrait-glb-slot {
   width: 100%;
@@ -307,7 +370,11 @@ textarea {
 .story-bg {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at 30% 40%, #14110e 0%, #050505 60%);
+  background: radial-gradient(
+    ellipse at var(--story-x, 30%) var(--story-y, 40%),
+    var(--story-tint, #14110e) 0%,
+    #050505 60%
+  );
 }
 
 .story-kicker {
@@ -400,7 +467,8 @@ textarea {
   max-width: 16ch;
 }
 
-.journey-intro h2 span {
+.journey-intro h2 span,
+.journey-subtitle {
   display: block;
   margin-top: 0.25em;
   color: var(--muted);
