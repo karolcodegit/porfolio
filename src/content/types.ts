@@ -37,7 +37,10 @@ export type Content = {
     langAria: string;
   };
   hero: {
+    name: string;
     headline: string;
+    /** Orbiting identity keywords in the hero sequence. */
+    keywords: string[];
     roles: string[];
     scroll: string;
     scrollAria: string;

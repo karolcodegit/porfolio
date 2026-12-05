@@ -4,7 +4,8 @@ import { useEffect, useRef } from "react";
 import type { Content } from "../content";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 import { PortraitScene } from "./PortraitScene";
-import { WordReveal } from "./WordReveal";
+import { ConstellationCanvas } from "./hero/ConstellationCanvas";
+import { OrbitKeywords } from "./hero/OrbitKeywords";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -12,82 +13,90 @@ type Props = {
   content: Content;
 };
 
+/**
+ * Cinematic hero sequence (0–100% scrub):
+ * eyes → face → kinetic name → orbit keywords → constellation → project cards.
+ */
 export function Hero({ content }: Props) {
-  const ref = useRef<HTMLElement>(null);
-  const copyRef = useRef<HTMLDivElement>(null);
-  const rolesRef = useRef<HTMLUListElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const progressRef = useRef(0);
+  const nameRef = useRef<HTMLHeadingElement>(null);
   const cueRef = useRef<HTMLAnchorElement>(null);
+  const cardsRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const t = content.hero;
+  const projects = content.projects.items;
 
   useEffect(() => {
-    const section = ref.current;
-    const copy = copyRef.current;
-    const roles = rolesRef.current;
+    const section = sectionRef.current;
+    if (!section || reduced) return;
+
+    const name = nameRef.current;
     const cue = cueRef.current;
-    if (!section || !copy || reduced) return;
+    const letters = name
+      ? Array.from(name.querySelectorAll<HTMLElement>("[data-letter]"))
+      : [];
 
-    const roleItems = roles?.querySelectorAll("li") ?? [];
-
-    gsap.set(roleItems, {
+    gsap.set(letters, {
       opacity: 0,
-      filter: "blur(10px)",
-      scale: 0.94,
+      filter: "blur(16px)",
+      yPercent: 40,
+      rotateX: 55,
+      scale: 0.85,
+      transformOrigin: "50% 100%",
     });
-    if (cue) gsap.set(cue, { opacity: 0.35 });
+    if (cue) gsap.set(cue, { opacity: 0.4 });
 
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: section,
         start: "top top",
-        end: "bottom top",
-        scrub: 0.65,
+        end: "bottom bottom",
+        scrub: 0.55,
+        onUpdate: (self) => {
+          progressRef.current = self.progress;
+        },
       },
     });
 
-    tl.to(
-      copy,
-      {
-        yPercent: -14,
-        opacity: 0,
-        filter: "blur(8px)",
-        scale: 0.96,
-        ease: "none",
-        duration: 1,
-      },
-      0.35,
-    );
-
-    if (roleItems.length) {
+    // 40%: kinetic name (letters) — positioned at progress ~0.32–0.48
+    if (letters.length) {
       tl.to(
-        roleItems,
+        letters,
         {
           opacity: 1,
           filter: "blur(0px)",
+          yPercent: 0,
+          rotateX: 0,
           scale: 1,
-          stagger: 0.08,
+          stagger: 0.028,
           ease: "none",
-          duration: 0.35,
+          duration: 0.14,
         },
-        0.08,
+        0.32,
       );
+      // Soft dissolve as constellation takes over
       tl.to(
-        roleItems,
+        letters,
         {
           opacity: 0,
-          filter: "blur(6px)",
-          y: -20,
-          stagger: 0.04,
+          filter: "blur(10px)",
+          yPercent: -18,
+          scale: 0.96,
+          stagger: 0.012,
           ease: "none",
-          duration: 0.3,
+          duration: 0.12,
         },
-        0.55,
+        0.74,
       );
     }
 
     if (cue) {
-      tl.to(cue, { opacity: 0, y: -12, ease: "none", duration: 0.25 }, 0.2);
+      tl.to(cue, { opacity: 0, y: -16, ease: "none", duration: 0.1 }, 0.18);
     }
+
+    // Refresh after layout
+    requestAnimationFrame(() => ScrollTrigger.refresh());
 
     return () => {
       tl.scrollTrigger?.kill();
@@ -95,31 +104,86 @@ export function Hero({ content }: Props) {
     };
   }, [reduced, content.locale]);
 
-  return (
-    <section className="hero" id="start" ref={ref}>
-      <div className="hero-stage">
-        <PortraitScene alt={t.portraitAlt} triggerRef={ref} />
+  // Drive HTML card opacity from constellation callback + progress
+  useEffect(() => {
+    if (reduced) return;
+    const cards = cardsRef.current;
+    if (!cards) return;
+    let raf = 0;
+    const tick = () => {
+      const p = progressRef.current;
+      const show = smoothstep(0.86, 0.98, p);
+      cards.style.opacity = String(show);
+      cards.style.transform = `translate3d(0, ${(1 - show) * 28}px, 0)`;
+      cards.style.pointerEvents = show > 0.6 ? "auto" : "none";
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [reduced]);
 
-        <div className="hero-copy" ref={copyRef}>
-          {reduced ? (
-            <h1 className="hero-headline">{t.headline}</h1>
-          ) : (
-            <WordReveal
-              as="h1"
-              className="hero-headline"
-              text={t.headline}
-              scrub={0.5}
-              triggerRef={ref}
-              start="top top"
-              end="35% top"
-              stagger={0.05}
-            />
-          )}
-          <ul className="hero-roles" ref={rolesRef}>
-            {t.roles.map((role) => (
-              <li key={role}>{role}</li>
+  if (reduced) {
+    return (
+      <section className="hero hero--reduced" id="start" ref={sectionRef}>
+        <div className="hero-stage">
+          <PortraitScene
+            alt={t.portraitAlt}
+            progressRef={progressRef}
+            reducedOverride
+          />
+          <div className="hero-copy">
+            <h1 className="hero-name">{t.name}</h1>
+            <p className="hero-headline-static">{t.headline}</p>
+            <OrbitKeywords keywords={t.keywords} progressRef={progressRef} reduced />
+          </div>
+          <div className="hero-cards is-static">
+            {projects.map((project) => (
+              <a
+                key={project.number}
+                className="hero-card"
+                href="#work"
+              >
+                <span>{project.number}</span>
+                <strong>{project.title}</strong>
+                <em>{project.type}</em>
+              </a>
             ))}
-          </ul>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section className="hero hero--sequence" id="start" ref={sectionRef}>
+      <div className="hero-stage">
+        <PortraitScene alt={t.portraitAlt} progressRef={progressRef} />
+        <ConstellationCanvas progressRef={progressRef} projects={projects} />
+
+        <OrbitKeywords keywords={t.keywords} progressRef={progressRef} />
+
+        <h1 className="hero-name" ref={nameRef} aria-label={t.name}>
+          {t.name.split("").map((ch, i) =>
+            ch === " " ? (
+              <span key={`sp-${i}`} className="hero-name-space">
+                {" "}
+              </span>
+            ) : (
+              <span key={`l-${i}`} data-letter className="hero-name-letter">
+                {ch}
+              </span>
+            ),
+          )}
+        </h1>
+
+        <div className="hero-cards" ref={cardsRef}>
+          {projects.map((project) => (
+            <a key={project.number} className="hero-card" href="#work">
+              <span>{project.number}</span>
+              <strong>{project.title}</strong>
+              <em>{project.type}</em>
+            </a>
+          ))}
         </div>
 
         <a
@@ -134,4 +198,9 @@ export function Hero({ content }: Props) {
       </div>
     </section>
   );
+}
+
+function smoothstep(edge0: number, edge1: number, x: number) {
+  const t = Math.min(1, Math.max(0, (x - edge0) / (edge1 - edge0)));
+  return t * t * (3 - 2 * t);
 }

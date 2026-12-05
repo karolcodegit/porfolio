@@ -1,93 +1,84 @@
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useRef, type MutableRefObject } from "react";
 import { SCENE } from "../content";
 import { useReducedMotion } from "../hooks/useReducedMotion";
-import { AmbientField } from "./AmbientField";
-
-gsap.registerPlugin(ScrollTrigger);
 
 type Props = {
   alt: string;
-  /** Hero section element used as ScrollTrigger trigger. */
-  triggerRef: RefObject<HTMLElement | null>;
-  onRevealProgress?: (progress: number) => void;
+  /** Shared 0–1 hero sequence progress (written by Hero ScrollTrigger). */
+  progressRef: MutableRefObject<number>;
+  reducedOverride?: boolean;
 };
 
 /**
- * Silhouette → masked light reveal driven by GSAP ScrollTrigger.
- * When SCENE.useGlb is true, mount an R3F canvas in `.portrait-glb-slot`.
+ * Monochrome portrait with eyes→face mask driven by hero progress.
+ * CSS vars + opacity only (GPU-friendly). GLB slot via SCENE.useGlb.
  */
-export function PortraitScene({ alt, triggerRef, onRevealProgress }: Props) {
-  const reduced = useReducedMotion();
+export function PortraitScene({ alt, progressRef, reducedOverride }: Props) {
+  const reducedHook = useReducedMotion();
+  const reduced = reducedOverride ?? reducedHook;
   const planeRef = useRef<HTMLDivElement>(null);
   const glowRef = useRef<HTMLDivElement>(null);
   const silhouetteRef = useRef<HTMLDivElement>(null);
-  const [reveal, setReveal] = useState(0);
+  const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const trigger = triggerRef.current;
+    if (reduced) return;
     const plane = planeRef.current;
     const glow = glowRef.current;
     const silhouette = silhouetteRef.current;
-    if (!trigger || !plane || reduced) return;
+    const root = rootRef.current;
+    if (!plane || !root) return;
 
-    // Initial: near-black silhouette, tight mask, soft blur
-    gsap.set(plane, {
-      filter: "brightness(0.08) contrast(1.15) saturate(0.2) blur(6px)",
-      scale: 1.12,
-      yPercent: 8,
-      "--mask-size": "18%",
-      "--mask-soft": "28%",
-    });
-    if (glow) gsap.set(glow, { opacity: 0.04, scale: 0.7 });
-    if (silhouette) gsap.set(silhouette, { opacity: 0.85 });
+    let raf = 0;
+    let last = -1;
 
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger,
-        start: "top top",
-        end: "bottom top",
-        scrub: 0.65,
-        onUpdate: (self) => {
-          const p = self.progress;
-          setReveal(p);
-          onRevealProgress?.(p);
-        },
-      },
-    });
+    const apply = (p: number) => {
+      // 0% eyes only → 20% face → hold → 80% dissolve
+      const face = smoothstep(0, 0.22, p);
+      const dissolve = smoothstep(0.72, 0.88, p);
 
-    tl.to(
-      plane,
-      {
-        filter: "brightness(1) contrast(1.05) saturate(0.9) blur(0px)",
-        scale: 1,
-        yPercent: 0,
-        "--mask-size": "130%",
-        "--mask-soft": "95%",
-        ease: "none",
-        duration: 1,
-      },
-      0,
-    );
+      const maskW = lerp(7, 125, face);
+      const maskH = lerp(5, 100, face);
+      const maskY = lerp(36, 44, face);
+      const brightness = lerp(0.55, 1.02, face);
+      const contrast = lerp(1.25, 1.05, face);
+      const saturate = lerp(0.05, 0.35, face); // stay monochromatic
+      const blur = lerp(2.5, 0, face) + dissolve * 10;
+      const scale = lerp(1.14, 1, face) + dissolve * 0.08;
+      const opacity = 1 - dissolve;
 
-    if (glow) {
-      tl.to(
-        glow,
-        { opacity: 0.55, scale: 1.15, ease: "none", duration: 1 },
-        0,
-      );
-    }
+      plane.style.setProperty("--mask-w", `${maskW}%`);
+      plane.style.setProperty("--mask-h", `${maskH}%`);
+      plane.style.setProperty("--mask-y", `${maskY}%`);
+      plane.style.filter = `brightness(${brightness}) contrast(${contrast}) saturate(${saturate}) blur(${blur}px)`;
+      plane.style.opacity = String(opacity);
+      plane.style.transform = `translate3d(0, ${lerp(4, 0, face)}%, 0) scale(${scale})`;
 
-    if (silhouette) {
-      tl.to(silhouette, { opacity: 0, ease: "none", duration: 0.55 }, 0);
-    }
-
-    return () => {
-      tl.scrollTrigger?.kill();
-      tl.kill();
+      if (glow) {
+        glow.style.opacity = String(lerp(0.04, 0.45, face) * (1 - dissolve));
+        glow.style.transform = `scale(${lerp(0.55, 1.1, face)})`;
+      }
+      if (silhouette) {
+        silhouette.style.opacity = String(lerp(0.75, 0, face * 1.2));
+      }
     };
-  }, [triggerRef, reduced, onRevealProgress]);
+
+    // Initial eyes-only
+    apply(0);
+
+    const tick = () => {
+      const p = progressRef.current;
+      const quantized = Math.round(p * 240) / 240;
+      if (quantized !== last) {
+        last = quantized;
+        apply(p);
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+
+    return () => cancelAnimationFrame(raf);
+  }, [progressRef, reduced]);
 
   if (reduced) {
     return (
@@ -98,8 +89,7 @@ export function PortraitScene({ alt, triggerRef, onRevealProgress }: Props) {
   }
 
   return (
-    <div className="portrait-scene">
-      <AmbientField reveal={reveal} />
+    <div className="portrait-scene" ref={rootRef}>
       <div ref={glowRef} className="portrait-glow" aria-hidden="true" />
       <div ref={planeRef} className="portrait-plane portrait-plane--masked">
         <PortraitMedia alt={alt} />
@@ -135,4 +125,13 @@ function PortraitMedia({ alt }: { alt: string }) {
       fetchPriority="high"
     />
   );
+}
+
+function lerp(a: number, b: number, t: number) {
+  return a + (b - a) * t;
+}
+
+function smoothstep(edge0: number, edge1: number, x: number) {
+  const t = Math.min(1, Math.max(0, (x - edge0) / (edge1 - edge0)));
+  return t * t * (3 - 2 * t);
 }

@@ -18,7 +18,15 @@ export const en: Content = {
     langAria: "Przełącz na polski",
   },
   hero: {
+    name: "Karol Znojkiewicz",
     headline: "Building education, technology and experiences.",
+    keywords: [
+      "Developer",
+      "Founder",
+      "Designer",
+      "Educator",
+      "AI Builder",
+    ],
     roles: [
       "Founder of CEEA.",
       "Developer.",
