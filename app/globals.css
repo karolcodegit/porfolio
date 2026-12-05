@@ -225,7 +225,8 @@ textarea {
   position: sticky;
   top: 0;
   height: 100svh;
-  overflow: hidden;
+  /* visible: don’t flat-crop hair under the top bar */
+  overflow: visible;
   display: grid;
   grid-template-columns:
     minmax(0, 1fr) minmax(300px, min(52vw, 560px)) minmax(0, 0.85fr);
@@ -302,13 +303,13 @@ textarea {
 .portrait-plane {
   position: relative;
   z-index: 2;
-  /* ~3/4 viewport, capped so stage top padding doesn't clip hair */
-  height: min(75svh, calc(100svh - 5rem));
+  /* ~3/4 viewport with extra top headroom for hair crown */
+  height: min(75svh, calc(100svh - 5.5rem));
   width: auto;
-  max-width: min(100%, calc(min(75svh, 100svh - 5rem) * 0.8));
+  max-width: min(100%, calc(min(75svh, 100svh - 5.5rem) * 0.8));
   aspect-ratio: 4 / 5;
-  overflow: hidden;
-  border-radius: 2px;
+  overflow: visible;
+  border-radius: 0;
   transform-origin: center 38%;
   will-change: transform, filter, opacity;
   margin-inline: auto;
@@ -318,18 +319,23 @@ textarea {
   --mask-w: 7%;
   --mask-h: 5%;
   --mask-y: 36%;
+  /* Soft edge stays outside the silhouette so hair isn’t flat-cropped */
   -webkit-mask-image: radial-gradient(
     ellipse var(--mask-w) var(--mask-h) at 50% var(--mask-y),
-    #000 10%,
-    transparent 72%
+    #000 0%,
+    #000 58%,
+    transparent 78%
   );
   mask-image: radial-gradient(
     ellipse var(--mask-w) var(--mask-h) at 50% var(--mask-y),
-    #000 10%,
-    transparent 72%
+    #000 0%,
+    #000 58%,
+    transparent 78%
   );
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
   -webkit-mask-position: center;
   mask-position: center;
 }
@@ -347,8 +353,9 @@ textarea {
 .portrait-glb-slot {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 18%;
+  /* contain + top: full crown visible, no cover-crop */
+  object-fit: contain;
+  object-position: center center;
   display: block;
   filter: grayscale(1);
 }
