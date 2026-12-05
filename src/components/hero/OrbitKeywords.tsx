@@ -49,7 +49,8 @@ export function OrbitKeywords({ keywords, progressRef, reduced }: Props) {
           const x = Math.cos(angle) * rx;
           const y = Math.sin(angle) * ry;
           el.style.opacity = String(visibility);
-          el.style.transform = `translate3d(${x}vmin, ${y}vmin, 0) scale(${0.92 + appear * 0.08})`;
+          // Origin is head center; keep each label centered on its orbit point
+          el.style.transform = `translate(-50%, -50%) translate3d(${x}vmin, ${y}vmin, 0) scale(${0.92 + appear * 0.08})`;
           el.style.filter = `blur(${blurPx}px)`;
         });
       }
