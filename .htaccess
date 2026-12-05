@@ -1,6 +1,15 @@
 RewriteEngine On
-RewriteCond %{HTTPS} !=on 
+
+# Force HTTPS
+RewriteCond %{HTTPS} !=on
 RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Canonical host without www
+RewriteCond %{HTTP_HOST} ^www\.karolznojkiewicz\.pl$ [NC]
+RewriteRule ^(.*)$ https://karolznojkiewicz.pl/$1 [L,R=301]
+
+# Legacy contact route
+RewriteRule ^kontakt/?$ /#kontakt [R=301,L,NE]
 
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
