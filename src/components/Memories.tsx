@@ -47,13 +47,16 @@ export function Memories({ content }: Props) {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: scene,
-          start: "top 78%",
-          end: "bottom 28%",
-          scrub: 0.55,
+          pin: true,
+          scrub: 0.45,
+          start: "top top",
+          end: "+=120vh",
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
         },
       });
 
-      // Reveal 0–20%
+      // Reveal → long readable hold while pinned
       tl.to(veil, { opacity: 1, scale: 1, ease: "none", duration: REVEAL_END }, 0);
       tl.to(
         whisper,

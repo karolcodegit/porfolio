@@ -16,16 +16,21 @@ import {
 
 gsap.registerPlugin(ScrollTrigger);
 
+/** Scroll distance (vh) pinned per key thought — deliberate reading pause. */
+const VH_PER_THOUGHT_DESKTOP = 135;
+const VH_PER_THOUGHT_MOBILE = 115;
+
 type Props = {
   content: Content;
 };
 
 /**
- * Animated first-person thoughts — Reveal → Reading → Exit per line.
- * Blur only on entrance; reading window stays fully sharp.
+ * Pinned thought stream — one key line at a time.
+ * Reveal → long Reading (blur=0) → Exit; ~100–150vh per message.
  */
 export function Thoughts({ content }: Props) {
   const ref = useRef<HTMLElement>(null);
+  const pinRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const velocity = useScrollVelocity();
@@ -35,12 +40,14 @@ export function Thoughts({ content }: Props) {
 
   useEffect(() => {
     const section = ref.current;
+    const pin = pinRef.current;
     const stage = stageRef.current;
-    if (!section || !stage || reduced) return;
+    if (!section || !pin || !stage || reduced) return;
 
     const nodes = Array.from(
       stage.querySelectorAll<HTMLElement>("[data-thought]"),
     );
+    if (!nodes.length) return;
 
     nodes.forEach((node, i) => {
       gsap.set(node, {
@@ -50,23 +57,28 @@ export function Thoughts({ content }: Props) {
       });
     });
 
+    const mobile = window.matchMedia("(max-width: 800px)").matches;
+    const vhEach = mobile ? VH_PER_THOUGHT_MOBILE : VH_PER_THOUGHT_DESKTOP;
+
     const tl = gsap.timeline({
       scrollTrigger: {
-        trigger: section,
+        trigger: pin,
+        pin: true,
+        scrub: 0.45,
         start: "top top",
-        end: "bottom bottom",
-        scrub: 0.55,
+        end: () => `+=${nodes.length * vhEach}vh`,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
       },
     });
 
-    const slice = 1 / Math.max(nodes.length, 1);
+    const slice = 1 / nodes.length;
     nodes.forEach((node, index) => {
       const enter = index * slice;
       const revealAt = enter + slice * REVEAL_END;
       const readingAt = enter + slice * READING_END;
       const leave = enter + slice;
 
-      // Reveal 0–20% of this thought’s window
       tl.to(
         node,
         {
@@ -78,13 +90,9 @@ export function Thoughts({ content }: Props) {
         },
         enter,
       );
-      tl.set(
-        node,
-        { ...TEXT_CLEAR, xPercent: 0, yPercent: 0 },
-        revealAt,
-      );
+      tl.set(node, { ...TEXT_CLEAR, xPercent: 0, yPercent: 0 }, revealAt);
 
-      // Reading 20–80%: hold sharp (explicit tween keeps scrub stable)
+      // Long readable hold while section stays pinned
       tl.to(
         node,
         {
@@ -97,12 +105,11 @@ export function Thoughts({ content }: Props) {
         revealAt,
       );
 
-      // Exit 80–100%: fade only — no blur
       tl.to(
         node,
         {
           ...TEXT_EXIT,
-          yPercent: -10,
+          yPercent: -8,
           ease: "none",
           duration: leave - readingAt,
         },
@@ -112,14 +119,18 @@ export function Thoughts({ content }: Props) {
 
     let raf = 0;
     const drift = () => {
-      const boost = Math.min(velocityRef.current / 20, 1.5);
+      const boost = Math.min(velocityRef.current / 20, 1.2);
       stage.style.setProperty("--thought-drift", String(boost));
       raf = requestAnimationFrame(drift);
     };
     raf = requestAnimationFrame(drift);
 
+    const onResize = () => ScrollTrigger.refresh();
+    window.addEventListener("resize", onResize);
+
     return () => {
       cancelAnimationFrame(raf);
+      window.removeEventListener("resize", onResize);
       tl.scrollTrigger?.kill();
       tl.kill();
     };
@@ -127,7 +138,7 @@ export function Thoughts({ content }: Props) {
 
   return (
     <section className="scene scene-thoughts" id="thoughts" ref={ref}>
-      <div className="scene-thoughts-sticky">
+      <div className="scene-thoughts-pin" ref={pinRef}>
         <div className="scene-thoughts-stage" ref={stageRef}>
           {items.map((thought, i) => (
             <p

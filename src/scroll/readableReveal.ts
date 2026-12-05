@@ -3,8 +3,9 @@
  * Reveal 0–20% · Reading 20–80% · Exit 80–100%
  * Blur only during entrance; reading/exit stay at blur(0).
  */
-export const REVEAL_END = 0.2;
-export const READING_END = 0.8;
+/** Slightly shorter reveal, longer reading hold for pinned beats. */
+export const REVEAL_END = 0.15;
+export const READING_END = 0.85;
 
 export const TEXT_HIDDEN = {
   opacity: 0,

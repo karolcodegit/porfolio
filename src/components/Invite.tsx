@@ -28,12 +28,12 @@ export function Invite({ content }: Props) {
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: panel,
-        start: "top 90%",
-        end: "top 40%",
-        scrub: 0.5,
+        start: "top 85%",
+        end: "+=120vh",
+        scrub: 0.45,
       },
     });
-    // Reveal 0–20%, then hold fully readable (no exit blur)
+    // Reveal → long readable hold (no exit blur)
     tl.to(
       panel,
       {
@@ -42,11 +42,11 @@ export function Invite({ content }: Props) {
         y: 0,
         scale: 1,
         ease: "none",
-        duration: 0.2,
+        duration: 0.15,
       },
       0,
     );
-    tl.set(panel, { opacity: 1, filter: "blur(0px)", y: 0, scale: 1 }, 0.2);
+    tl.set(panel, { opacity: 1, filter: "blur(0px)", y: 0, scale: 1 }, 0.15);
     tl.to(
       panel,
       {
@@ -55,9 +55,9 @@ export function Invite({ content }: Props) {
         y: 0,
         scale: 1,
         ease: "none",
-        duration: 0.8,
+        duration: 0.85,
       },
-      0.2,
+      0.15,
     );
 
     return () => {
@@ -89,9 +89,9 @@ export function Invite({ content }: Props) {
           className="invite-statement"
           text={t.statement}
           triggerRef={sectionRef}
-          scrub={0.5}
-          start="top 88%"
-          end="top 35%"
+          scrub={0.45}
+          start="top 80%"
+          end="+=130vh"
           stagger={0.03}
           exit={false}
         />

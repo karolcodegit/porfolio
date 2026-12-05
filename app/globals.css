@@ -593,13 +593,11 @@ textarea {
 
 .scene-thoughts {
   position: relative;
-  /* Extra scroll so each thought’s reading window (~60%) lasts ~1.5–2s */
-  height: 420svh;
+  /* Pin spacing is added by GSAP ScrollTrigger (~115–135vh per thought) */
 }
 
-.scene-thoughts-sticky {
-  position: sticky;
-  top: 0;
+.scene-thoughts-pin {
+  position: relative;
   height: 100svh;
   display: grid;
   place-items: center;
@@ -647,7 +645,7 @@ textarea {
   padding: 6rem 0;
 }
 
-.scene-thoughts:has(.thought.is-static) .scene-thoughts-sticky {
+.scene-thoughts:has(.thought.is-static) .scene-thoughts-pin {
   position: relative;
   height: auto;
   display: block;
@@ -658,10 +656,11 @@ textarea {
 
 .scene-quote {
   position: relative;
-  min-height: 110svh;
+  min-height: 100svh;
   display: grid;
   place-items: center;
   padding: 4rem 1.25rem;
+  box-sizing: border-box;
 }
 
 .living-quote {

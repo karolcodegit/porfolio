@@ -14,12 +14,14 @@ import {
 
 gsap.registerPlugin(ScrollTrigger);
 
+const PIN_VH = 130;
+
 type Props = {
   content: Content;
 };
 
 /**
- * Dynamic quote — sharp through the reading window; blur only on entrance.
+ * Pinned living quote — stop and read; blur only on entrance.
  */
 export function LivingQuote({ content }: Props) {
   const ref = useRef<HTMLElement>(null);
@@ -38,11 +40,13 @@ export function LivingQuote({ content }: Props) {
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: section,
-        start: "top 75%",
-        end: "bottom 25%",
-        scrub: 0.5,
+        pin: true,
+        scrub: 0.45,
+        start: "top top",
+        end: () => `+=${PIN_VH * Math.max(quotes.length, 1)}vh`,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
         onUpdate: (self) => {
-          // Advance quote index only while fully readable
           const p = self.progress;
           if (p < REVEAL_END) return;
           const reading = Math.min(
@@ -58,22 +62,17 @@ export function LivingQuote({ content }: Props) {
       },
     });
 
-    tl.to(
-      line,
-      { ...TEXT_CLEAR, ease: "none", duration: REVEAL_END },
-      0,
-    );
+    tl.to(line, { ...TEXT_CLEAR, ease: "none", duration: REVEAL_END }, 0);
     tl.set(line, { ...TEXT_CLEAR }, REVEAL_END);
     tl.to(
       line,
       { ...TEXT_CLEAR, ease: "none", duration: READING_END - REVEAL_END },
       REVEAL_END,
     );
-    // Soft exit without blur
     tl.to(
       line,
       {
-        opacity: 0.55,
+        opacity: 0.65,
         filter: "blur(0px)",
         scale: 1,
         ease: "none",
