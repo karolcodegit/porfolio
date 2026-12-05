@@ -226,7 +226,8 @@ textarea {
   position: sticky;
   top: 0;
   height: 100svh;
-  overflow: hidden;
+  /* visible: don’t flat-crop hair under the top bar */
+  overflow: visible;
   display: grid;
   grid-template-columns:
     minmax(0, 1fr) minmax(300px, min(52vw, 560px)) minmax(0, 0.85fr);
@@ -234,7 +235,7 @@ textarea {
   column-gap: clamp(1rem, 3vw, 2.75rem);
   align-items: end;
   /* Less top inset — black bar was covering hair crown */
-  padding: 2rem clamp(1.25rem, 4.5vw, 3.75rem) 1.75rem;
+  padding: 1.65rem clamp(1.25rem, 4.5vw, 3.75rem) 1.75rem;
   box-sizing: border-box;
 }
 
@@ -250,8 +251,8 @@ textarea {
   position: absolute;
   left: 50%;
   top: 50%;
-  /* Nudge down a few px so crown clears the top bar */
-  transform: translate(-50%, calc(-50% + 14px));
+  /* Nudge down so crown clears the top bar */
+  transform: translate(-50%, calc(-50% + 22px));
   grid-column: 1 / -1;
   grid-row: 1 / -1;
   z-index: 2;
