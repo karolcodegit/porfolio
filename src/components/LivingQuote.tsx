@@ -5,7 +5,13 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef, useState } from "react";
 import type { Content } from "../content";
 import { useReducedMotion } from "../hooks/useReducedMotion";
-import { REVEAL_END, TEXT_CLEAR, TEXT_HIDDEN } from "../scroll/readableReveal";
+import {
+  READING_END,
+  REVEAL_END,
+  TEXT_CLEAR,
+  TEXT_EXIT,
+  TEXT_HIDDEN,
+} from "../scroll/readableReveal";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -44,10 +50,10 @@ export function LivingQuote({ content }: Props) {
         invalidateOnRefresh: true,
         onUpdate: (self) => {
           const p = self.progress;
-          if (p < REVEAL_END) return;
+          if (p < REVEAL_END || p >= READING_END) return;
           const reading = Math.min(
             1,
-            Math.max(0, (p - REVEAL_END) / (1 - REVEAL_END)),
+            Math.max(0, (p - REVEAL_END) / (READING_END - REVEAL_END)),
           );
           const next = Math.min(
             quotes.length - 1,
@@ -58,12 +64,19 @@ export function LivingQuote({ content }: Props) {
       },
     });
 
+    // Timeline spans 0–1 so scrub maps 1:1 to scroll progress
     tl.to(line, { ...TEXT_CLEAR, ease: "none", duration: REVEAL_END }, 0);
     tl.set(line, { ...TEXT_CLEAR }, REVEAL_END);
     tl.to(
       line,
-      { ...TEXT_CLEAR, ease: "none", duration: 1 - REVEAL_END },
+      { ...TEXT_CLEAR, ease: "none", duration: READING_END - REVEAL_END },
       REVEAL_END,
+    );
+    // Exit before Memories — no overlap with next scene
+    tl.to(
+      line,
+      { ...TEXT_EXIT, ease: "none", duration: 1 - READING_END },
+      READING_END,
     );
 
     return () => {

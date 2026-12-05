@@ -15,10 +15,9 @@ type Props = {
 };
 
 /**
- * Cinematic opening where Karol appears — then hands the visitor his mind.
- * Composition: portrait is the hero (clear, lower); name lives in a dedicated
- * left / below area — never over the eyes.
- * Beats: eyes → face → name → orbit identities → memory echoes.
+ * Hero beats driven by ONE scroll progress clock (0–1):
+ * face → name/greeting → orbit → dissolve → echo strips.
+ * Name/greeting fully clear before strips start (no GSAP-timeline desync).
  */
 export function Hero({ content }: Props) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -35,63 +34,71 @@ export function Hero({ content }: Props) {
     const section = sectionRef.current;
     if (!section || reduced) return;
 
-    const name = nameRef.current;
-    const cue = cueRef.current;
-    const greeting = greetingRef.current;
-
-    // Whole-name fade — remember the person, not kinetic letter effects
-    if (name) gsap.set(name, { opacity: 0 });
-    if (greeting) gsap.set(greeting, { opacity: 0 });
-    if (cue) gsap.set(cue, { opacity: 0.55 });
-
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: section,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: 0.35,
-        onUpdate: (self) => {
-          progressRef.current = self.progress;
-        },
+    const st = ScrollTrigger.create({
+      trigger: section,
+      start: "top top",
+      end: "bottom bottom",
+      scrub: true,
+      onUpdate: (self) => {
+        progressRef.current = self.progress;
       },
     });
-
-    // Compressed beats — portrait complete before strips; no overlap with hide
-    if (name) {
-      tl.to(name, { opacity: 1, ease: "none", duration: 0.06 }, 0.1);
-      tl.to(name, { opacity: 1, ease: "none", duration: 0.28 }, 0.16);
-      tl.to(name, { opacity: 0, ease: "none", duration: 0.06 }, 0.5);
-    }
-
-    if (greeting) {
-      tl.to(greeting, { opacity: 1, ease: "none", duration: 0.05 }, 0.14);
-      tl.to(greeting, { opacity: 1, ease: "none", duration: 0.22 }, 0.19);
-      tl.to(greeting, { opacity: 0, ease: "none", duration: 0.05 }, 0.48);
-    }
-
-    if (cue) {
-      tl.to(cue, { opacity: 0, ease: "none", duration: 0.06 }, 0.08);
-    }
 
     requestAnimationFrame(() => ScrollTrigger.refresh());
 
     return () => {
-      tl.scrollTrigger?.kill();
-      tl.kill();
+      st.kill();
     };
   }, [reduced, content.locale]);
 
   useEffect(() => {
     if (reduced) return;
+    const name = nameRef.current;
+    const greeting = greetingRef.current;
+    const cue = cueRef.current;
     const cards = cardsRef.current;
-    if (!cards) return;
+    if (!name || !greeting || !cards) return;
+
+    // Shared progress phases — strips never start until identity is gone
+    const NAME_IN_A = 0.08;
+    const NAME_IN_B = 0.16;
+    const NAME_OUT_A = 0.5;
+    const NAME_OUT_B = 0.66; // fully hidden before strips
+    const GREET_IN_A = 0.12;
+    const GREET_IN_B = 0.2;
+    const GREET_OUT_A = 0.48;
+    const GREET_OUT_B = 0.64;
+    const STRIPS_A = 0.78;
+    const STRIPS_B = 0.92;
+    const CUE_OUT_A = 0.05;
+    const CUE_OUT_B = 0.14;
+
     let raf = 0;
+    let last = -1;
+
     const tick = () => {
       const p = progressRef.current;
-      // After portrait dissolve (ends ~0.74) — never overlap the hide
-      const show = smoothstep(0.78, 0.92, p);
-      cards.style.opacity = String(show);
-      cards.style.pointerEvents = show > 0.6 ? "auto" : "none";
+      const q = Math.round(p * 240) / 240;
+      if (q !== last) {
+        last = q;
+
+        const nameIn = smoothstep(NAME_IN_A, NAME_IN_B, p);
+        const nameOut = 1 - smoothstep(NAME_OUT_A, NAME_OUT_B, p);
+        const nameOpacity = nameIn * nameOut;
+        name.style.opacity = String(nameOpacity);
+
+        const greetIn = smoothstep(GREET_IN_A, GREET_IN_B, p);
+        const greetOut = 1 - smoothstep(GREET_OUT_A, GREET_OUT_B, p);
+        greeting.style.opacity = String(greetIn * greetOut);
+
+        if (cue) {
+          cue.style.opacity = String(0.55 * (1 - smoothstep(CUE_OUT_A, CUE_OUT_B, p)));
+        }
+
+        const show = smoothstep(STRIPS_A, STRIPS_B, p);
+        cards.style.opacity = String(show);
+        cards.style.pointerEvents = show > 0.55 ? "auto" : "none";
+      }
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
@@ -100,12 +107,17 @@ export function Hero({ content }: Props) {
 
   const identity = (
     <div className="hero-identity">
-      <h1 className="hero-name" ref={reduced ? undefined : nameRef}>
+      <h1
+        className="hero-name"
+        ref={reduced ? undefined : nameRef}
+        style={reduced ? undefined : { opacity: 0 }}
+      >
         {t.name}
       </h1>
       <p
         className={`hero-greeting${reduced ? " is-static" : ""}`}
         ref={reduced ? undefined : greetingRef}
+        style={reduced ? undefined : { opacity: 0 }}
       >
         {t.greeting}
       </p>
@@ -154,7 +166,7 @@ export function Hero({ content }: Props) {
 
         {identity}
 
-        <div className="hero-strips" ref={cardsRef}>
+        <div className="hero-strips" ref={cardsRef} style={{ opacity: 0 }}>
           {echoes.map((echo, i) => (
             <a
               key={echo.number}

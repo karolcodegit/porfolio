@@ -5,7 +5,13 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef } from "react";
 import type { Content, Memory } from "../content";
 import { useReducedMotion } from "../hooks/useReducedMotion";
-import { REVEAL_END, TEXT_CLEAR, TEXT_HIDDEN } from "../scroll/readableReveal";
+import {
+  READING_END,
+  REVEAL_END,
+  TEXT_CLEAR,
+  TEXT_EXIT,
+  TEXT_HIDDEN,
+} from "../scroll/readableReveal";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -52,7 +58,7 @@ export function Memories({ content }: Props) {
         },
       });
 
-      // Copy arrives clearly — no sliding veil theatrics
+      // Timeline duration 1 — reveal → read → exit before next memory pins
       tl.to(
         [whisper, title, body],
         { ...TEXT_CLEAR, ease: "none", duration: REVEAL_END },
@@ -60,7 +66,13 @@ export function Memories({ content }: Props) {
       );
       tl.to(
         echo,
-        { opacity: 0.9, filter: "blur(0px)", scale: 1, ease: "none", duration: REVEAL_END },
+        {
+          opacity: 0.9,
+          filter: "blur(0px)",
+          scale: 1,
+          ease: "none",
+          duration: REVEAL_END,
+        },
         REVEAL_END * 0.35,
       );
       tl.set(copy, { ...TEXT_CLEAR }, REVEAL_END);
@@ -68,8 +80,13 @@ export function Memories({ content }: Props) {
 
       tl.to(
         copy,
-        { ...TEXT_CLEAR, ease: "none", duration: 1 - REVEAL_END },
+        { ...TEXT_CLEAR, ease: "none", duration: READING_END - REVEAL_END },
         REVEAL_END,
+      );
+      tl.to(
+        copy,
+        { ...TEXT_EXIT, ease: "none", duration: 1 - READING_END },
+        READING_END,
       );
 
       return tl;
