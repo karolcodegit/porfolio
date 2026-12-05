@@ -1,6 +1,6 @@
 "use client";
 
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { Canvas, useFrame } from "@react-three/fiber";
 import {
   Center,
   Environment,
@@ -10,7 +10,6 @@ import {
 import {
   Suspense,
   useEffect,
-  useLayoutEffect,
   useRef,
   useState,
   type MutableRefObject,
@@ -26,12 +25,9 @@ type Props = {
 
 type Pointer = MutableRefObject<{ x: number; y: number }>;
 
-/** Mesh sits on origin; camera looks here so the full PNG (hair crown) stays in frame. */
-const AVATAR_BASE_Y = 0;
-
 /**
  * Hero avatar — alive presence only (breath + gaze).
- * Framed so the full portrait PNG fits inside the canvas (no flat hair crop).
+ * Scroll orbit / yaw removed: they looked cool, didn’t teach who Karol is.
  */
 export function PortraitGlb({ alt }: Props) {
   const mobile = useMobileQuality();
@@ -41,7 +37,7 @@ export function PortraitGlb({ alt }: Props) {
     <div className="portrait-glb-canvas" role="img" aria-label={alt}>
       <Canvas
         dpr={mobile ? [1, 1.15] : [1, 1.75]}
-        camera={{ position: [0, 0, mobile ? 2.9 : 2.75], fov: mobile ? 40 : 36 }}
+        camera={{ position: [0, 0.12, 2.2], fov: mobile ? 38 : 34 }}
         gl={{
           antialias: !mobile,
           alpha: true,
@@ -51,7 +47,6 @@ export function PortraitGlb({ alt }: Props) {
         performance={{ min: mobile ? 0.35 : 0.55 }}
         style={{ width: "100%", height: "100%" }}
       >
-        <FrameCamera />
         <ambientLight intensity={0.55} />
         <directionalLight
           position={[2.4, 3.2, 2.2]}
@@ -80,16 +75,6 @@ export function PortraitGlb({ alt }: Props) {
   );
 }
 
-/** Lock look-at to portrait center so vertical framing stays even. */
-function FrameCamera() {
-  const { camera } = useThree();
-  useLayoutEffect(() => {
-    camera.lookAt(0, AVATAR_BASE_Y, 0);
-    camera.updateProjectionMatrix();
-  }, [camera]);
-  return null;
-}
-
 function TexturedAvatar({ pointer }: { pointer: Pointer }) {
   const body = useRef<THREE.Group>(null);
   const head = useRef<THREE.Group>(null);
@@ -102,14 +87,13 @@ function TexturedAvatar({ pointer }: { pointer: Pointer }) {
   }, [texture]);
 
   const aspect = 944 / 1300;
-  // Must be shorter than visible frustum height at camera z (~1.9–2.0) with margin
-  const height = 1.58;
+  const height = 2.15;
   const width = height * aspect;
 
-  useAvatarMotion(body, head, pointer, AVATAR_BASE_Y);
+  useAvatarMotion(body, head, pointer);
 
   return (
-    <group ref={body} position={[0, AVATAR_BASE_Y, 0]}>
+    <group ref={body} position={[0, -0.08, 0]}>
       <group ref={head}>
         <mesh>
           <planeGeometry args={[width, height, 1, 1]} />
@@ -119,6 +103,10 @@ function TexturedAvatar({ pointer }: { pointer: Pointer }) {
             metalness={0.04}
             toneMapped
           />
+        </mesh>
+        <mesh position={[0, -0.02, -0.045]} scale={[1.03, 1.03, 1]}>
+          <planeGeometry args={[width, height]} />
+          <meshBasicMaterial color="#0a0908" transparent opacity={0.92} />
         </mesh>
       </group>
     </group>
@@ -130,13 +118,13 @@ function GlbAvatar({ pointer }: { pointer: Pointer }) {
   const head = useRef<THREE.Group>(null);
   const { scene } = useGLTF(SCENE.glbPath);
 
-  useAvatarMotion(body, head, pointer, AVATAR_BASE_Y);
+  useAvatarMotion(body, head, pointer);
 
   return (
-    <group ref={body} position={[0, AVATAR_BASE_Y, 0]}>
+    <group ref={body}>
       <group ref={head}>
         <Center>
-          <primitive object={scene} scale={0.95} />
+          <primitive object={scene} scale={1.05} />
         </Center>
       </group>
     </group>
@@ -148,7 +136,6 @@ function useAvatarMotion(
   body: MutableRefObject<THREE.Group | null>,
   head: MutableRefObject<THREE.Group | null>,
   pointer: Pointer,
-  baseY: number,
 ) {
   useFrame((state, delta) => {
     const g = body.current;
@@ -158,8 +145,8 @@ function useAvatarMotion(
     const t = state.clock.elapsedTime;
     const dt = Math.min(delta, 0.05);
 
-    const breath = Math.sin(t * 0.9) * 0.008;
-    g.position.y = THREE.MathUtils.damp(g.position.y, baseY + breath, 4, dt);
+    const breath = Math.sin(t * 0.9) * 0.01;
+    g.position.y = THREE.MathUtils.damp(g.position.y, breath, 4, dt);
 
     const targetPitch = pointer.current.y * -0.08;
     const targetYaw = pointer.current.x * 0.12;

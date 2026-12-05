@@ -45,10 +45,9 @@ export function PortraitScene({ alt, progressRef, reducedOverride }: Props) {
       const face = smoothstep(0, 0.1, p);
       const dissolve = smoothstep(0.58, 0.74, p);
 
-      // Expand past the frame so soft mask edge never flat-crops hair
-      const maskW = lerp(7, 160, face);
-      const maskH = lerp(5, 160, face);
-      const maskY = lerp(34, 48, face);
+      const maskW = lerp(7, 125, face);
+      const maskH = lerp(5, 100, face);
+      const maskY = lerp(32, 40, face);
       const brightness = lerp(0.55, 1.02, face);
       const contrast = lerp(1.25, 1.05, face);
       const saturate = lerp(0.05, 0.45, face);
@@ -59,14 +58,6 @@ export function PortraitScene({ alt, progressRef, reducedOverride }: Props) {
       plane.style.setProperty("--mask-w", `${maskW}%`);
       plane.style.setProperty("--mask-h", `${maskH}%`);
       plane.style.setProperty("--mask-y", `${maskY}%`);
-      // Drop mask entirely once face is open — eliminates hard crown crop
-      if (face >= 0.98) {
-        plane.style.webkitMaskImage = "none";
-        plane.style.maskImage = "none";
-      } else {
-        plane.style.webkitMaskImage = "";
-        plane.style.maskImage = "";
-      }
       plane.style.filter = `brightness(${brightness}) contrast(${contrast}) saturate(${saturate}) blur(${blur}px)`;
       plane.style.opacity = String(opacity);
       plane.style.transform = `translate3d(0, ${lerp(4, 0, face)}%, 0) scale(${scale})`;
@@ -108,10 +99,9 @@ export function PortraitScene({ alt, progressRef, reducedOverride }: Props) {
     <div className="portrait-scene" ref={rootRef}>
       <div ref={glowRef} className="portrait-glow" aria-hidden="true" />
       <div ref={planeRef} className="portrait-plane portrait-plane--masked">
-        {SCENE.useGlb && SCENE.glbReady ? (
+        {SCENE.useGlb ? (
           <PortraitGlb alt={alt} progressRef={progressRef} />
         ) : (
-          /* Until real GLB exists: CSS img — full hair, no canvas frustum crop */
           <PortraitPhoto alt={alt} />
         )}
         <div
