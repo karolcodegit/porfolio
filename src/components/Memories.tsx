@@ -5,6 +5,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef } from "react";
 import type { Content, Memory } from "../content";
 import { useReducedMotion } from "../hooks/useReducedMotion";
+import { REVEAL_END, TEXT_CLEAR, TEXT_HIDDEN } from "../scroll/readableReveal";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -13,8 +14,7 @@ type Props = {
 };
 
 /**
- * Scroll-triggered memory scenes — education, startups, design,
- * engineering, writing — discovered as Karol guides.
+ * Memory scenes — text fully readable after a short reveal; no mid-blur hold.
  */
 export function Memories({ content }: Props) {
   const ref = useRef<HTMLElement>(null);
@@ -35,45 +35,77 @@ export function Memories({ content }: Props) {
       const body = scene.querySelector("[data-body]");
       const echo = scene.querySelector("[data-echo]");
       const veil = scene.querySelector("[data-veil]");
+      const copy = [whisper, title, body, echo].filter(Boolean);
 
       gsap.set([whisper, title, body], {
-        opacity: 0,
-        filter: "blur(14px)",
-        y: 36,
+        ...TEXT_HIDDEN,
+        y: 28,
       });
-      gsap.set(echo, { opacity: 0, x: 24, filter: "blur(10px)" });
-      gsap.set(veil, { opacity: 0.2, scale: 1.08 });
+      gsap.set(echo, { ...TEXT_HIDDEN, x: 18, opacity: 0 });
+      gsap.set(veil, { opacity: 0.2, scale: 1.06 });
 
-      return gsap
-        .timeline({
-          scrollTrigger: {
-            trigger: scene,
-            start: "top 75%",
-            end: "top 25%",
-            scrub: 0.7,
-          },
-        })
-        .to(veil, { opacity: 1, scale: 1, ease: "none", duration: 1 }, 0)
-        .to(
-          whisper,
-          { opacity: 1, filter: "blur(0px)", y: 0, ease: "none", duration: 0.55 },
-          0.05,
-        )
-        .to(
-          title,
-          { opacity: 1, filter: "blur(0px)", y: 0, ease: "none", duration: 0.6 },
-          0.15,
-        )
-        .to(
-          body,
-          { opacity: 1, filter: "blur(0px)", y: 0, ease: "none", duration: 0.6 },
-          0.28,
-        )
-        .to(
-          echo,
-          { opacity: 0.85, x: 0, filter: "blur(0px)", ease: "none", duration: 0.5 },
-          0.4,
-        );
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: scene,
+          start: "top 78%",
+          end: "bottom 28%",
+          scrub: 0.55,
+        },
+      });
+
+      // Reveal 0–20%
+      tl.to(veil, { opacity: 1, scale: 1, ease: "none", duration: REVEAL_END }, 0);
+      tl.to(
+        whisper,
+        { ...TEXT_CLEAR, y: 0, ease: "none", duration: REVEAL_END * 0.85 },
+        0,
+      );
+      tl.to(
+        title,
+        { ...TEXT_CLEAR, y: 0, ease: "none", duration: REVEAL_END * 0.9 },
+        REVEAL_END * 0.15,
+      );
+      tl.to(
+        body,
+        { ...TEXT_CLEAR, y: 0, ease: "none", duration: REVEAL_END * 0.9 },
+        REVEAL_END * 0.35,
+      );
+      tl.to(
+        echo,
+        {
+          opacity: 0.9,
+          filter: "blur(0px)",
+          scale: 1,
+          x: 0,
+          ease: "none",
+          duration: REVEAL_END * 0.85,
+        },
+        REVEAL_END * 0.45,
+      );
+      tl.set(
+        copy,
+        { opacity: 1, filter: "blur(0px)", scale: 1, y: 0, x: 0 },
+        REVEAL_END,
+      );
+      // echo slightly softer but sharp
+      tl.set(echo, { opacity: 0.9, filter: "blur(0px)", scale: 1, x: 0 }, REVEAL_END);
+
+      // Reading 20–100%: stay fully readable (no exit blur)
+      tl.to(
+        copy,
+        {
+          opacity: 1,
+          filter: "blur(0px)",
+          scale: 1,
+          y: 0,
+          x: 0,
+          ease: "none",
+          duration: 1 - REVEAL_END,
+        },
+        REVEAL_END,
+      );
+
+      return tl;
     });
 
     return () => {
@@ -89,7 +121,12 @@ export function Memories({ content }: Props) {
       <p className="memories-prelude">{t.prelude}</p>
       <div className="memory-river">
         {t.items.map((memory, i) => (
-          <MemoryScene key={memory.id} memory={memory} mirror={i % 2 === 1} reduced={reduced} />
+          <MemoryScene
+            key={memory.id}
+            memory={memory}
+            mirror={i % 2 === 1}
+            reduced={reduced}
+          />
         ))}
       </div>
     </section>

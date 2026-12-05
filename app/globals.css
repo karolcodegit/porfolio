@@ -593,7 +593,8 @@ textarea {
 
 .scene-thoughts {
   position: relative;
-  height: 320svh;
+  /* Extra scroll so each thought’s reading window (~60%) lasts ~1.5–2s */
+  height: 420svh;
 }
 
 .scene-thoughts-sticky {
@@ -657,7 +658,7 @@ textarea {
 
 .scene-quote {
   position: relative;
-  min-height: 70svh;
+  min-height: 110svh;
   display: grid;
   place-items: center;
   padding: 4rem 1.25rem;

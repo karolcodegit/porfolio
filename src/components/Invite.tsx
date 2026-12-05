@@ -24,23 +24,45 @@ export function Invite({ content }: Props) {
     const panel = panelRef.current;
     if (!panel || reduced) return;
 
-    gsap.set(panel, { opacity: 0, filter: "blur(14px)", y: 40 });
-    const tween = gsap.to(panel, {
-      opacity: 1,
-      filter: "blur(0px)",
-      y: 0,
-      ease: "none",
+    gsap.set(panel, { opacity: 0, filter: "blur(12px)", y: 28, scale: 0.98 });
+    const tl = gsap.timeline({
       scrollTrigger: {
         trigger: panel,
-        start: "top 88%",
-        end: "top 55%",
-        scrub: 0.65,
+        start: "top 90%",
+        end: "top 40%",
+        scrub: 0.5,
       },
     });
+    // Reveal 0–20%, then hold fully readable (no exit blur)
+    tl.to(
+      panel,
+      {
+        opacity: 1,
+        filter: "blur(0px)",
+        y: 0,
+        scale: 1,
+        ease: "none",
+        duration: 0.2,
+      },
+      0,
+    );
+    tl.set(panel, { opacity: 1, filter: "blur(0px)", y: 0, scale: 1 }, 0.2);
+    tl.to(
+      panel,
+      {
+        opacity: 1,
+        filter: "blur(0px)",
+        y: 0,
+        scale: 1,
+        ease: "none",
+        duration: 0.8,
+      },
+      0.2,
+    );
 
     return () => {
-      tween.scrollTrigger?.kill();
-      tween.kill();
+      tl.scrollTrigger?.kill();
+      tl.kill();
     };
   }, [reduced, content.locale]);
 
@@ -68,9 +90,10 @@ export function Invite({ content }: Props) {
           text={t.statement}
           triggerRef={sectionRef}
           scrub={0.5}
-          start="top 85%"
-          end="top 48%"
-          stagger={0.045}
+          start="top 88%"
+          end="top 35%"
+          stagger={0.03}
+          exit={false}
         />
       )}
 

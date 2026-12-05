@@ -6,6 +6,13 @@ import { useEffect, useRef } from "react";
 import type { Content } from "../content";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 import { useScrollVelocity } from "../scroll/SmoothScroll";
+import {
+  READING_END,
+  REVEAL_END,
+  TEXT_CLEAR,
+  TEXT_EXIT,
+  TEXT_HIDDEN,
+} from "../scroll/readableReveal";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -14,7 +21,8 @@ type Props = {
 };
 
 /**
- * Animated first-person thoughts — not a section, a stream of mind.
+ * Animated first-person thoughts — Reveal → Reading → Exit per line.
+ * Blur only on entrance; reading window stays fully sharp.
  */
 export function Thoughts({ content }: Props) {
   const ref = useRef<HTMLElement>(null);
@@ -36,11 +44,9 @@ export function Thoughts({ content }: Props) {
 
     nodes.forEach((node, i) => {
       gsap.set(node, {
-        opacity: 0,
-        filter: "blur(18px)",
-        scale: 0.94,
-        xPercent: i % 2 === 0 ? -10 : 12,
-        yPercent: 8,
+        ...TEXT_HIDDEN,
+        xPercent: i % 2 === 0 ? -8 : 10,
+        yPercent: 6,
       });
     });
 
@@ -49,40 +55,58 @@ export function Thoughts({ content }: Props) {
         trigger: section,
         start: "top top",
         end: "bottom bottom",
-        scrub: 0.7,
+        scrub: 0.55,
       },
     });
 
-    const slice = 1 / nodes.length;
+    const slice = 1 / Math.max(nodes.length, 1);
     nodes.forEach((node, index) => {
       const enter = index * slice;
-      const peak = enter + slice * 0.4;
+      const revealAt = enter + slice * REVEAL_END;
+      const readingAt = enter + slice * READING_END;
       const leave = enter + slice;
 
+      // Reveal 0–20% of this thought’s window
       tl.to(
         node,
         {
-          opacity: 1,
-          filter: "blur(0px)",
-          scale: 1,
+          ...TEXT_CLEAR,
           xPercent: 0,
           yPercent: 0,
           ease: "none",
-          duration: peak - enter,
+          duration: revealAt - enter,
         },
         enter,
       );
+      tl.set(
+        node,
+        { ...TEXT_CLEAR, xPercent: 0, yPercent: 0 },
+        revealAt,
+      );
+
+      // Reading 20–80%: hold sharp (explicit tween keeps scrub stable)
       tl.to(
         node,
         {
-          opacity: 0,
-          filter: "blur(14px)",
-          scale: 1.04,
-          yPercent: -12,
+          ...TEXT_CLEAR,
+          xPercent: 0,
+          yPercent: 0,
           ease: "none",
-          duration: leave - peak,
+          duration: readingAt - revealAt,
         },
-        peak,
+        revealAt,
+      );
+
+      // Exit 80–100%: fade only — no blur
+      tl.to(
+        node,
+        {
+          ...TEXT_EXIT,
+          yPercent: -10,
+          ease: "none",
+          duration: leave - readingAt,
+        },
+        readingAt,
       );
     });
 

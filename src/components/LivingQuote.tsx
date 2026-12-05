@@ -5,6 +5,12 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef, useState } from "react";
 import type { Content } from "../content";
 import { useReducedMotion } from "../hooks/useReducedMotion";
+import {
+  READING_END,
+  REVEAL_END,
+  TEXT_CLEAR,
+  TEXT_HIDDEN,
+} from "../scroll/readableReveal";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -13,7 +19,7 @@ type Props = {
 };
 
 /**
- * Dynamic quote that shifts with scroll — Karol speaking aside.
+ * Dynamic quote — sharp through the reading window; blur only on entrance.
  */
 export function LivingQuote({ content }: Props) {
   const ref = useRef<HTMLElement>(null);
@@ -27,31 +33,58 @@ export function LivingQuote({ content }: Props) {
     const line = lineRef.current;
     if (!section || !line || reduced || quotes.length === 0) return;
 
-    gsap.set(line, { opacity: 0.35, filter: "blur(8px)", scale: 0.98 });
+    gsap.set(line, { ...TEXT_HIDDEN, scale: 0.97 });
 
-    const tween = gsap.to(line, {
-      opacity: 1,
-      filter: "blur(0px)",
-      scale: 1,
-      ease: "none",
+    const tl = gsap.timeline({
       scrollTrigger: {
         trigger: section,
-        start: "top 70%",
-        end: "center center",
-        scrub: 0.6,
+        start: "top 75%",
+        end: "bottom 25%",
+        scrub: 0.5,
         onUpdate: (self) => {
+          // Advance quote index only while fully readable
+          const p = self.progress;
+          if (p < REVEAL_END) return;
+          const reading = Math.min(
+            1,
+            Math.max(0, (p - REVEAL_END) / (READING_END - REVEAL_END)),
+          );
           const next = Math.min(
             quotes.length - 1,
-            Math.floor(self.progress * quotes.length),
+            Math.floor(reading * quotes.length),
           );
           setIndex((prev) => (prev === next ? prev : next));
         },
       },
     });
 
+    tl.to(
+      line,
+      { ...TEXT_CLEAR, ease: "none", duration: REVEAL_END },
+      0,
+    );
+    tl.set(line, { ...TEXT_CLEAR }, REVEAL_END);
+    tl.to(
+      line,
+      { ...TEXT_CLEAR, ease: "none", duration: READING_END - REVEAL_END },
+      REVEAL_END,
+    );
+    // Soft exit without blur
+    tl.to(
+      line,
+      {
+        opacity: 0.55,
+        filter: "blur(0px)",
+        scale: 1,
+        ease: "none",
+        duration: 1 - READING_END,
+      },
+      READING_END,
+    );
+
     return () => {
-      tween.scrollTrigger?.kill();
-      tween.kill();
+      tl.scrollTrigger?.kill();
+      tl.kill();
     };
   }, [reduced, content.locale, quotes.length]);
 

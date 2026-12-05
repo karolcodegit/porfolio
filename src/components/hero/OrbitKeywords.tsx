@@ -29,16 +29,17 @@ export function OrbitKeywords({ keywords, progressRef, reduced }: Props) {
       const q = Math.round(p * 180) / 180;
       if (q !== last) {
         last = q;
-        const appear = smoothstep(0.52, 0.62, p);
-        const hold = 1 - smoothstep(0.78, 0.9, p);
+        // Quick reveal, long readable hold; blur only while appearing
+        const appear = smoothstep(0.52, 0.58, p);
+        const hold = 1 - smoothstep(0.84, 0.94, p);
         const visibility = appear * hold;
         const spin = (p - 0.55) * Math.PI * 1.6;
+        const blurPx = appear >= 1 ? 0 : (1 - appear) * 8;
 
         const n = items.length || 1;
         items.forEach((el, i) => {
           const base = (i / n) * Math.PI * 2;
           const angle = base + spin;
-          // Elliptical orbit — tighter on mobile via CSS vars
           const rx = Number.parseFloat(
             getComputedStyle(root).getPropertyValue("--orbit-rx") || "42",
           );
@@ -49,7 +50,7 @@ export function OrbitKeywords({ keywords, progressRef, reduced }: Props) {
           const y = Math.sin(angle) * ry;
           el.style.opacity = String(visibility);
           el.style.transform = `translate3d(${x}vmin, ${y}vmin, 0) scale(${0.92 + appear * 0.08})`;
-          el.style.filter = `blur(${(1 - appear) * 8}px)`;
+          el.style.filter = `blur(${blurPx}px)`;
         });
       }
       raf = requestAnimationFrame(tick);

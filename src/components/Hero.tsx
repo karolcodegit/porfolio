@@ -66,6 +66,7 @@ export function Hero({ content }: Props) {
       },
     });
 
+    // Name: reveal → long readable hold → exit without blur
     if (letters.length) {
       tl.to(
         letters,
@@ -75,24 +76,42 @@ export function Hero({ content }: Props) {
           yPercent: 0,
           rotateX: 0,
           scale: 1,
-          stagger: 0.028,
+          stagger: 0.02,
           ease: "none",
-          duration: 0.14,
+          duration: 0.08,
         },
-        0.32,
+        0.3,
+      );
+      tl.set(
+        letters,
+        { opacity: 1, filter: "blur(0px)", yPercent: 0, rotateX: 0, scale: 1 },
+        0.4,
+      );
+      tl.to(
+        letters,
+        {
+          opacity: 1,
+          filter: "blur(0px)",
+          yPercent: 0,
+          rotateX: 0,
+          scale: 1,
+          ease: "none",
+          duration: 0.28,
+        },
+        0.4,
       );
       tl.to(
         letters,
         {
           opacity: 0,
-          filter: "blur(10px)",
-          yPercent: -18,
-          scale: 0.96,
-          stagger: 0.012,
+          filter: "blur(0px)",
+          yPercent: -14,
+          scale: 1,
+          stagger: 0.01,
           ease: "none",
-          duration: 0.12,
+          duration: 0.1,
         },
-        0.74,
+        0.72,
       );
     }
 
@@ -104,20 +123,32 @@ export function Hero({ content }: Props) {
           filter: "blur(0px)",
           y: 0,
           ease: "none",
-          duration: 0.1,
+          duration: 0.06,
         },
-        0.42,
+        0.38,
+      );
+      tl.set(greeting, { opacity: 1, filter: "blur(0px)", y: 0 }, 0.45);
+      tl.to(
+        greeting,
+        {
+          opacity: 1,
+          filter: "blur(0px)",
+          y: 0,
+          ease: "none",
+          duration: 0.2,
+        },
+        0.45,
       );
       tl.to(
         greeting,
         {
           opacity: 0,
-          filter: "blur(8px)",
-          y: -16,
+          filter: "blur(0px)",
+          y: -12,
           ease: "none",
-          duration: 0.1,
+          duration: 0.08,
         },
-        0.62,
+        0.68,
       );
     }
 

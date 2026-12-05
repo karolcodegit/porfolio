@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -10,6 +10,13 @@ import {
   type RefObject,
 } from "react";
 import { useReducedMotion } from "../hooks/useReducedMotion";
+import {
+  READING_END,
+  REVEAL_END,
+  TEXT_CLEAR,
+  TEXT_EXIT,
+  TEXT_HIDDEN,
+} from "../scroll/readableReveal";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -25,10 +32,13 @@ type Props = {
   end?: string;
   stagger?: number;
   delay?: number;
+  /** When scrubbing: fade out after reading (default true). */
+  exit?: boolean;
 };
 
 /**
- * Word-by-word reveal: blur → sharp + slight scale (not a generic fade-up).
+ * Word-by-word reveal. Scrub mode uses Reveal → Reading → Exit so text
+ * is never left partially blurred while the visitor is meant to read.
  */
 export function WordReveal({
   text,
@@ -37,10 +47,11 @@ export function WordReveal({
   style,
   scrub = false,
   triggerRef,
-  start = "top 75%",
-  end = "top 35%",
-  stagger = 0.06,
+  start = "top 80%",
+  end = "top 20%",
+  stagger = 0.04,
   delay = 0,
+  exit = true,
 }: Props) {
   const rootRef = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
@@ -53,38 +64,94 @@ export function WordReveal({
     const wordEls = root.querySelectorAll<HTMLElement>("[data-word]");
     const triggerEl = triggerRef?.current ?? root;
 
+    if (!scrub) {
+      gsap.set(wordEls, {
+        ...TEXT_HIDDEN,
+        rotateX: 14,
+        transformOrigin: "50% 80%",
+        transformPerspective: 600,
+      });
+
+      const tween = gsap.to(wordEls, {
+        ...TEXT_CLEAR,
+        rotateX: 0,
+        duration: 0.85,
+        ease: "power3.out",
+        stagger,
+        delay,
+        scrollTrigger: {
+          trigger: triggerEl,
+          start,
+          once: true,
+        },
+      });
+
+      return () => {
+        tween.scrollTrigger?.kill();
+        tween.kill();
+      };
+    }
+
     gsap.set(wordEls, {
-      opacity: 0,
-      filter: "blur(14px)",
-      scale: 0.92,
-      rotateX: 18,
+      ...TEXT_HIDDEN,
+      rotateX: 12,
+      y: 10,
       transformOrigin: "50% 80%",
       transformPerspective: 600,
     });
 
-    const tween = gsap.to(wordEls, {
-      opacity: 1,
-      filter: "blur(0px)",
-      scale: 1,
-      rotateX: 0,
-      duration: scrub ? 1 : 0.85,
-      ease: scrub ? "none" : "power3.out",
-      stagger,
-      delay: scrub ? 0 : delay,
+    const scrubAmount = typeof scrub === "number" ? scrub : 0.55;
+    const tl = gsap.timeline({
       scrollTrigger: {
         trigger: triggerEl,
         start,
         end,
-        scrub: scrub || false,
-        once: !scrub,
+        scrub: scrubAmount,
       },
     });
 
+    // Reveal 0–20%: all words sharp by REVEAL_END
+    tl.to(
+      wordEls,
+      {
+        ...TEXT_CLEAR,
+        rotateX: 0,
+        y: 0,
+        ease: "none",
+        duration: REVEAL_END,
+        stagger: { each: Math.min(stagger, 0.02), from: "start" },
+      },
+      0,
+    );
+    tl.set(wordEls, { ...TEXT_CLEAR, rotateX: 0, y: 0 }, REVEAL_END);
+
+    // Reading 20–80%: hold fully readable
+    tl.to(
+      wordEls,
+      { ...TEXT_CLEAR, rotateX: 0, y: 0, ease: "none", duration: READING_END - REVEAL_END },
+      REVEAL_END,
+    );
+
+    // Exit 80–100%: opacity only — no blur
+    if (exit) {
+      tl.to(
+        wordEls,
+        { ...TEXT_EXIT, y: -10, ease: "none", duration: 1 - READING_END },
+        READING_END,
+      );
+    } else {
+      tl.to(
+        wordEls,
+        { ...TEXT_CLEAR, ease: "none", duration: 1 - READING_END },
+        READING_END,
+      );
+    }
+
     return () => {
-      tween.scrollTrigger?.kill();
-      tween.kill();
+      tl.scrollTrigger?.kill();
+      tl.kill();
     };
-  }, [text, reduced, scrub, triggerRef, start, end, stagger, delay]);
+  }, [text, reduced, scrub, triggerRef, start, end, stagger, delay, exit]);
 
   return (
     <Tag ref={rootRef} className={className} style={style}>
