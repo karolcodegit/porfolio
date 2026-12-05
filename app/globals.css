@@ -311,8 +311,8 @@ textarea {
   width: auto;
   max-width: min(100%, calc(min(75svh, 100svh - 5rem) * 0.8));
   aspect-ratio: 4 / 5;
-  overflow: hidden;
-  border-radius: 2px;
+  overflow: visible;
+  border-radius: 0;
   transform-origin: center 38%;
   will-change: transform, filter, opacity;
   margin-inline: auto;
