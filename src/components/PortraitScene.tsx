@@ -19,7 +19,7 @@ type Props = {
 
 /**
  * Portrait slot: R3F avatar when SCENE.useGlb, else photo.
- * Eyes→face mask still driven by hero progress (CSS). Reduced-motion → static photo.
+ * Quiet eyes→face reveal. No dissolve — portrait stays through the intro.
  */
 export function PortraitScene({ alt, progressRef, reducedOverride }: Props) {
   const reducedHook = useReducedMotion();
@@ -41,9 +41,7 @@ export function PortraitScene({ alt, progressRef, reducedOverride }: Props) {
     let last = -1;
 
     const apply = (p: number) => {
-      // Face lands fast; dissolve finishes before echo strips
-      const face = smoothstep(0, 0.1, p);
-      const dissolve = smoothstep(0.58, 0.74, p);
+      const face = smoothstep(0, 0.12, p);
 
       const maskW = lerp(7, 125, face);
       const maskH = lerp(5, 100, face);
@@ -51,20 +49,19 @@ export function PortraitScene({ alt, progressRef, reducedOverride }: Props) {
       const brightness = lerp(0.55, 1.02, face);
       const contrast = lerp(1.25, 1.05, face);
       const saturate = lerp(0.05, 0.45, face);
-      const blur = lerp(2.5, 0, face) + dissolve * 10;
-      const scale = lerp(1.14, 1, face) + dissolve * 0.08;
-      const opacity = 1 - dissolve;
+      const blur = lerp(1.5, 0, face);
+      const scale = lerp(1.1, 1, face);
 
       plane.style.setProperty("--mask-w", `${maskW}%`);
       plane.style.setProperty("--mask-h", `${maskH}%`);
       plane.style.setProperty("--mask-y", `${maskY}%`);
       plane.style.filter = `brightness(${brightness}) contrast(${contrast}) saturate(${saturate}) blur(${blur}px)`;
-      plane.style.opacity = String(opacity);
-      plane.style.transform = `translate3d(0, ${lerp(4, 0, face)}%, 0) scale(${scale})`;
+      plane.style.opacity = "1";
+      plane.style.transform = `translate3d(0, ${lerp(3, 0, face)}%, 0) scale(${scale})`;
 
       if (glow) {
-        glow.style.opacity = String(lerp(0.04, 0.45, face) * (1 - dissolve));
-        glow.style.transform = `scale(${lerp(0.55, 1.1, face)})`;
+        glow.style.opacity = String(lerp(0.04, 0.35, face));
+        glow.style.transform = `scale(${lerp(0.55, 1.05, face)})`;
       }
       if (silhouette) {
         silhouette.style.opacity = String(lerp(0.75, 0, face * 1.2));

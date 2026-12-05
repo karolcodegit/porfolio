@@ -28,3 +28,4 @@ out
 _legacy-gatsby/node_modules
 _legacy-gatsby/.cache
 _legacy-gatsby/public
+.vercel

@@ -5,21 +5,26 @@ export type Thought = {
   text: string;
 };
 
-export type Quote = {
-  text: string;
+export type Room = {
+  id: string;
+  kind: "foundations" | "automation" | "ai" | "experiments";
+  /** Story first — human context before proof. */
+  story: string;
+  /** Alt text for the evidence visual (or placeholder). */
+  visualAlt: string;
+  /** Real screenshot path when available; omit for honest gap. */
+  visualSrc?: string;
+  /** Shown when visualSrc is missing — never fake stock. */
+  visualGap: string;
+  achievement: string;
+  impact: string;
+  /** Product / room label — last. */
+  label: string;
 };
 
-export type Memory = {
+export type NowNote = {
   id: string;
-  /** Discovery realm the visitor finds here. */
-  realm: "education" | "startup" | "design" | "engineering" | "writing";
-  realmLabel: string;
-  /** First-person whisper that opens the scene. */
-  whisper: string;
-  title: string;
-  body: string;
-  /** Fleeting thought that flickers in the scene. */
-  echo: string;
+  text: string;
 };
 
 export type Content = {
@@ -31,7 +36,7 @@ export type Content = {
   nav: {
     homeAria: string;
     thoughts: string;
-    memories: string;
+    rooms: string;
     invite: string;
     menu: string;
     close: string;
@@ -40,25 +45,29 @@ export type Content = {
   };
   hero: {
     name: string;
-    /** First-person opening line under / instead of corporate headline. */
-    greeting: string;
-    headline: string;
-    keywords: string[];
-    roles: string[];
+    /** One builder sentence under the name — nothing else. */
+    sentence: string;
     scroll: string;
     scrollAria: string;
     portraitAlt: string;
   };
   thoughts: {
-    /** Scene anchor label for nav only — not shown as section chrome. */
     anchor: string;
     items: Thought[];
   };
-  quotes: Quote[];
-  memories: {
+  thesis: {
+    text: string;
+  };
+  rooms: {
     anchor: string;
     prelude: string;
-    items: Memory[];
+    items: Room[];
+  };
+  now: {
+    anchor: string;
+    title: string;
+    lead: string;
+    notes: NowNote[];
   };
   invite: {
     anchor: string;
@@ -82,9 +91,4 @@ export type Content = {
     rights: string;
     top: string;
   };
-  /** Compact project echoes still used by hero constellation strip targets. */
-  projectEchoes: {
-    number: string;
-    title: string;
-  }[];
 };

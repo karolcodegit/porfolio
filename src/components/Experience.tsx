@@ -3,8 +3,9 @@
 import { Hero } from "@/components/Hero";
 import { Invite } from "@/components/Invite";
 import { LivingQuote } from "@/components/LivingQuote";
-import { Memories } from "@/components/Memories";
 import { Nav } from "@/components/Nav";
+import { Now } from "@/components/Now";
+import { Rooms } from "@/components/Rooms";
 import { Thoughts } from "@/components/Thoughts";
 import type { Locale } from "@/content";
 import { useLocale } from "@/hooks/useLocale";
@@ -15,8 +16,8 @@ type Props = {
 };
 
 /**
- * Client experience shell — personality journey.
- * Decorative AmbientDepth / Presence / SectionMorph removed (UX audit).
+ * Builder meeting shell — 9 beats.
+ * Orbit / particles / constellation / morph removed.
  */
 export function Experience({ locale }: Props) {
   const { content } = useLocale(locale);
@@ -29,7 +30,8 @@ export function Experience({ locale }: Props) {
           <Hero content={content} />
           <Thoughts content={content} />
           <LivingQuote content={content} />
-          <Memories content={content} />
+          <Rooms content={content} />
+          <Now content={content} />
           <Invite content={content} />
         </main>
       </div>
