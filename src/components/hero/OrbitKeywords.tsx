@@ -29,12 +29,12 @@ export function OrbitKeywords({ keywords, progressRef, reduced }: Props) {
       const q = Math.round(p * 180) / 180;
       if (q !== last) {
         last = q;
-        // Quick reveal, long readable hold; blur only while appearing
+        // Calm identity orbit — blur only on entrance; slower spin
         const appear = smoothstep(0.52, 0.58, p);
         const hold = 1 - smoothstep(0.84, 0.94, p);
         const visibility = appear * hold;
-        const spin = (p - 0.55) * Math.PI * 1.6;
-        const blurPx = appear >= 1 ? 0 : (1 - appear) * 8;
+        const spin = (p - 0.55) * Math.PI * 0.7;
+        const blurPx = appear >= 1 ? 0 : (1 - appear) * 6;
 
         const n = items.length || 1;
         items.forEach((el, i) => {

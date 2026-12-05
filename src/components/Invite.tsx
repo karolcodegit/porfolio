@@ -79,8 +79,6 @@ export function Invite({ content }: Props) {
 
   return (
     <section className="scene scene-invite" id="invite" ref={sectionRef}>
-      <div className="invite-field" aria-hidden="true" />
-
       {reduced ? (
         <h2 className="invite-statement">{t.statement}</h2>
       ) : (

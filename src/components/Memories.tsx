@@ -57,7 +57,7 @@ export function Memories({ content }: Props) {
       });
 
       // Reveal → long readable hold while pinned
-      tl.to(veil, { opacity: 1, scale: 1, ease: "none", duration: REVEAL_END }, 0);
+      tl.to(veil, { opacity: 0.55, scale: 1, ease: "none", duration: REVEAL_END }, 0);
       tl.to(
         whisper,
         { ...TEXT_CLEAR, y: 0, ease: "none", duration: REVEAL_END * 0.85 },

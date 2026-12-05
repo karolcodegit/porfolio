@@ -5,7 +5,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef } from "react";
 import type { Content } from "../content";
 import { useReducedMotion } from "../hooks/useReducedMotion";
-import { useScrollVelocity } from "../scroll/SmoothScroll";
 import {
   READING_END,
   REVEAL_END,
@@ -33,9 +32,6 @@ export function Thoughts({ content }: Props) {
   const pinRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
-  const velocity = useScrollVelocity();
-  const velocityRef = useRef(velocity);
-  velocityRef.current = velocity;
   const items = content.thoughts.items;
 
   useEffect(() => {
@@ -117,19 +113,10 @@ export function Thoughts({ content }: Props) {
       );
     });
 
-    let raf = 0;
-    const drift = () => {
-      const boost = Math.min(velocityRef.current / 20, 1.2);
-      stage.style.setProperty("--thought-drift", String(boost));
-      raf = requestAnimationFrame(drift);
-    };
-    raf = requestAnimationFrame(drift);
-
     const onResize = () => ScrollTrigger.refresh();
     window.addEventListener("resize", onResize);
 
     return () => {
-      cancelAnimationFrame(raf);
       window.removeEventListener("resize", onResize);
       tl.scrollTrigger?.kill();
       tl.kill();

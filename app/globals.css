@@ -626,7 +626,6 @@ textarea {
   line-height: 1.05;
   max-width: 16ch;
   pointer-events: none;
-  transform: translate3d(calc(var(--thought-drift) * 8px), 0, 0);
 }
 
 .thought--0 { justify-content: flex-start; text-align: left; }

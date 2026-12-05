@@ -202,7 +202,8 @@ function ScrollCamera({
   useFrame((state, delta) => {
     const p = progressRef.current;
     const dt = Math.min(delta, 0.05);
-    const angle = (p - 0.5) * (mobile ? 0.14 : 0.22);
+    // Subtle journey orbit — keep face readable, avoid carnival spin
+    const angle = (p - 0.5) * (mobile ? 0.06 : 0.1);
     const radius = mobile ? 2.35 : 2.2;
     const tx = Math.sin(angle) * radius;
     const tz = Math.cos(angle) * radius;

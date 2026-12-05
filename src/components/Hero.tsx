@@ -6,7 +6,6 @@ import { useEffect, useRef } from "react";
 import type { Content } from "../content";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 import { PortraitScene } from "./PortraitScene";
-import { ConstellationCanvas } from "./hero/ConstellationCanvas";
 import { OrbitKeywords } from "./hero/OrbitKeywords";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -19,7 +18,7 @@ type Props = {
  * Cinematic opening where Karol appears — then hands the visitor his mind.
  * Composition: portrait is the hero (clear, lower); name lives in a dedicated
  * left / below area — never over the eyes.
- * Beats: eyes → face → name → orbit keywords → constellation → memory echoes.
+ * Beats: eyes → face → name → orbit identities → memory echoes.
  */
 export function Hero({ content }: Props) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -45,14 +44,13 @@ export function Hero({ content }: Props) {
 
     gsap.set(letters, {
       opacity: 0,
-      filter: "blur(16px)",
-      yPercent: 40,
-      rotateX: 55,
-      scale: 0.85,
+      filter: "blur(10px)",
+      yPercent: 18,
+      scale: 0.96,
       transformOrigin: "50% 100%",
     });
-    if (greeting) gsap.set(greeting, { opacity: 0, filter: "blur(10px)", y: 12 });
-    if (cue) gsap.set(cue, { opacity: 0.45 });
+    if (greeting) gsap.set(greeting, { opacity: 0, filter: "blur(8px)", y: 10 });
+    if (cue) gsap.set(cue, { opacity: 0.55 });
 
     const tl = gsap.timeline({
       scrollTrigger: {
@@ -74,9 +72,8 @@ export function Hero({ content }: Props) {
           opacity: 1,
           filter: "blur(0px)",
           yPercent: 0,
-          rotateX: 0,
           scale: 1,
-          stagger: 0.02,
+          stagger: 0.018,
           ease: "none",
           duration: 0.08,
         },
@@ -84,7 +81,7 @@ export function Hero({ content }: Props) {
       );
       tl.set(
         letters,
-        { opacity: 1, filter: "blur(0px)", yPercent: 0, rotateX: 0, scale: 1 },
+        { opacity: 1, filter: "blur(0px)", yPercent: 0, scale: 1 },
         0.4,
       );
       tl.to(
@@ -93,7 +90,6 @@ export function Hero({ content }: Props) {
           opacity: 1,
           filter: "blur(0px)",
           yPercent: 0,
-          rotateX: 0,
           scale: 1,
           ease: "none",
           duration: 0.28,
@@ -246,8 +242,6 @@ export function Hero({ content }: Props) {
   return (
     <section className="hero hero--sequence" id="start" ref={sectionRef}>
       <div className="hero-stage">
-        <ConstellationCanvas progressRef={progressRef} projects={echoes} />
-
         <div className="hero-portrait-slot">
           <PortraitScene alt={t.portraitAlt} progressRef={progressRef} />
           <OrbitKeywords keywords={t.keywords} progressRef={progressRef} />
