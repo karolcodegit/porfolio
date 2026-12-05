@@ -11,35 +11,30 @@ type Props = {
   content: Content;
 };
 
+/** Unboxed contact — statement as the hero; form as bare editorial lines. */
 export function Contact({ content }: Props) {
   const sectionRef = useRef<HTMLElement>(null);
-  const glassRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const t = content.contact;
 
   useEffect(() => {
     const section = sectionRef.current;
-    const glass = glassRef.current;
-    if (!section || !glass || reduced) return;
+    const panel = panelRef.current;
+    if (!section || !panel || reduced) return;
 
-    gsap.set(glass, {
-      opacity: 0.2,
-      filter: "blur(18px)",
-      scale: 0.96,
-      y: 40,
-    });
+    gsap.set(panel, { opacity: 0, filter: "blur(16px)", y: 48 });
 
-    const tween = gsap.to(glass, {
+    const tween = gsap.to(panel, {
       opacity: 1,
       filter: "blur(0px)",
-      scale: 1,
       y: 0,
       ease: "none",
       scrollTrigger: {
-        trigger: glass,
-        start: "top 85%",
-        end: "top 50%",
-        scrub: 0.7,
+        trigger: panel,
+        start: "top 88%",
+        end: "top 55%",
+        scrub: 0.65,
       },
     });
 
@@ -62,80 +57,79 @@ export function Contact({ content }: Props) {
 
   return (
     <section className="contact" id="contact" ref={sectionRef}>
-      <div className="contact-aurora" aria-hidden="true" />
-      <div className="shell contact-shell">
-        {reduced ? (
-          <h2 className="contact-statement">{t.statement}</h2>
-        ) : (
-          <WordReveal
-            as="h2"
-            className="contact-statement"
-            text={t.statement}
-            triggerRef={sectionRef}
-            scrub={0.55}
-            start="top 80%"
-            end="top 45%"
-            stagger={0.05}
-          />
-        )}
+      <div className="contact-field" aria-hidden="true" />
 
-        <div className="contact-glass" ref={glassRef}>
-          <div className="contact-data">
-            <p>{t.lead}</p>
-            <div className="contact-links">
-              <a href={`mailto:${t.email}`}>{t.email}</a>
-              <a href={t.phoneHref}>{t.phone}</a>
-              <p>{t.locations}</p>
-            </div>
-          </div>
+      {reduced ? (
+        <h2 className="contact-statement">{t.statement}</h2>
+      ) : (
+        <WordReveal
+          as="h2"
+          className="contact-statement"
+          text={t.statement}
+          triggerRef={sectionRef}
+          scrub={0.5}
+          start="top 85%"
+          end="top 48%"
+          stagger={0.05}
+        />
+      )}
 
-          <form className="contact-form" onSubmit={onSubmit}>
-            <label htmlFor="contact-name">
-              <span>{t.nameLabel}</span>
-              <input
-                id="contact-name"
-                name="name"
-                type="text"
-                autoComplete="name"
-                required
-                placeholder={t.namePlaceholder}
-              />
-            </label>
-            <label htmlFor="contact-email">
-              <span>{t.emailLabel}</span>
-              <input
-                id="contact-email"
-                name="email"
-                type="email"
-                autoComplete="email"
-                required
-                placeholder={t.emailPlaceholder}
-              />
-            </label>
-            <label htmlFor="contact-message">
-              <span>{t.messageLabel}</span>
-              <textarea
-                id="contact-message"
-                name="message"
-                rows={4}
-                required
-                placeholder={t.messagePlaceholder}
-              />
-            </label>
-            <button className="button-primary" type="submit">
-              {t.submit}
-            </button>
-          </form>
-        </div>
-
-        <footer className="site-footer">
-          <a className="monogram" href="#start">
-            KZ<span>.</span>
+      <div className="contact-board" ref={panelRef}>
+        <aside className="contact-aside">
+          <p className="contact-lead">{t.lead}</p>
+          <a className="contact-email" href={`mailto:${t.email}`}>
+            {t.email}
           </a>
-          <p>{content.footer.rights}</p>
-          <a href="#start">{content.footer.top}</a>
-        </footer>
+          <a className="contact-phone" href={t.phoneHref}>
+            {t.phone}
+          </a>
+          <p className="contact-place">{t.locations}</p>
+        </aside>
+
+        <form className="contact-form" onSubmit={onSubmit}>
+          <label>
+            <span>{t.nameLabel}</span>
+            <input
+              name="name"
+              type="text"
+              autoComplete="name"
+              required
+              placeholder={t.namePlaceholder}
+            />
+          </label>
+          <label>
+            <span>{t.emailLabel}</span>
+            <input
+              name="email"
+              type="email"
+              autoComplete="email"
+              required
+              placeholder={t.emailPlaceholder}
+            />
+          </label>
+          <label className="is-message">
+            <span>{t.messageLabel}</span>
+            <textarea
+              name="message"
+              rows={3}
+              required
+              placeholder={t.messagePlaceholder}
+            />
+          </label>
+          <button className="contact-submit" type="submit">
+            {t.submit}
+            <i aria-hidden="true" />
+          </button>
+        </form>
       </div>
+
+      <footer className="site-footer">
+        <a className="monogram" href="#start">
+          KZ
+        </a>
+        <p>{content.footer.rights}</p>
+        <a href="#start">{content.footer.top}</a>
+      </footer>
     </section>
   );
 }

@@ -55,38 +55,38 @@ export const pl: Content = {
     ],
   },
   journey: {
-    kicker: "Ścieżka w przestrzeni",
-    title: "Droga przez idee,",
-    subtitle: "nie linia na CV.",
+    kicker: "Rozdziały",
+    title: "Rozdziały,",
+    subtitle: "nie CV.",
     beats: [
       {
         label: "Założenie",
         title: "CEEA",
         detail:
-          "Budowanie marki edukacyjnej — wydarzenia, społeczność i cyfrowa obecność z ciężarem.",
+          "Marka edukacyjna z ciężarem — wydarzenia, społeczność i cyfrowa obecność, która niesie salę.",
       },
       {
         label: "Produkt",
         title: "Bezpieczny dostęp",
         detail:
-          "Złożoną autentykację przekładam na spokojne interfejsy, którym się ufa.",
+          "Autentykacja spokojna. Złożoność złożona w interfejs, któremu ufa się bez myślenia.",
       },
       {
         label: "Doświadczenie",
-        title: "Platformy uczestnika",
+        title: "Przestrzeń uczestnika",
         detail:
-          "Magic-link i przestrzenie, które usuwają tarcie z żywych wydarzeń.",
+          "Magic-link, który usuwa tarcie z żywych wydarzeń — bez haseł, bez ceremonii.",
       },
       {
         label: "Teraz",
-        title: "AI + systemy designu",
+        title: "AI + systemy",
         detail:
-          "Narzędzia generatywne z rozważnymi systemami wizualnymi i wydajnością.",
+          "Narzędzia generatywne z rozważnymi systemami wizualnymi i wydajnością, która zostaje niewidoczna.",
       },
     ],
   },
   projects: {
-    kicker: "Wybrane prace",
+    kicker: "Prace",
     title: "Prace, które trzymają światło",
     hoverHint: "Rusz, by odkryć",
     items: [

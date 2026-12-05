@@ -10,6 +10,7 @@ type Props = {
   content: Content;
 };
 
+/** Editorial sticky storytelling — oversized asymmetric lines, no section chrome. */
 export function Story({ content }: Props) {
   const ref = useRef<HTMLElement>(null);
   const bgRef = useRef<HTMLDivElement>(null);
@@ -27,12 +28,13 @@ export function Story({ content }: Props) {
       stage.querySelectorAll<HTMLElement>("[data-story-beat]"),
     );
 
-    gsap.set(beats, {
-      opacity: 0,
-      filter: "blur(18px)",
-      scale: 0.88,
-      rotateX: 12,
-      transformOrigin: "50% 60%",
+    beats.forEach((beat, i) => {
+      gsap.set(beat, {
+        opacity: 0,
+        filter: "blur(22px)",
+        scale: 1.08,
+        xPercent: i % 2 === 0 ? -6 : 6,
+      });
     });
 
     const tl = gsap.timeline({
@@ -40,8 +42,7 @@ export function Story({ content }: Props) {
         trigger: section,
         start: "top top",
         end: "bottom bottom",
-        scrub: 0.7,
-        pin: false,
+        scrub: 0.65,
       },
     });
 
@@ -49,9 +50,9 @@ export function Story({ content }: Props) {
       tl.to(
         bg,
         {
-          "--story-x": "70%",
-          "--story-y": "40%",
-          "--story-tint": "#121820",
+          "--story-x": "78%",
+          "--story-y": "28%",
+          "--story-tint": "#101820",
           ease: "none",
           duration: 0.5,
         },
@@ -59,9 +60,9 @@ export function Story({ content }: Props) {
       ).to(
         bg,
         {
-          "--story-x": "40%",
-          "--story-y": "70%",
-          "--story-tint": "#1a1410",
+          "--story-x": "18%",
+          "--story-y": "72%",
+          "--story-tint": "#1c1410",
           ease: "none",
           duration: 0.5,
         },
@@ -72,16 +73,23 @@ export function Story({ content }: Props) {
     const slice = 1 / beats.length;
     beats.forEach((beat, index) => {
       const enter = index * slice;
-      const peak = enter + slice * 0.4;
+      const peak = enter + slice * 0.42;
       const leave = enter + slice;
+      const fromX = index % 2 === 0 ? -8 : 8;
 
-      tl.to(
+      tl.fromTo(
         beat,
+        {
+          opacity: 0,
+          filter: "blur(22px)",
+          scale: 1.1,
+          xPercent: fromX,
+        },
         {
           opacity: 1,
           filter: "blur(0px)",
           scale: 1,
-          rotateX: 0,
+          xPercent: 0,
           ease: "none",
           duration: peak - enter,
         },
@@ -91,9 +99,9 @@ export function Story({ content }: Props) {
         beat,
         {
           opacity: 0,
-          filter: "blur(14px)",
-          scale: 1.06,
-          y: -36,
+          filter: "blur(16px)",
+          scale: 0.94,
+          xPercent: -fromX * 0.5,
           ease: "none",
           duration: leave - peak,
         },
@@ -102,16 +110,21 @@ export function Story({ content }: Props) {
 
       const words = beat.querySelectorAll<HTMLElement>("[data-word]");
       if (words.length) {
-        gsap.set(words, { opacity: 0, filter: "blur(12px)", y: 10 });
+        gsap.set(words, {
+          opacity: 0,
+          filter: "blur(14px)",
+          rotateX: 24,
+          transformOrigin: "0% 80%",
+        });
         tl.to(
           words,
           {
             opacity: 1,
             filter: "blur(0px)",
-            y: 0,
-            stagger: 0.04,
+            rotateX: 0,
+            stagger: 0.035,
             ease: "none",
-            duration: (peak - enter) * 0.7,
+            duration: (peak - enter) * 0.65,
           },
           enter + 0.02,
         );
@@ -133,22 +146,27 @@ export function Story({ content }: Props) {
           aria-hidden="true"
           style={
             {
-              "--story-x": "20%",
-              "--story-y": "30%",
-              "--story-tint": "#1a1612",
+              "--story-x": "22%",
+              "--story-y": "32%",
+              "--story-tint": "#16120e",
             } as CSSProperties
           }
         />
-        <p className="story-kicker">{t.kicker}</p>
         <div className="story-stage" ref={stageRef}>
-          {t.beats.map((beat) => (
+          {t.beats.map((beat, index) => (
             <div
               key={beat.id}
-              className={`story-beat${reduced ? " is-static" : ""}`}
+              className={`story-beat story-beat--${index % 2 === 0 ? "left" : "right"}${reduced ? " is-static" : ""}`}
               data-story-beat
             >
-              {beat.lines.map((line) => (
-                <p key={line}>
+              <span className="story-index" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              {beat.lines.map((line, lineIndex) => (
+                <p
+                  key={line}
+                  className={lineIndex === 1 ? "story-line-accent" : undefined}
+                >
                   {reduced
                     ? line
                     : line.split(/(\s+)/).map((chunk, i) =>

@@ -1,6 +1,6 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { motion, useMotionTemplate, useMotionValue, useSpring } from "motion/react";
+import { motion, useMotionValue, useSpring } from "motion/react";
 import { useEffect, useRef, type MouseEvent } from "react";
 import type { Content, Project } from "../content";
 import { useReducedMotion } from "../hooks/useReducedMotion";
@@ -12,6 +12,9 @@ type Props = {
   content: Content;
 };
 
+/**
+ * Magazine-style project spreads — no card chrome, no tag pills, no equal grid.
+ */
 export function Projects({ content }: Props) {
   const sectionRef = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
@@ -21,44 +24,52 @@ export function Projects({ content }: Props) {
     const section = sectionRef.current;
     if (!section || reduced) return;
 
-    const panels = section.querySelectorAll<HTMLElement>("[data-project-panel]");
-    gsap.set(panels, {
-      opacity: 0.25,
-      filter: "blur(16px)",
-      scale: 0.94,
-      rotateX: 8,
-      transformPerspective: 1000,
-      transformOrigin: "50% 80%",
+    const spreads = section.querySelectorAll<HTMLElement>("[data-project-spread]");
+    const tweens = Array.from(spreads).map((spread) => {
+      const watermark = spread.querySelector("[data-wm]");
+      const title = spread.querySelector("[data-title]");
+      const copy = spread.querySelector("[data-copy]");
+
+      gsap.set(watermark, { opacity: 0.04, scale: 1.12 });
+      gsap.set([title, copy], {
+        opacity: 0,
+        filter: "blur(12px)",
+        y: 40,
+      });
+
+      return gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: spread,
+            start: "top 75%",
+            end: "top 30%",
+            scrub: 0.65,
+          },
+        })
+        .to(watermark, { opacity: 0.1, scale: 1, ease: "none", duration: 1 }, 0)
+        .to(
+          title,
+          { opacity: 1, filter: "blur(0px)", y: 0, ease: "none", duration: 0.7 },
+          0.08,
+        )
+        .to(
+          copy,
+          { opacity: 1, filter: "blur(0px)", y: 0, ease: "none", duration: 0.7 },
+          0.18,
+        );
     });
 
-    const triggers = Array.from(panels).map((panel) =>
-      gsap.to(panel, {
-        opacity: 1,
-        filter: "blur(0px)",
-        scale: 1,
-        rotateX: 0,
-        ease: "none",
-        scrollTrigger: {
-          trigger: panel,
-          start: "top 85%",
-          end: "top 40%",
-          scrub: 0.7,
-        },
-      }),
-    );
-
     return () => {
-      triggers.forEach((tween) => {
-        tween.scrollTrigger?.kill();
-        tween.kill();
+      tweens.forEach((tl) => {
+        tl.scrollTrigger?.kill();
+        tl.kill();
       });
     };
   }, [reduced, content.locale]);
 
   return (
     <section className="projects" id="work" ref={sectionRef}>
-      <div className="projects-intro shell">
-        <p className="section-kicker">{t.kicker}</p>
+      <header className="projects-masthead">
         {reduced ? (
           <h2>{t.title}</h2>
         ) : (
@@ -66,90 +77,85 @@ export function Projects({ content }: Props) {
             as="h2"
             text={t.title}
             triggerRef={sectionRef}
-            scrub={0.55}
-            start="top 80%"
-            end="top 45%"
-            stagger={0.05}
+            scrub={0.5}
+            start="top 85%"
+            end="top 55%"
+            stagger={0.045}
           />
         )}
-        <p className="projects-hint">{t.hoverHint}</p>
-      </div>
+      </header>
 
-      <div className="project-stack">
-        {t.items.map((project) => (
-          <ProjectPanel key={project.number} project={project} reduced={reduced} />
+      <div className="project-river">
+        {t.items.map((project, i) => (
+          <ProjectSpread
+            key={project.number}
+            project={project}
+            reduced={reduced}
+            mirror={i % 2 === 1}
+          />
         ))}
       </div>
     </section>
   );
 }
 
-function ProjectPanel({
+function ProjectSpread({
   project,
   reduced,
+  mirror,
 }: {
   project: Project;
   reduced: boolean;
+  mirror: boolean;
 }) {
   const ref = useRef<HTMLElement>(null);
-  const rotateX = useSpring(useMotionValue(0), { stiffness: 180, damping: 22 });
-  const rotateY = useSpring(useMotionValue(0), { stiffness: 180, damping: 22 });
-  const glareX = useMotionValue(50);
-  const glareY = useMotionValue(50);
-  const glare = useMotionTemplate`radial-gradient(circle at ${glareX}% ${glareY}%, rgba(232,214,180,0.18), transparent 55%)`;
+  const mx = useSpring(useMotionValue(0), { stiffness: 120, damping: 20 });
+  const my = useSpring(useMotionValue(0), { stiffness: 120, damping: 20 });
 
   const onMove = (event: MouseEvent<HTMLElement>) => {
     if (reduced || !ref.current) return;
     const rect = ref.current.getBoundingClientRect();
-    const px = (event.clientX - rect.left) / rect.width;
-    const py = (event.clientY - rect.top) / rect.height;
-    rotateX.set((0.5 - py) * 10);
-    rotateY.set((px - 0.5) * 12);
-    glareX.set(px * 100);
-    glareY.set(py * 100);
+    const px = (event.clientX - rect.left) / rect.width - 0.5;
+    const py = (event.clientY - rect.top) / rect.height - 0.5;
+    mx.set(px * 14);
+    my.set(py * 10);
   };
 
   const onLeave = () => {
-    rotateX.set(0);
-    rotateY.set(0);
-    glareX.set(50);
-    glareY.set(50);
+    mx.set(0);
+    my.set(0);
   };
 
   return (
     <article
-      className="project-panel"
-      data-project-panel
+      className={`project-spread${mirror ? " is-mirror" : ""}`}
+      data-project-spread
       ref={ref}
       onMouseMove={onMove}
       onMouseLeave={onLeave}
     >
-      <motion.div
-        className="project-card"
-        style={
-          reduced
-            ? undefined
-            : {
-                rotateX,
-                rotateY,
-                transformPerspective: 900,
-                backgroundImage: glare,
-              }
-        }
+      <motion.span
+        className="project-watermark"
+        data-wm
+        aria-hidden="true"
+        style={reduced ? undefined : { x: mx, y: my }}
       >
-        <div className="project-meta">
-          <span>{project.number}</span>
-          <span>{project.type}</span>
-          <span>{project.year}</span>
-        </div>
+        {project.number}
+      </motion.span>
+
+      <div className="project-spread-main" data-title>
+        <p className="project-spread-meta">
+          {project.type}
+          <span aria-hidden="true"> · </span>
+          {project.year}
+        </p>
         <h3>{project.title}</h3>
+      </div>
+
+      <div className="project-spread-copy" data-copy>
         <p>{project.description}</p>
-        <ul className="project-tags">
-          {project.tags.map((tag) => (
-            <li key={tag}>{tag}</li>
-          ))}
-        </ul>
-      </motion.div>
+        <p className="project-spread-stack">{project.tags.join("  ·  ")}</p>
+      </div>
     </article>
   );
 }

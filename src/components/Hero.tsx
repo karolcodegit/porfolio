@@ -136,16 +136,15 @@ export function Hero({ content }: Props) {
             <p className="hero-headline-static">{t.headline}</p>
             <OrbitKeywords keywords={t.keywords} progressRef={progressRef} reduced />
           </div>
-          <div className="hero-cards is-static">
-            {projects.map((project) => (
+          <div className="hero-strips is-static">
+            {projects.map((project, i) => (
               <a
                 key={project.number}
-                className="hero-card"
+                className={`hero-strip hero-strip--${i + 1}`}
                 href="#work"
               >
                 <span>{project.number}</span>
                 <strong>{project.title}</strong>
-                <em>{project.type}</em>
               </a>
             ))}
           </div>
@@ -176,12 +175,15 @@ export function Hero({ content }: Props) {
           )}
         </h1>
 
-        <div className="hero-cards" ref={cardsRef}>
-          {projects.map((project) => (
-            <a key={project.number} className="hero-card" href="#work">
+        <div className="hero-strips" ref={cardsRef}>
+          {projects.map((project, i) => (
+            <a
+              key={project.number}
+              className={`hero-strip hero-strip--${i + 1}`}
+              href="#work"
+            >
               <span>{project.number}</span>
               <strong>{project.title}</strong>
-              <em>{project.type}</em>
             </a>
           ))}
         </div>

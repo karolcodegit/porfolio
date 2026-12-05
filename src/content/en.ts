@@ -38,7 +38,7 @@ export const en: Content = {
     portraitAlt: "Portrait of Karol Znojkiewicz",
   },
   story: {
-    kicker: "The thread",
+    kicker: "Thread",
     beats: [
       {
         id: "clarity",
@@ -55,38 +55,38 @@ export const en: Content = {
     ],
   },
   journey: {
-    kicker: "Career in space",
-    title: "A path through ideas,",
-    subtitle: "not a line on a résumé.",
+    kicker: "Chapters",
+    title: "Chapters,",
+    subtitle: "not a résumé.",
     beats: [
       {
         label: "Founding",
         title: "CEEA",
         detail:
-          "Building an education brand — events, community, and digital presence that carries weight.",
+          "An education brand with weight — events, community, and a digital presence that carries the room.",
       },
       {
         label: "Product",
         title: "Secure access",
         detail:
-          "Turning complex authentication into calm interfaces people trust.",
+          "Authentication made calm. Complexity folded into an interface people trust without thinking.",
       },
       {
         label: "Experience",
-        title: "Participant platforms",
+        title: "Participant space",
         detail:
-          "Magic-link journeys and spaces that remove friction from live events.",
+          "Magic-link journeys that remove friction from live events — no passwords, no ceremony.",
       },
       {
         label: "Now",
-        title: "AI + design systems",
+        title: "AI + systems",
         detail:
-          "Pairing generative tools with deliberate visual systems and performance.",
+          "Generative tools paired with deliberate visual systems and performance that stays invisible.",
       },
     ],
   },
   projects: {
-    kicker: "Selected work",
+    kicker: "Work",
     title: "Work that holds the light",
     hoverHint: "Move to explore",
     items: [
