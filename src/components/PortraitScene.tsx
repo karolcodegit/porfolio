@@ -18,8 +18,8 @@ type Props = {
 };
 
 /**
- * Monochrome portrait with eyes→face mask driven by hero progress.
- * CSS vars + opacity only (GPU-friendly). GLB slot via SCENE.useGlb.
+ * Portrait slot: R3F avatar when SCENE.useGlb, else photo.
+ * Eyes→face mask still driven by hero progress (CSS). Reduced-motion → static photo.
  */
 export function PortraitScene({ alt, progressRef, reducedOverride }: Props) {
   const reducedHook = useReducedMotion();
@@ -50,7 +50,7 @@ export function PortraitScene({ alt, progressRef, reducedOverride }: Props) {
       const maskY = lerp(36, 44, face);
       const brightness = lerp(0.55, 1.02, face);
       const contrast = lerp(1.25, 1.05, face);
-      const saturate = lerp(0.05, 0.35, face); // stay monochromatic
+      const saturate = lerp(0.05, 0.45, face);
       const blur = lerp(2.5, 0, face) + dissolve * 10;
       const scale = lerp(1.14, 1, face) + dissolve * 0.08;
       const opacity = 1 - dissolve;
@@ -71,7 +71,6 @@ export function PortraitScene({ alt, progressRef, reducedOverride }: Props) {
       }
     };
 
-    // Initial eyes-only
     apply(0);
 
     const tick = () => {
@@ -91,7 +90,7 @@ export function PortraitScene({ alt, progressRef, reducedOverride }: Props) {
   if (reduced) {
     return (
       <div className="portrait-scene is-static">
-        <PortraitMedia alt={alt} />
+        <PortraitPhoto alt={alt} />
       </div>
     );
   }
@@ -100,7 +99,11 @@ export function PortraitScene({ alt, progressRef, reducedOverride }: Props) {
     <div className="portrait-scene" ref={rootRef}>
       <div ref={glowRef} className="portrait-glow" aria-hidden="true" />
       <div ref={planeRef} className="portrait-plane portrait-plane--masked">
-        <PortraitMedia alt={alt} />
+        {SCENE.useGlb ? (
+          <PortraitGlb alt={alt} progressRef={progressRef} />
+        ) : (
+          <PortraitPhoto alt={alt} />
+        )}
         <div
           ref={silhouetteRef}
           className="portrait-silhouette"
@@ -111,17 +114,13 @@ export function PortraitScene({ alt, progressRef, reducedOverride }: Props) {
   );
 }
 
-function PortraitMedia({ alt }: { alt: string }) {
-  if (SCENE.useGlb) {
-    return <PortraitGlb alt={alt} />;
-  }
-
+function PortraitPhoto({ alt }: { alt: string }) {
   return (
     <img
       src={SCENE.portraitSrc}
       alt={alt}
-      width={1400}
-      height={1750}
+      width={944}
+      height={1300}
       decoding="async"
       fetchPriority="high"
     />

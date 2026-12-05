@@ -22,6 +22,6 @@ npm start
 
 - Canonical: `https://karolznojkiewicz.pl`
 - Content in `src/content` (no CMS, no placeholders)
-- Portrait photo by default; set `SCENE.useGlb = true` in `src/content/index.ts` when `/public/models/karol.glb` exists
+- Hero uses R3F avatar (`SCENE.useGlb`); textured hoodie portrait until a real `/public/models/karol.glb` exists — then set `SCENE.glbReady = true`
 - `_legacy-gatsby/` is archival only
 - Do not deploy unless asked

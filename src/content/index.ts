@@ -16,12 +16,14 @@ export function getContent(locale: Locale): Content {
 }
 
 /**
- * Portrait plane config.
- * When a GLB is ready: set useGlb = true and mount the R3F canvas
- * in PortraitScene instead of the photo plane.
+ * Hero portrait / avatar config.
+ * - useGlb: mount the R3F avatar canvas in the portrait slot
+ * - glbReady: flip true when /public/models/karol.glb exists (real head mesh)
+ * Until then the avatar is a premium textured plane of portraitSrc (Karol’s photo).
  */
 export const SCENE = {
-  useGlb: false,
+  useGlb: true,
+  glbReady: false,
   glbPath: "/models/karol.glb",
-  portraitSrc: "/karol-portrait.png",
+  portraitSrc: "/karol-portrait-hoodie.png",
 } as const;
