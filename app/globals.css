@@ -371,6 +371,12 @@ textarea {
   pointer-events: none;
 }
 
+/* User: hide name + greeting; keep right-side echo strips */
+.hero-name,
+.hero-greeting {
+  display: none !important;
+}
+
 .hero-name {
   position: relative;
   z-index: 5;
