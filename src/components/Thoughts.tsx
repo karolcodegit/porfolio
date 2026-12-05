@@ -15,9 +15,9 @@ import {
 
 gsap.registerPlugin(ScrollTrigger);
 
-/** Scroll distance (vh) pinned per key thought — readable, not empty. */
-const VH_PER_THOUGHT_DESKTOP = 100;
-const VH_PER_THOUGHT_MOBILE = 90;
+/** Scroll distance (vh) pinned per builder thought — readable hold. */
+const VH_PER_THOUGHT_DESKTOP = 95;
+const VH_PER_THOUGHT_MOBILE = 85;
 
 type Props = {
   content: Content;

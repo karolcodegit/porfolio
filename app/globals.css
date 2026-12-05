@@ -48,32 +48,6 @@ body {
   overflow-x: hidden;
 }
 
-.word-reveal-word {
-  display: inline-block;
-  will-change: transform, filter, opacity;
-}
-
-.section-morph-veil {
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  z-index: 30;
-  opacity: 0;
-  background:
-    radial-gradient(
-      ellipse 55% 45% at var(--morph-x, 50%) var(--morph-y, 50%),
-      rgb(232 214 180 / 0.22),
-      transparent 60%
-    ),
-    radial-gradient(
-      ellipse 40% 35% at calc(var(--morph-x, 50%) + 20%) 30%,
-      rgb(142 180 200 / 0.14),
-      transparent 55%
-    );
-  transform: scale(var(--morph-scale, 1));
-  mix-blend-mode: screen;
-}
-
 a {
   color: inherit;
   text-decoration: none;
@@ -166,13 +140,6 @@ textarea {
   opacity: 1;
 }
 
-.nav-links a::before {
-  content: attr(data-index);
-  margin-right: 0.45rem;
-  opacity: 0.4;
-  font-size: 0.62rem;
-}
-
 .lang-toggle {
   background: none;
   border: 0;
@@ -207,13 +174,13 @@ textarea {
 
 .hero {
   position: relative;
-  height: 180svh;
+  height: 160svh;
   background: #030303;
 }
 
 .hero--sequence {
-  /* Shorter scrub: face + identity finish before echoes / next scene */
-  height: 260svh;
+  /* Intro only: face + name + one sentence, then fade */
+  height: 180svh;
 }
 
 .hero--reduced {
@@ -246,7 +213,7 @@ textarea {
   align-content: center;
 }
 
-/* Portrait + orbit: true viewport center; name stays bottom-left */
+/* Portrait centered; name stays bottom-left — never over the face */
 .hero-portrait-slot {
   position: absolute;
   left: 50%;
@@ -281,24 +248,14 @@ textarea {
   mask-image: none;
 }
 
-.constellation-canvas,
-.ambient-field {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-  pointer-events: none;
-}
-
 .portrait-glow {
   position: absolute;
   width: 120%;
   height: 90%;
   border-radius: 50%;
   background:
-    radial-gradient(circle, rgb(232 214 180 / 0.35), transparent 65%);
-  filter: blur(40px);
+    radial-gradient(circle, rgb(232 214 180 / 0.28), transparent 65%);
+  filter: blur(32px);
   z-index: 1;
   will-change: transform, opacity;
 }
@@ -410,39 +367,13 @@ textarea {
   color: var(--accent-soft);
   letter-spacing: 0.02em;
   line-height: 1.45;
-  max-width: 18rem;
+  max-width: 22rem;
   pointer-events: none;
   opacity: 0;
 }
 
 .hero-greeting.is-static {
   opacity: 1;
-}
-
-.presence-orb {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 25;
-  width: 180px;
-  height: 180px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgb(232 214 180 / 0.16),
-    transparent 68%
-  );
-  pointer-events: none;
-  mix-blend-mode: screen;
-  will-change: transform;
-}
-
-.r3f-ambient {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  opacity: 0.55;
 }
 
 .portrait-glb-canvas {
@@ -456,113 +387,6 @@ textarea {
   width: 100% !important;
   height: 100% !important;
   display: block;
-}
-
-.orbit-keywords {
-  /* Origin = head center inside the centered portrait slot */
-  --orbit-rx: 48;
-  --orbit-ry: 36;
-  position: absolute;
-  top: 38%;
-  left: 50%;
-  width: 0;
-  height: 0;
-  z-index: 4;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  pointer-events: none;
-}
-
-.orbit-keywords li {
-  position: absolute;
-  top: 0;
-  left: 0;
-  margin: 0;
-  font-family: var(--display);
-  font-size: clamp(0.85rem, 1.6vw, 1.15rem);
-  font-weight: 650;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent-soft);
-  white-space: nowrap;
-  opacity: 0;
-  transform: translate(-50%, -50%);
-  will-change: transform, opacity, filter;
-}
-
-.orbit-keywords.is-static {
-  position: relative;
-  inset: auto;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.65rem 1.25rem;
-  margin-top: 1.5rem;
-}
-
-.orbit-keywords.is-static li {
-  position: static;
-  opacity: 1;
-  transform: none;
-  font-size: 0.85rem;
-}
-
-.hero-strips {
-  position: relative;
-  grid-column: 3;
-  grid-row: 2;
-  z-index: 6;
-  align-self: end;
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-  width: 100%;
-  max-width: 20rem;
-  margin-left: auto;
-  padding-bottom: 1rem;
-  opacity: 0;
-  pointer-events: none;
-  will-change: transform, opacity;
-}
-
-.hero-strips.is-static {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.hero-strip {
-  display: flex;
-  align-items: baseline;
-  gap: 1rem;
-  padding: 0.85rem 0;
-  border-top: 1px solid rgb(243 239 231 / 0.18);
-  transition: transform 0.25s ease, opacity 0.25s ease;
-}
-
-.hero-strip--2 {
-  margin-left: 8%;
-}
-
-.hero-strip--3 {
-  margin-left: 16%;
-}
-
-.hero-strip:hover {
-  transform: translateX(8px);
-}
-
-.hero-strip span {
-  font-size: 0.65rem;
-  letter-spacing: 0.18em;
-  color: var(--accent);
-}
-
-.hero-strip strong {
-  font-family: var(--display);
-  font-size: clamp(1.25rem, 2.2vw, 1.85rem);
-  font-weight: 700;
-  letter-spacing: -0.035em;
 }
 
 .scroll-cue {
@@ -664,7 +488,7 @@ textarea {
   padding: 4rem 1.25rem;
 }
 
-/* ——— Living quote ——— */
+/* ——— Thesis ——— */
 
 .scene-quote {
   position: relative;
@@ -673,19 +497,18 @@ textarea {
   place-items: center;
   padding: 2.5rem 1.25rem;
   box-sizing: border-box;
-  /* GSAP pin spacing owns the scroll; keep section lean before Memories */
   margin-bottom: 0;
 }
 
 .living-quote {
   position: relative;
   margin: 0;
-  max-width: 18ch;
+  max-width: 20ch;
   font-family: var(--display);
-  font-size: clamp(2.2rem, 6.5vw, 5rem);
+  font-size: clamp(2rem, 5.5vw, 4.25rem);
   font-weight: 700;
   letter-spacing: -0.05em;
-  line-height: 1.05;
+  line-height: 1.08;
   text-align: center;
 }
 
@@ -698,134 +521,210 @@ textarea {
   opacity: 0.55;
 }
 
-/* ——— Memories ——— */
+/* ——— Evidence rooms ——— */
 
-.scene-memories {
-  padding: 0.5rem 0 4rem;
+.scene-rooms {
+  padding: 0.5rem 0 2rem;
 }
 
-.memories-prelude {
+.rooms-prelude {
   width: min(100% - 40px, 1400px);
   margin: 0 auto 1.25rem;
-  font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
   color: var(--muted);
   max-width: 28ch;
 }
 
-.memory-river {
+.room-river {
   display: flex;
   flex-direction: column;
 }
 
-.memory-scene {
+.room-scene {
   position: relative;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  gap: 1rem;
-  padding: 18vh max(20px, calc((100% - 1400px) / 2)) 12vh;
+  gap: 0.85rem;
+  padding: 14vh max(20px, calc((100% - 1400px) / 2)) 10vh;
   overflow: hidden;
   border-top: 1px solid rgb(243 239 231 / 0.07);
 }
 
-.memory-scene.is-mirror {
+.room-scene.is-mirror {
   align-items: flex-end;
   text-align: right;
 }
 
-.memory-veil {
+.room-veil {
   position: absolute;
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 60% 50% at 20% 30%, rgb(201 168 122 / 0.12), transparent 55%),
-    radial-gradient(ellipse 50% 40% at 80% 70%, rgb(142 180 200 / 0.1), transparent 50%);
+    radial-gradient(ellipse 55% 45% at 22% 28%, rgb(201 168 122 / 0.1), transparent 55%),
+    radial-gradient(ellipse 45% 35% at 78% 68%, rgb(142 180 200 / 0.08), transparent 50%);
 }
 
-.memory-scene--education .memory-veil {
-  background: radial-gradient(ellipse at 25% 40%, rgb(201 168 122 / 0.16), transparent 55%);
+.room-scene--foundations .room-veil {
+  background: radial-gradient(ellipse at 25% 40%, rgb(201 168 122 / 0.14), transparent 55%);
 }
 
-.memory-scene--startup .memory-veil {
-  background: radial-gradient(ellipse at 70% 30%, rgb(180 140 120 / 0.14), transparent 55%);
+.room-scene--automation .room-veil {
+  background: radial-gradient(ellipse at 70% 30%, rgb(160 170 150 / 0.12), transparent 55%);
 }
 
-.memory-scene--design .memory-veil {
-  background: radial-gradient(ellipse at 40% 60%, rgb(142 180 200 / 0.14), transparent 55%);
+.room-scene--ai .room-veil {
+  background: radial-gradient(ellipse at 40% 60%, rgb(142 180 200 / 0.12), transparent 55%);
 }
 
-.memory-scene--engineering .memory-veil {
-  background: radial-gradient(ellipse at 60% 40%, rgb(160 170 150 / 0.12), transparent 55%);
+.room-scene--experiments .room-veil {
+  background: radial-gradient(ellipse at 60% 40%, rgb(180 140 120 / 0.12), transparent 55%);
 }
 
-.memory-scene--writing .memory-veil {
-  background: radial-gradient(ellipse at 30% 50%, rgb(200 180 150 / 0.14), transparent 55%);
-}
-
-.memory-realm {
+.room-story {
   position: relative;
   z-index: 1;
   margin: 0;
+  max-width: 34ch;
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  line-height: 1.45;
+  color: rgb(243 239 231 / 0.78);
+}
+
+.room-visual {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 42rem);
+  margin: 0.5rem 0;
+}
+
+.room-scene.is-mirror .room-visual {
+  margin-left: auto;
+}
+
+.room-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgb(243 239 231 / 0.12);
+}
+
+.room-visual-gap {
+  display: grid;
+  place-items: center;
+  min-height: clamp(10rem, 28vh, 18rem);
+  padding: 1.5rem;
+  border: 1px dashed rgb(243 239 231 / 0.22);
+  background: rgb(255 255 255 / 0.02);
+}
+
+.room-visual-gap span {
+  max-width: 28ch;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--muted);
+  text-align: center;
+}
+
+.room-achievement {
+  position: relative;
+  z-index: 1;
+  margin: 0.35rem 0 0;
+  max-width: 28ch;
+  font-family: var(--display);
+  font-size: clamp(1.55rem, 3.4vw, 2.6rem);
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.room-impact {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  max-width: 36ch;
+  font-size: clamp(0.98rem, 1.3vw, 1.1rem);
+  line-height: 1.6;
+  color: rgb(243 239 231 / 0.72);
+}
+
+.room-label {
+  position: relative;
+  z-index: 1;
+  margin: 1.25rem 0 0;
   font-size: 0.72rem;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--accent);
 }
 
-.memory-whisper {
-  position: relative;
-  z-index: 1;
-  margin: 0;
-  max-width: 28ch;
-  font-size: clamp(1.05rem, 2vw, 1.35rem);
-  line-height: 1.45;
-  color: rgb(243 239 231 / 0.72);
-}
-
-.memory-title {
-  position: relative;
-  z-index: 1;
-  margin: 0.5rem 0 0;
-  max-width: 12ch;
-  font-family: var(--display);
-  font-size: clamp(2.8rem, 7.5vw, 6.5rem);
-  font-weight: 800;
-  letter-spacing: -0.055em;
-  line-height: 0.92;
-}
-
-.memory-body {
-  position: relative;
-  z-index: 1;
-  margin: 0.75rem 0 0;
-  max-width: 36ch;
-  font-size: clamp(1rem, 1.35vw, 1.15rem);
-  line-height: 1.65;
-  color: rgb(243 239 231 / 0.78);
-}
-
-.memory-echo {
-  position: relative;
-  z-index: 1;
-  margin: 1.75rem 0 0;
-  font-family: var(--display);
-  font-size: clamp(1.2rem, 2.4vw, 1.85rem);
-  font-style: italic;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: var(--accent-soft);
-  max-width: 22ch;
-}
-
-.memory-scene.is-static .memory-whisper,
-.memory-scene.is-static .memory-title,
-.memory-scene.is-static .memory-body,
-.memory-scene.is-static .memory-echo,
-.memory-scene.is-static .memory-veil {
+.room-scene.is-static .room-story,
+.room-scene.is-static .room-visual,
+.room-scene.is-static .room-achievement,
+.room-scene.is-static .room-impact,
+.room-scene.is-static .room-label {
   opacity: 1;
   filter: none;
   transform: none;
+}
+
+/* ——— Now notebook ——— */
+
+.scene-now {
+  padding: 6rem max(20px, calc((100% - 1400px) / 2)) 4rem;
+}
+
+.now-board {
+  max-width: 42rem;
+  border-top: 1px solid rgb(243 239 231 / 0.14);
+  padding-top: 2rem;
+}
+
+.now-kicker {
+  margin: 0 0 0.75rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.now-title {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.now-lead {
+  margin: 1rem 0 0;
+  max-width: 34ch;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.now-notes {
+  list-style: none;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.now-note {
+  margin: 0;
+  padding: 1.15rem 0;
+  border-top: 1px solid rgb(243 239 231 / 0.1);
+  font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+  line-height: 1.55;
+  max-width: 38ch;
+}
+
+.now-note:last-child {
+  border-bottom: 1px solid rgb(243 239 231 / 0.1);
 }
 
 /* ——— Invite ——— */
@@ -834,23 +733,6 @@ textarea {
   position: relative;
   padding: 8rem max(20px, calc((100% - 1400px) / 2)) 0;
   overflow: hidden;
-}
-
-.invite-field {
-  position: absolute;
-  inset: -10% 0 auto;
-  height: 55%;
-  background:
-    radial-gradient(ellipse at 20% 40%, rgb(201 168 122 / 0.18), transparent 50%),
-    radial-gradient(ellipse at 80% 20%, rgb(142 180 200 / 0.12), transparent 45%);
-  filter: blur(28px);
-  pointer-events: none;
-  animation: aurora-drift 16s ease-in-out infinite alternate;
-}
-
-@keyframes aurora-drift {
-  from { transform: translate3d(-2%, 0, 0) scale(1); }
-  to { transform: translate3d(3%, 4%, 0) scale(1.06); }
 }
 
 .invite-statement {
@@ -1003,13 +885,17 @@ textarea {
 /* ——— Responsive ——— */
 
 @media (width <= 900px) {
-  .memory-scene,
-  .memory-scene.is-mirror {
+  .room-scene,
+  .room-scene.is-mirror {
     align-items: flex-start;
     text-align: left;
     min-height: auto;
     padding-top: 12vh;
     padding-bottom: 10vh;
+  }
+
+  .room-scene.is-mirror .room-visual {
+    margin-left: 0;
   }
 
   .invite-board {
@@ -1057,10 +943,6 @@ textarea {
   .nav-links a {
     opacity: 1;
     color: var(--fg);
-  }
-
-  .nav-links a::before {
-    display: none;
   }
 
   .nav-links.is-open {
@@ -1127,37 +1009,16 @@ textarea {
     margin-inline: auto;
   }
 
-  .hero-strips {
-    grid-column: 1;
-    grid-row: 3;
-    align-self: end;
-    width: min(100%, 360px);
-    max-width: none;
-    margin: 1.5rem auto 0;
-    padding-bottom: 0;
-  }
-
-  .hero-strip--2,
-  .hero-strip--3 {
-    margin-left: 0;
-  }
-
   .scroll-cue {
     grid-column: 1;
-    grid-row: 4;
+    grid-row: 3;
     justify-self: center;
     align-items: center;
     margin-top: 1.25rem;
   }
 
   .hero--sequence {
-    height: 230svh;
-  }
-
-  .orbit-keywords {
-    --orbit-rx: 44;
-    --orbit-ry: 34;
-    top: 36%;
+    height: 170svh;
   }
 
   .thought--0,
@@ -1170,8 +1031,8 @@ textarea {
 
   .invite-statement,
   .living-quote,
-  .memory-title {
-    font-size: clamp(2.4rem, 12vw, 4rem);
+  .room-achievement {
+    font-size: clamp(2rem, 10vw, 3.4rem);
   }
 
   .invite-form label {
@@ -1199,10 +1060,6 @@ textarea {
   }
 
   .scroll-cue i {
-    animation: none;
-  }
-
-  .invite-field {
     animation: none;
   }
 }

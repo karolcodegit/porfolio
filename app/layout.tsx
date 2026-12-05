@@ -18,6 +18,7 @@ const syne = Syne({
 });
 
 const siteUrl = "https://karolznojkiewicz.pl";
+const portrait = "/karol-portrait-hoodie.png";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -42,7 +43,7 @@ export const metadata: Metadata = {
     description: pl.seo.description,
     images: [
       {
-        url: "/karol-portrait.png",
+        url: portrait,
         alt: "Karol Znojkiewicz",
       },
     ],
@@ -51,10 +52,10 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: pl.seo.title,
     description: pl.seo.description,
-    images: ["/karol-portrait.png"],
+    images: [portrait],
   },
   icons: {
-    icon: "/karol-portrait.png",
+    icon: portrait,
   },
 };
 
@@ -79,14 +80,14 @@ export default function RootLayout({
         url: siteUrl,
         email: "pomoc@karolznojkiewicz.pl",
         telephone: "+48 534 814 344",
-        image: `${siteUrl}/karol-portrait.png`,
-        jobTitle: "Founder, developer, designer, educator",
+        image: `${siteUrl}${portrait}`,
+        jobTitle: "Builder of systems, automation and AI for education",
         knowsAbout: [
-          "React",
-          "Education technology",
-          "Product design",
+          "Systems design",
+          "Automation",
           "AI",
-          "Frontend",
+          "Education technology",
+          "React",
         ],
         address: [
           {

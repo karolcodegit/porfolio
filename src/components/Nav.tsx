@@ -50,13 +50,13 @@ export function Nav({ content }: Props) {
             className={open ? "nav-links is-open" : "nav-links"}
             id="main-nav"
           >
-            <a href="#thoughts" onClick={close} data-index="01">
+            <a href="#thoughts" onClick={close}>
               {t.thoughts}
             </a>
-            <a href="#memories" onClick={close} data-index="02">
-              {t.memories}
+            <a href="#rooms" onClick={close}>
+              {t.rooms}
             </a>
-            <a href="#invite" onClick={close} data-index="03">
+            <a href="#invite" onClick={close}>
               {t.invite}
             </a>
             <Link

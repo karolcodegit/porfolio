@@ -6,8 +6,8 @@ export type {
   Content,
   Locale,
   Thought,
-  Quote,
-  Memory,
+  Room,
+  NowNote,
 } from "./types";
 export { en, pl };
 
