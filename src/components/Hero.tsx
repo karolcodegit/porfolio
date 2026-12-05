@@ -38,18 +38,10 @@ export function Hero({ content }: Props) {
     const name = nameRef.current;
     const cue = cueRef.current;
     const greeting = greetingRef.current;
-    const letters = name
-      ? Array.from(name.querySelectorAll<HTMLElement>("[data-letter]"))
-      : [];
 
-    gsap.set(letters, {
-      opacity: 0,
-      filter: "blur(10px)",
-      yPercent: 18,
-      scale: 0.96,
-      transformOrigin: "50% 100%",
-    });
-    if (greeting) gsap.set(greeting, { opacity: 0, filter: "blur(8px)", y: 10 });
+    // Whole-name fade — remember the person, not kinetic letter effects
+    if (name) gsap.set(name, { opacity: 0 });
+    if (greeting) gsap.set(greeting, { opacity: 0 });
     if (cue) gsap.set(cue, { opacity: 0.55 });
 
     const tl = gsap.timeline({
@@ -64,92 +56,20 @@ export function Hero({ content }: Props) {
       },
     });
 
-    // Name: reveal → long readable hold → exit without blur
-    if (letters.length) {
-      tl.to(
-        letters,
-        {
-          opacity: 1,
-          filter: "blur(0px)",
-          yPercent: 0,
-          scale: 1,
-          stagger: 0.018,
-          ease: "none",
-          duration: 0.08,
-        },
-        0.3,
-      );
-      tl.set(
-        letters,
-        { opacity: 1, filter: "blur(0px)", yPercent: 0, scale: 1 },
-        0.4,
-      );
-      tl.to(
-        letters,
-        {
-          opacity: 1,
-          filter: "blur(0px)",
-          yPercent: 0,
-          scale: 1,
-          ease: "none",
-          duration: 0.28,
-        },
-        0.4,
-      );
-      tl.to(
-        letters,
-        {
-          opacity: 0,
-          filter: "blur(0px)",
-          yPercent: -14,
-          scale: 1,
-          stagger: 0.01,
-          ease: "none",
-          duration: 0.1,
-        },
-        0.72,
-      );
+    if (name) {
+      tl.to(name, { opacity: 1, ease: "none", duration: 0.08 }, 0.3);
+      tl.to(name, { opacity: 1, ease: "none", duration: 0.34 }, 0.38);
+      tl.to(name, { opacity: 0, ease: "none", duration: 0.08 }, 0.72);
     }
 
     if (greeting) {
-      tl.to(
-        greeting,
-        {
-          opacity: 1,
-          filter: "blur(0px)",
-          y: 0,
-          ease: "none",
-          duration: 0.06,
-        },
-        0.38,
-      );
-      tl.set(greeting, { opacity: 1, filter: "blur(0px)", y: 0 }, 0.45);
-      tl.to(
-        greeting,
-        {
-          opacity: 1,
-          filter: "blur(0px)",
-          y: 0,
-          ease: "none",
-          duration: 0.2,
-        },
-        0.45,
-      );
-      tl.to(
-        greeting,
-        {
-          opacity: 0,
-          filter: "blur(0px)",
-          y: -12,
-          ease: "none",
-          duration: 0.08,
-        },
-        0.68,
-      );
+      tl.to(greeting, { opacity: 1, ease: "none", duration: 0.06 }, 0.38);
+      tl.to(greeting, { opacity: 1, ease: "none", duration: 0.24 }, 0.44);
+      tl.to(greeting, { opacity: 0, ease: "none", duration: 0.08 }, 0.68);
     }
 
     if (cue) {
-      tl.to(cue, { opacity: 0, y: -16, ease: "none", duration: 0.1 }, 0.18);
+      tl.to(cue, { opacity: 0, ease: "none", duration: 0.1 }, 0.18);
     }
 
     requestAnimationFrame(() => ScrollTrigger.refresh());
@@ -169,7 +89,6 @@ export function Hero({ content }: Props) {
       const p = progressRef.current;
       const show = smoothstep(0.86, 0.98, p);
       cards.style.opacity = String(show);
-      cards.style.transform = `translate3d(0, ${(1 - show) * 28}px, 0)`;
       cards.style.pointerEvents = show > 0.6 ? "auto" : "none";
       raf = requestAnimationFrame(tick);
     };
@@ -179,24 +98,8 @@ export function Hero({ content }: Props) {
 
   const identity = (
     <div className="hero-identity">
-      <h1
-        className="hero-name"
-        ref={reduced ? undefined : nameRef}
-        aria-label={t.name}
-      >
-        {reduced
-          ? t.name
-          : t.name.split("").map((ch, i) =>
-              ch === " " ? (
-                <span key={`sp-${i}`} className="hero-name-space">
-                  {" "}
-                </span>
-              ) : (
-                <span key={`l-${i}`} data-letter className="hero-name-letter">
-                  {ch}
-                </span>
-              ),
-            )}
+      <h1 className="hero-name" ref={reduced ? undefined : nameRef}>
+        {t.name}
       </h1>
       <p
         className={`hero-greeting${reduced ? " is-static" : ""}`}

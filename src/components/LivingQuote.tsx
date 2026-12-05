@@ -5,12 +5,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef, useState } from "react";
 import type { Content } from "../content";
 import { useReducedMotion } from "../hooks/useReducedMotion";
-import {
-  READING_END,
-  REVEAL_END,
-  TEXT_CLEAR,
-  TEXT_HIDDEN,
-} from "../scroll/readableReveal";
+import { REVEAL_END, TEXT_CLEAR, TEXT_HIDDEN } from "../scroll/readableReveal";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -51,7 +46,7 @@ export function LivingQuote({ content }: Props) {
           if (p < REVEAL_END) return;
           const reading = Math.min(
             1,
-            Math.max(0, (p - REVEAL_END) / (READING_END - REVEAL_END)),
+            Math.max(0, (p - REVEAL_END) / (1 - REVEAL_END)),
           );
           const next = Math.min(
             quotes.length - 1,
@@ -66,19 +61,8 @@ export function LivingQuote({ content }: Props) {
     tl.set(line, { ...TEXT_CLEAR }, REVEAL_END);
     tl.to(
       line,
-      { ...TEXT_CLEAR, ease: "none", duration: READING_END - REVEAL_END },
+      { ...TEXT_CLEAR, ease: "none", duration: 1 - REVEAL_END },
       REVEAL_END,
-    );
-    tl.to(
-      line,
-      {
-        opacity: 0.65,
-        filter: "blur(0px)",
-        scale: 1,
-        ease: "none",
-        duration: 1 - READING_END,
-      },
-      READING_END,
     );
 
     return () => {

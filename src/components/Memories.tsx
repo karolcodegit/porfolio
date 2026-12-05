@@ -37,12 +37,8 @@ export function Memories({ content }: Props) {
       const veil = scene.querySelector("[data-veil]");
       const copy = [whisper, title, body, echo].filter(Boolean);
 
-      gsap.set([whisper, title, body], {
-        ...TEXT_HIDDEN,
-        y: 28,
-      });
-      gsap.set(echo, { ...TEXT_HIDDEN, x: 18, opacity: 0 });
-      gsap.set(veil, { opacity: 0.2, scale: 1.06 });
+      gsap.set(copy, { ...TEXT_HIDDEN });
+      gsap.set(veil, { opacity: 0.35, scale: 1 });
 
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -56,55 +52,23 @@ export function Memories({ content }: Props) {
         },
       });
 
-      // Reveal → long readable hold while pinned
-      tl.to(veil, { opacity: 0.55, scale: 1, ease: "none", duration: REVEAL_END }, 0);
+      // Copy arrives clearly — no sliding veil theatrics
       tl.to(
-        whisper,
-        { ...TEXT_CLEAR, y: 0, ease: "none", duration: REVEAL_END * 0.85 },
+        [whisper, title, body],
+        { ...TEXT_CLEAR, ease: "none", duration: REVEAL_END },
         0,
       );
       tl.to(
-        title,
-        { ...TEXT_CLEAR, y: 0, ease: "none", duration: REVEAL_END * 0.9 },
-        REVEAL_END * 0.15,
-      );
-      tl.to(
-        body,
-        { ...TEXT_CLEAR, y: 0, ease: "none", duration: REVEAL_END * 0.9 },
+        echo,
+        { opacity: 0.9, filter: "blur(0px)", scale: 1, ease: "none", duration: REVEAL_END },
         REVEAL_END * 0.35,
       );
-      tl.to(
-        echo,
-        {
-          opacity: 0.9,
-          filter: "blur(0px)",
-          scale: 1,
-          x: 0,
-          ease: "none",
-          duration: REVEAL_END * 0.85,
-        },
-        REVEAL_END * 0.45,
-      );
-      tl.set(
-        copy,
-        { opacity: 1, filter: "blur(0px)", scale: 1, y: 0, x: 0 },
-        REVEAL_END,
-      );
-      // echo slightly softer but sharp
-      tl.set(echo, { opacity: 0.9, filter: "blur(0px)", scale: 1, x: 0 }, REVEAL_END);
+      tl.set(copy, { ...TEXT_CLEAR }, REVEAL_END);
+      tl.set(echo, { opacity: 0.9, filter: "blur(0px)", scale: 1 }, REVEAL_END);
 
-      // Reading 20–100%: stay fully readable (no exit blur)
       tl.to(
         copy,
-        {
-          opacity: 1,
-          filter: "blur(0px)",
-          scale: 1,
-          y: 0,
-          x: 0,
-          ease: "none",
-          duration: 1 - REVEAL_END,
-        },
+        { ...TEXT_CLEAR, ease: "none", duration: 1 - REVEAL_END },
         REVEAL_END,
       );
 

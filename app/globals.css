@@ -583,7 +583,6 @@ textarea {
   height: 2.5rem;
   background: linear-gradient(to bottom, var(--accent), transparent);
   display: block;
-  animation: cue-pulse 2.4s ease-in-out infinite;
 }
 
 @keyframes cue-pulse {

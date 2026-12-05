@@ -45,12 +45,8 @@ export function Thoughts({ content }: Props) {
     );
     if (!nodes.length) return;
 
-    nodes.forEach((node, i) => {
-      gsap.set(node, {
-        ...TEXT_HIDDEN,
-        xPercent: i % 2 === 0 ? -8 : 10,
-        yPercent: 6,
-      });
+    nodes.forEach((node) => {
+      gsap.set(node, { ...TEXT_HIDDEN });
     });
 
     const mobile = window.matchMedia("(max-width: 800px)").matches;
@@ -77,38 +73,21 @@ export function Thoughts({ content }: Props) {
 
       tl.to(
         node,
-        {
-          ...TEXT_CLEAR,
-          xPercent: 0,
-          yPercent: 0,
-          ease: "none",
-          duration: revealAt - enter,
-        },
+        { ...TEXT_CLEAR, ease: "none", duration: revealAt - enter },
         enter,
       );
-      tl.set(node, { ...TEXT_CLEAR, xPercent: 0, yPercent: 0 }, revealAt);
+      tl.set(node, { ...TEXT_CLEAR }, revealAt);
 
       // Long readable hold while section stays pinned
       tl.to(
         node,
-        {
-          ...TEXT_CLEAR,
-          xPercent: 0,
-          yPercent: 0,
-          ease: "none",
-          duration: readingAt - revealAt,
-        },
+        { ...TEXT_CLEAR, ease: "none", duration: readingAt - revealAt },
         revealAt,
       );
 
       tl.to(
         node,
-        {
-          ...TEXT_EXIT,
-          yPercent: -8,
-          ease: "none",
-          duration: leave - readingAt,
-        },
+        { ...TEXT_EXIT, ease: "none", duration: leave - readingAt },
         readingAt,
       );
     });

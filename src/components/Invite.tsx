@@ -5,7 +5,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { FormEvent, useEffect, useRef } from "react";
 import type { Content } from "../content";
 import { useReducedMotion } from "../hooks/useReducedMotion";
-import { WordReveal } from "./WordReveal";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -13,56 +12,58 @@ type Props = {
   content: Content;
 };
 
-/** First-person invitation — talk to Karol, not “contact us”. */
+/** First-person invitation — the ask matters more than word-stagger effects. */
 export function Invite({ content }: Props) {
   const sectionRef = useRef<HTMLElement>(null);
+  const statementRef = useRef<HTMLHeadingElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const t = content.invite;
 
   useEffect(() => {
+    if (reduced) return;
+    const statement = statementRef.current;
     const panel = panelRef.current;
-    if (!panel || reduced) return;
+    const triggers: ScrollTrigger[] = [];
 
-    gsap.set(panel, { opacity: 0, filter: "blur(12px)", y: 28, scale: 0.98 });
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: panel,
-        start: "top 85%",
-        end: "+=120vh",
-        scrub: 0.45,
-      },
-    });
-    // Reveal → long readable hold (no exit blur)
-    tl.to(
-      panel,
-      {
-        opacity: 1,
-        filter: "blur(0px)",
-        y: 0,
-        scale: 1,
-        ease: "none",
-        duration: 0.15,
-      },
-      0,
-    );
-    tl.set(panel, { opacity: 1, filter: "blur(0px)", y: 0, scale: 1 }, 0.15);
-    tl.to(
-      panel,
-      {
-        opacity: 1,
-        filter: "blur(0px)",
-        y: 0,
-        scale: 1,
-        ease: "none",
-        duration: 0.85,
-      },
-      0.15,
-    );
+    if (statement) {
+      gsap.set(statement, { opacity: 0 });
+      triggers.push(
+        ScrollTrigger.create({
+          trigger: statement,
+          start: "top 85%",
+          once: true,
+          onEnter: () => {
+            gsap.to(statement, {
+              opacity: 1,
+              duration: 0.7,
+              ease: "power2.out",
+            });
+          },
+        }),
+      );
+    }
+
+    if (panel) {
+      gsap.set(panel, { opacity: 0 });
+      triggers.push(
+        ScrollTrigger.create({
+          trigger: panel,
+          start: "top 88%",
+          once: true,
+          onEnter: () => {
+            gsap.to(panel, {
+              opacity: 1,
+              duration: 0.65,
+              ease: "power2.out",
+            });
+          },
+        }),
+      );
+    }
 
     return () => {
-      tl.scrollTrigger?.kill();
-      tl.kill();
+      triggers.forEach((t) => t.kill());
     };
   }, [reduced, content.locale]);
 
@@ -79,23 +80,19 @@ export function Invite({ content }: Props) {
 
   return (
     <section className="scene scene-invite" id="invite" ref={sectionRef}>
-      {reduced ? (
-        <h2 className="invite-statement">{t.statement}</h2>
-      ) : (
-        <WordReveal
-          as="h2"
-          className="invite-statement"
-          text={t.statement}
-          triggerRef={sectionRef}
-          scrub={0.45}
-          start="top 80%"
-          end="+=130vh"
-          stagger={0.03}
-          exit={false}
-        />
-      )}
+      <h2
+        className="invite-statement"
+        ref={reduced ? undefined : statementRef}
+        style={reduced ? undefined : { opacity: 0 }}
+      >
+        {t.statement}
+      </h2>
 
-      <div className="invite-board" ref={panelRef}>
+      <div
+        className="invite-board"
+        ref={panelRef}
+        style={reduced ? undefined : { opacity: 0 }}
+      >
         <aside className="invite-aside">
           <p className="invite-lead">{t.lead}</p>
           <a className="invite-email" href={`mailto:${t.email}`}>
