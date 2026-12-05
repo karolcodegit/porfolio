@@ -1,0 +1,117 @@
+import type { Content } from "./types";
+
+export const en: Content = {
+  locale: "en",
+  seo: {
+    title: "Karol Znojkiewicz — React & Gatsby Developer | Poznań & Almere",
+    description:
+      "I build fast, responsive sites with React and Gatsby. Over 5 years of experience. Portfolio includes CEEA Poznań. Based in Poznań and Almere.",
+  },
+  nav: {
+    homeAria: "Karol Znojkiewicz — home",
+    about: "About",
+    projects: "Work",
+    tools: "Tools",
+    contact: "Contact",
+    menu: "Menu",
+    close: "Close",
+    langLabel: "PL",
+    langAria: "Przełącz na polski",
+  },
+  hero: {
+    eyebrow: "React developer · Poznań / Almere",
+    firstName: "Karol",
+    lastName: "Znojkiewicz",
+    lead: "React & Gatsby developer. Sites that balance aesthetics with performance.",
+    ctaPrimary: "See selected work",
+    ctaSecondary: "Get in touch",
+    scroll: "Scroll",
+    scrollAria: "Scroll to the next section",
+  },
+  portrait: {
+    kicker: "01 — Approach",
+    statementBefore: "I code with ",
+    statementEm: "people",
+    statementAfter: "not only screens.",
+    captionLine1: "Calm process.",
+    captionLine2: "Deliberate result.",
+    imageAlt: "Karol Znojkiewicz, React developer",
+  },
+  about: {
+    kicker: "02 — About",
+    locations: "Poznań, Poland\nAlmere, Netherlands",
+    titleLine1: "I make digital things",
+    titleBeforeEm: "that are ",
+    titleEm: "simple to use",
+    titleAfter: "and good to look at.",
+    p1: "I combine frontend development with a sense of design. I like order, fast sites, and interfaces that don’t need a manual.",
+    p2: "From first sketch to launch — I stay close to the goal, communicate clearly, and care about the details that make the difference.",
+  },
+  projects: {
+    kicker: "03 — Selected work",
+    title: "Selected work",
+    items: [
+      {
+        number: "01",
+        title: "CEEA Poznań",
+        type: "Conference site",
+        description:
+          "A clear event site that organises a rich programme and helps participants reach the essentials quickly.",
+        tags: ["React", "Gatsby", "GraphQL"],
+      },
+      {
+        number: "02",
+        title: "Admin Panel TOTP",
+        type: "Web app",
+        description:
+          "A secure access-management tool. Complex technical process translated into a calm, understandable interface.",
+        tags: ["React", "TOTP", "REST API"],
+      },
+      {
+        number: "03",
+        title: "Participant Panel",
+        type: "Event platform",
+        description:
+          "A comfortable participant space with magic-link login — no passwords, no extra steps, no friction.",
+        tags: ["Magic link", "React", "UX"],
+      },
+    ],
+  },
+  tools: {
+    kicker: "04 — Tools",
+    side: "A proven set.\nNo tech for tech’s sake.",
+    title: "Technology should help, not get in the way.",
+    items: [
+      "React",
+      "Gatsby",
+      "JavaScript",
+      "HTML / CSS",
+      "Tailwind",
+      "GraphQL",
+      "Git",
+    ],
+  },
+  contact: {
+    kicker: "05 — Contact",
+    titleBefore: "Have an idea?",
+    titleEm: "Let’s talk.",
+    lead: "Write a few words about the project. I’ll reply clearly — usually within one business day.",
+    email: "pomoc@karolznojkiewicz.pl",
+    phone: "+48 534 814 344",
+    phoneHref: "tel:+48534814344",
+    locations: "Poznań & Almere",
+    nameLabel: "Name",
+    namePlaceholder: "What’s your name?",
+    emailLabel: "Email",
+    emailPlaceholder: "you@email.com",
+    messageLabel: "Message",
+    messagePlaceholder: "Tell me briefly about your project...",
+    submit: "Send message",
+    mailSubject: (name) => `Message from ${name}`,
+    mailBody: (message, email) => `${message}\n\nReply-to: ${email}`,
+  },
+  footer: {
+    rights: `© ${new Date().getFullYear()} Karol Znojkiewicz`,
+    top: "Back up ↑",
+  },
+};

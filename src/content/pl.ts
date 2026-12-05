@@ -1,0 +1,117 @@
+import type { Content } from "./types";
+
+export const pl: Content = {
+  locale: "pl",
+  seo: {
+    title: "Karol Znojkiewicz — Programista React i Gatsby | Poznań & Almere",
+    description:
+      "Tworzę szybkie, responsywne strony w React i Gatsby. Ponad 5 lat doświadczenia. Portfolio: m.in. CEEA Poznań. Kontakt: Poznań i Almere.",
+  },
+  nav: {
+    homeAria: "Karol Znojkiewicz — strona główna",
+    about: "O mnie",
+    projects: "Realizacje",
+    tools: "Narzędzia",
+    contact: "Kontakt",
+    menu: "Menu",
+    close: "Zamknij",
+    langLabel: "EN",
+    langAria: "Switch to English",
+  },
+  hero: {
+    eyebrow: "React developer · Poznań / Almere",
+    firstName: "Karol",
+    lastName: "Znojkiewicz",
+    lead: "Programista React i Gatsby. Strony, które łączą estetykę z działaniem.",
+    ctaPrimary: "Zobacz realizacje",
+    ctaSecondary: "Napisz do mnie",
+    scroll: "Przewiń",
+    scrollAria: "Przewiń do następnej sekcji",
+  },
+  portrait: {
+    kicker: "01 — Podejście",
+    statementBefore: "Koduję z myślą o ",
+    statementEm: "ludziach",
+    statementAfter: "nie tylko o ekranach.",
+    captionLine1: "Spokojny proces.",
+    captionLine2: "Przemyślany efekt.",
+    imageAlt: "Karol Znojkiewicz, React developer",
+  },
+  about: {
+    kicker: "02 — O mnie",
+    locations: "Poznań, Polska\nAlmere, Holandia",
+    titleLine1: "Tworzę cyfrowe rzeczy,",
+    titleBeforeEm: "które są ",
+    titleEm: "proste w użyciu",
+    titleAfter: "i dobre do oglądania.",
+    p1: "Łączę frontend development z wyczuciem projektu. Lubię porządek, szybkie strony i interfejsy, które nie wymagają instrukcji.",
+    p2: "Od pierwszego szkicu do wdrożenia — pracuję blisko celu, komunikuję się konkretnie i dbam o detale, które robią różnicę.",
+  },
+  projects: {
+    kicker: "03 — Wybrane realizacje",
+    title: "Wybrane prace",
+    items: [
+      {
+        number: "01",
+        title: "CEEA Poznań",
+        type: "Serwis konferencyjny",
+        description:
+          "Czytelny serwis wydarzenia, który porządkuje rozbudowany program i pomaga uczestnikom szybko dotrzeć do najważniejszych informacji.",
+        tags: ["React", "Gatsby", "GraphQL"],
+      },
+      {
+        number: "02",
+        title: "Panel Admina TOTP",
+        type: "Aplikacja webowa",
+        description:
+          "Bezpieczne narzędzie do zarządzania dostępem. Złożony proces techniczny przełożony na spokojny, zrozumiały interfejs.",
+        tags: ["React", "TOTP", "REST API"],
+      },
+      {
+        number: "03",
+        title: "Panel Uczestnika",
+        type: "Platforma wydarzenia",
+        description:
+          "Wygodna przestrzeń uczestnika z logowaniem magic link — bez haseł, zbędnych kroków i tarcia po drodze.",
+        tags: ["Magic link", "React", "UX"],
+      },
+    ],
+  },
+  tools: {
+    kicker: "04 — Narzędzia",
+    side: "Sprawdzony zestaw.\nBez technologii dla technologii.",
+    title: "Technologia ma pomagać, nie przeszkadzać.",
+    items: [
+      "React",
+      "Gatsby",
+      "JavaScript",
+      "HTML / CSS",
+      "Tailwind",
+      "GraphQL",
+      "Git",
+    ],
+  },
+  contact: {
+    kicker: "05 — Kontakt",
+    titleBefore: "Masz pomysł?",
+    titleEm: "Porozmawiajmy.",
+    lead: "Napisz kilka słów o projekcie. Odpowiem konkretnie — zwykle w ciągu jednego dnia roboczego.",
+    email: "pomoc@karolznojkiewicz.pl",
+    phone: "+48 534 814 344",
+    phoneHref: "tel:+48534814344",
+    locations: "Poznań & Almere",
+    nameLabel: "Imię",
+    namePlaceholder: "Jak masz na imię?",
+    emailLabel: "E-mail",
+    emailPlaceholder: "twoj@email.pl",
+    messageLabel: "Wiadomość",
+    messagePlaceholder: "Opowiedz krótko o swoim projekcie...",
+    submit: "Wyślij wiadomość",
+    mailSubject: (name) => `Wiadomość od ${name}`,
+    mailBody: (message, email) => `${message}\n\nE-mail zwrotny: ${email}`,
+  },
+  footer: {
+    rights: `© ${new Date().getFullYear()} Karol Znojkiewicz`,
+    top: "Do góry ↑",
+  },
+};
