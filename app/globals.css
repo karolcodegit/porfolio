@@ -1,4 +1,6 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
   --bg: #050505;
@@ -11,8 +13,8 @@
   --cool: #8eb4c8;
   --glass: rgb(255 255 255 / 0.04);
   --glass-border: rgb(255 255 255 / 0.1);
-  --display: "Syne", "Avenir Next", sans-serif;
-  --body: "Manrope", "Avenir Next", sans-serif;
+  --display: var(--font-display), "Avenir Next", sans-serif;
+  --body: var(--font-body), "Avenir Next", sans-serif;
 }
 
 *,
@@ -380,7 +382,6 @@ textarea {
   z-index: 25;
   width: 180px;
   height: 180px;
-  margin: -90px 0 0 -90px;
   border-radius: 50%;
   background: radial-gradient(
     circle,
@@ -390,6 +391,24 @@ textarea {
   pointer-events: none;
   mix-blend-mode: screen;
   will-change: transform;
+}
+
+.r3f-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.portrait-glb-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.portrait-glb-canvas canvas {
+  width: 100% !important;
+  height: 100% !important;
 }
 
 .orbit-keywords {

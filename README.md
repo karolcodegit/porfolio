@@ -1,6 +1,8 @@
-# Karol Znojkiewicz — portfolio
+# Karol Znojkiewicz — digital personality
 
-Vite + React 19 + TypeScript + Tailwind v4, ported from the [Figma Make](https://www.figma.com/make/txksdid9ns1UD15vAs7Sjm/Porfolio) design ([live preview](https://pair-many-44504694.figma.site/)).
+Next.js 15 · React 19 · Tailwind CSS 3 · GSAP ScrollTrigger · Lenis · Motion · Three.js / R3F.
+
+First-person guided experience (thoughts, quotes, memories, invite). PL default; EN via nav (`?lang=en`).
 
 ## Run locally
 
@@ -9,15 +11,17 @@ npm install
 npm run dev
 ```
 
+Open [http://127.0.0.1:5173](http://127.0.0.1:5173).
+
 ```bash
 npm run build
-npm run preview
+npm start
 ```
 
 ## Notes
 
-- PL default; EN via nav toggle (`?lang=en`).
-- Canonical: `https://karolznojkiewicz.pl` (indexable).
-- Portrait: CSS 3D plane (`public/karol-portrait.png`). Set `SCENE.useGlb` in `src/content/index.ts` when a GLB is ready.
-- Previous Gatsby tree kept in `_legacy-gatsby/` (not part of the Vite app).
-- Do not deploy unless asked.
+- Canonical: `https://karolznojkiewicz.pl`
+- Content in `src/content` (no CMS, no placeholders)
+- Portrait photo by default; set `SCENE.useGlb = true` in `src/content/index.ts` when `/public/models/karol.glb` exists
+- `_legacy-gatsby/` is archival only
+- Do not deploy unless asked

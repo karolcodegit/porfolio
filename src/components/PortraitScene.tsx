@@ -1,6 +1,14 @@
+"use client";
+
+import dynamic from "next/dynamic";
 import { useEffect, useRef, type MutableRefObject } from "react";
 import { SCENE } from "../content";
 import { useReducedMotion } from "../hooks/useReducedMotion";
+
+const PortraitGlb = dynamic(
+  () => import("./r3f/PortraitGlb").then((m) => m.PortraitGlb),
+  { ssr: false, loading: () => <div className="portrait-glb-slot" /> },
+);
 
 type Props = {
   alt: string;
@@ -105,14 +113,7 @@ export function PortraitScene({ alt, progressRef, reducedOverride }: Props) {
 
 function PortraitMedia({ alt }: { alt: string }) {
   if (SCENE.useGlb) {
-    return (
-      <div
-        className="portrait-glb-slot"
-        data-glb-path={SCENE.glbPath}
-        aria-label={alt}
-        role="img"
-      />
-    );
+    return <PortraitGlb alt={alt} />;
   }
 
   return (

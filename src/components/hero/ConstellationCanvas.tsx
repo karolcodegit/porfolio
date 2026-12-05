@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect, useRef, type MutableRefObject } from "react";
 import { SCENE } from "../../content";
 import { useScrollVelocity } from "../../scroll/SmoothScroll";
