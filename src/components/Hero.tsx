@@ -17,6 +17,8 @@ type Props = {
 
 /**
  * Cinematic opening where Karol appears — then hands the visitor his mind.
+ * Composition: portrait is the hero (clear, lower); name lives in a dedicated
+ * left / below area — never over the eyes.
  * Beats: eyes → face → name → orbit keywords → constellation → memory echoes.
  */
 export function Hero({ content }: Props) {
@@ -148,20 +150,51 @@ export function Hero({ content }: Props) {
     return () => cancelAnimationFrame(raf);
   }, [reduced]);
 
+  const identity = (
+    <div className="hero-identity">
+      <h1
+        className="hero-name"
+        ref={reduced ? undefined : nameRef}
+        aria-label={t.name}
+      >
+        {reduced
+          ? t.name
+          : t.name.split("").map((ch, i) =>
+              ch === " " ? (
+                <span key={`sp-${i}`} className="hero-name-space">
+                  {" "}
+                </span>
+              ) : (
+                <span key={`l-${i}`} data-letter className="hero-name-letter">
+                  {ch}
+                </span>
+              ),
+            )}
+      </h1>
+      <p
+        className={`hero-greeting${reduced ? " is-static" : ""}`}
+        ref={reduced ? undefined : greetingRef}
+      >
+        {t.greeting}
+      </p>
+      {reduced ? (
+        <OrbitKeywords keywords={t.keywords} progressRef={progressRef} reduced />
+      ) : null}
+    </div>
+  );
+
   if (reduced) {
     return (
       <section className="hero hero--reduced" id="start" ref={sectionRef}>
         <div className="hero-stage">
-          <PortraitScene
-            alt={t.portraitAlt}
-            progressRef={progressRef}
-            reducedOverride
-          />
-          <div className="hero-copy">
-            <h1 className="hero-name">{t.name}</h1>
-            <p className="hero-greeting is-static">{t.greeting}</p>
-            <OrbitKeywords keywords={t.keywords} progressRef={progressRef} reduced />
+          <div className="hero-portrait-slot">
+            <PortraitScene
+              alt={t.portraitAlt}
+              progressRef={progressRef}
+              reducedOverride
+            />
           </div>
+          {identity}
           <div className="hero-strips is-static">
             {echoes.map((echo, i) => (
               <a
@@ -182,28 +215,14 @@ export function Hero({ content }: Props) {
   return (
     <section className="hero hero--sequence" id="start" ref={sectionRef}>
       <div className="hero-stage">
-        <PortraitScene alt={t.portraitAlt} progressRef={progressRef} />
         <ConstellationCanvas progressRef={progressRef} projects={echoes} />
 
-        <OrbitKeywords keywords={t.keywords} progressRef={progressRef} />
+        <div className="hero-portrait-slot">
+          <PortraitScene alt={t.portraitAlt} progressRef={progressRef} />
+          <OrbitKeywords keywords={t.keywords} progressRef={progressRef} />
+        </div>
 
-        <h1 className="hero-name" ref={nameRef} aria-label={t.name}>
-          {t.name.split("").map((ch, i) =>
-            ch === " " ? (
-              <span key={`sp-${i}`} className="hero-name-space">
-                {" "}
-              </span>
-            ) : (
-              <span key={`l-${i}`} data-letter className="hero-name-letter">
-                {ch}
-              </span>
-            ),
-          )}
-        </h1>
-
-        <p className="hero-greeting" ref={greetingRef}>
-          {t.greeting}
-        </p>
+        {identity}
 
         <div className="hero-strips" ref={cardsRef}>
           {echoes.map((echo, i) => (
