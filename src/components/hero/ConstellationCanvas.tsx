@@ -1,7 +1,8 @@
 import { useEffect, useRef, type MutableRefObject } from "react";
 import { SCENE } from "../../content";
-import type { Project } from "../../content";
 import { useScrollVelocity } from "../../scroll/SmoothScroll";
+
+type Echo = { number: string; title: string };
 
 type CardTarget = {
   x: number;
@@ -24,7 +25,7 @@ type Particle = {
 type Props = {
   /** Hero sequence progress 0–1. */
   progressRef: MutableRefObject<number>;
-  projects: Project[];
+  projects: Echo[];
   /** Fired when cards should be HTML-visible (0–1). */
   onCardProgress?: (amount: number) => void;
   enabled?: boolean;

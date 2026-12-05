@@ -357,11 +357,39 @@ textarea {
   text-align: center;
 }
 
-.hero-headline-static {
-  margin: 1rem 0 0;
-  color: var(--muted);
-  font-size: 1rem;
-  line-height: 1.5;
+.hero-greeting {
+  position: relative;
+  z-index: 5;
+  margin: 1.25rem 0 0;
+  text-align: center;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  color: var(--accent-soft);
+  letter-spacing: 0.02em;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.hero-greeting.is-static {
+  opacity: 1;
+}
+
+.presence-orb {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 25;
+  width: 180px;
+  height: 180px;
+  margin: -90px 0 0 -90px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgb(232 214 180 / 0.16),
+    transparent 68%
+  );
+  pointer-events: none;
+  mix-blend-mode: screen;
+  will-change: transform;
 }
 
 .orbit-keywords {
@@ -504,355 +532,240 @@ textarea {
   }
 }
 
-/* ——— Story ——— */
+/* ——— Thoughts ——— */
 
-.story {
+.scene-thoughts {
   position: relative;
-  height: 280svh;
+  height: 320svh;
 }
 
-.story-sticky {
+.scene-thoughts-sticky {
   position: sticky;
   top: 0;
   height: 100svh;
-  overflow: hidden;
   display: grid;
   place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 30% 40%, #14110e 0%, #030303 60%);
 }
 
-.story-bg {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    ellipse 70% 55% at var(--story-x, 30%) var(--story-y, 40%),
-    var(--story-tint, #14110e) 0%,
-    #030303 62%
-  );
-}
-
-.story-stage {
+.scene-thoughts-stage {
   position: relative;
-  z-index: 2;
-  width: min(100% - 40px, 1280px);
-  min-height: 55vh;
+  width: min(100% - 40px, 1100px);
+  min-height: 50vh;
+  --thought-drift: 0;
 }
 
-.story-beat {
+.thought {
   position: absolute;
   inset: 0;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  pointer-events: none;
-  perspective: 800px;
-}
-
-.story-beat--left {
-  align-items: flex-start;
-  text-align: left;
-  padding-right: 18vw;
-}
-
-.story-beat--right {
-  align-items: flex-end;
-  text-align: right;
-  padding-left: 18vw;
-}
-
-.story-index {
-  position: absolute;
-  top: 8%;
-  font-family: var(--display);
-  font-size: clamp(5rem, 18vw, 14rem);
-  font-weight: 800;
-  line-height: 0.8;
-  letter-spacing: -0.08em;
-  color: rgb(243 239 231 / 0.05);
-  pointer-events: none;
-}
-
-.story-beat--left .story-index {
-  left: -2%;
-}
-
-.story-beat--right .story-index {
-  right: -2%;
-}
-
-.story-beat p {
+  align-items: center;
   margin: 0;
   font-family: var(--display);
-  font-size: clamp(2.4rem, 7.2vw, 6.2rem);
-  font-weight: 750;
-  letter-spacing: -0.05em;
-  line-height: 0.98;
-  max-width: 14ch;
+  font-size: clamp(2rem, 5.8vw, 4.6rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+  max-width: 16ch;
+  pointer-events: none;
+  transform: translate3d(calc(var(--thought-drift) * 8px), 0, 0);
 }
 
-.story-line-accent {
-  margin-top: 0.2em !important;
-  color: var(--accent-soft);
-  font-weight: 600 !important;
-  font-size: clamp(1.5rem, 4.2vw, 3.2rem) !important;
-  max-width: 18ch !important;
-}
+.thought--0 { justify-content: flex-start; text-align: left; }
+.thought--1 { justify-content: center; text-align: center; margin-inline: auto; }
+.thought--2 { justify-content: flex-end; text-align: right; margin-left: auto; }
 
-.story-beat.is-static {
+.thought.is-static {
   position: relative;
   inset: auto;
-  margin-bottom: 4rem;
+  margin: 0 0 2.5rem;
   opacity: 1;
-  align-items: flex-start;
-  text-align: left;
-  padding: 0;
 }
 
-.story:has(.story-beat.is-static) {
+.scene-thoughts:has(.thought.is-static) {
   height: auto;
   padding: 6rem 0;
 }
 
-.story:has(.story-beat.is-static) .story-sticky {
+.scene-thoughts:has(.thought.is-static) .scene-thoughts-sticky {
   position: relative;
   height: auto;
   display: block;
-  padding: 5rem 0 2rem;
+  padding: 4rem 1.25rem;
 }
 
-.story:has(.story-beat.is-static) .story-stage {
-  min-height: 0;
-}
+/* ——— Living quote ——— */
 
-/* ——— Journey chapters ——— */
-
-.journey {
+.scene-quote {
   position: relative;
-  padding: 7rem 0 8rem;
-  overflow: hidden;
+  min-height: 70svh;
+  display: grid;
+  place-items: center;
+  padding: 4rem 1.25rem;
 }
 
-.journey-masthead {
-  width: min(100% - 40px, 1400px);
-  margin: 0 auto 4rem;
-}
-
-.journey-masthead h2 {
+.living-quote {
+  position: relative;
   margin: 0;
+  max-width: 18ch;
   font-family: var(--display);
-  font-size: clamp(3rem, 9vw, 7.5rem);
-  font-weight: 800;
-  letter-spacing: -0.06em;
-  line-height: 0.92;
-  max-width: 10ch;
+  font-size: clamp(2.2rem, 6.5vw, 5rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+  text-align: center;
 }
 
-.journey-subtitle {
-  display: block;
-  margin-top: 0.15em;
-  color: var(--muted);
-  font-weight: 500;
-  font-size: 0.42em;
-  letter-spacing: -0.03em;
+.living-quote-mark {
+  position: absolute;
+  top: -0.35em;
+  left: -0.35em;
+  font-size: 1.4em;
+  color: var(--accent);
+  opacity: 0.55;
 }
 
-.journey-chapters {
+/* ——— Memories ——— */
+
+.scene-memories {
+  padding: 2rem 0 4rem;
+}
+
+.memories-prelude {
   width: min(100% - 40px, 1400px);
-  margin: 0 auto;
+  margin: 0 auto 3rem;
+  font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+  color: var(--muted);
+  max-width: 28ch;
+}
+
+.memory-river {
   display: flex;
   flex-direction: column;
-  gap: clamp(4rem, 10vh, 8rem);
 }
 
-.journey-chapter {
+.memory-scene {
   position: relative;
-  min-height: clamp(280px, 42vh, 480px);
-  display: grid;
-  align-items: end;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding: 18vh max(20px, calc((100% - 1400px) / 2)) 12vh;
+  overflow: hidden;
+  border-top: 1px solid rgb(243 239 231 / 0.07);
 }
 
-.journey-chapter--a {
-  justify-items: start;
-}
-
-.journey-chapter--b {
-  justify-items: end;
+.memory-scene.is-mirror {
+  align-items: flex-end;
   text-align: right;
 }
 
-.journey-chapter-index {
+.memory-veil {
   position: absolute;
-  top: 0;
-  font-family: var(--display);
-  font-size: clamp(6rem, 22vw, 16rem);
-  font-weight: 800;
-  line-height: 0.75;
-  letter-spacing: -0.08em;
-  color: rgb(232 214 180 / 0.12);
+  inset: 0;
   pointer-events: none;
-  user-select: none;
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 30%, rgb(201 168 122 / 0.12), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 80% 70%, rgb(142 180 200 / 0.1), transparent 50%);
 }
 
-.journey-chapter--a .journey-chapter-index {
-  left: -2%;
+.memory-scene--education .memory-veil {
+  background: radial-gradient(ellipse at 25% 40%, rgb(201 168 122 / 0.16), transparent 55%);
 }
 
-.journey-chapter--b .journey-chapter-index {
-  right: -2%;
+.memory-scene--startup .memory-veil {
+  background: radial-gradient(ellipse at 70% 30%, rgb(180 140 120 / 0.14), transparent 55%);
 }
 
-.journey-chapter-body {
+.memory-scene--design .memory-veil {
+  background: radial-gradient(ellipse at 40% 60%, rgb(142 180 200 / 0.14), transparent 55%);
+}
+
+.memory-scene--engineering .memory-veil {
+  background: radial-gradient(ellipse at 60% 40%, rgb(160 170 150 / 0.12), transparent 55%);
+}
+
+.memory-scene--writing .memory-veil {
+  background: radial-gradient(ellipse at 30% 50%, rgb(200 180 150 / 0.14), transparent 55%);
+}
+
+.memory-realm {
   position: relative;
   z-index: 1;
-  max-width: min(34rem, 72vw);
-  padding-top: 4rem;
-}
-
-.journey-chapter-label {
-  margin: 0 0 0.75rem;
+  margin: 0;
   font-size: 0.72rem;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--accent);
 }
 
-.journey-chapter h3 {
+.memory-whisper {
+  position: relative;
+  z-index: 1;
   margin: 0;
-  font-family: var(--display);
-  font-size: clamp(2.4rem, 5.5vw, 4.6rem);
-  font-weight: 750;
-  letter-spacing: -0.045em;
-  line-height: 0.95;
-}
-
-.journey-chapter-detail {
-  margin: 1.25rem 0 0;
-  max-width: 34ch;
-  font-size: 1.05rem;
-  line-height: 1.65;
+  max-width: 28ch;
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  line-height: 1.45;
   color: rgb(243 239 231 / 0.72);
 }
 
-.journey-chapter--b .journey-chapter-detail {
-  margin-left: auto;
-}
-
-/* ——— Projects river ——— */
-
-.projects {
-  padding: 5rem 0 6rem;
-}
-
-.projects-masthead {
-  width: min(100% - 40px, 1400px);
-  margin: 0 auto 3rem;
-}
-
-.projects-masthead h2 {
-  margin: 0;
+.memory-title {
+  position: relative;
+  z-index: 1;
+  margin: 0.5rem 0 0;
+  max-width: 12ch;
   font-family: var(--display);
-  font-size: clamp(3rem, 8vw, 6.5rem);
+  font-size: clamp(2.8rem, 7.5vw, 6.5rem);
   font-weight: 800;
   letter-spacing: -0.055em;
   line-height: 0.92;
-  max-width: 9ch;
 }
 
-.project-river {
-  display: flex;
-  flex-direction: column;
-}
-
-.project-spread {
+.memory-body {
   position: relative;
-  min-height: 100svh;
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  align-items: end;
-  gap: clamp(1.5rem, 4vw, 4rem);
-  padding: 18vh max(20px, calc((100% - 1400px) / 2)) 12vh;
-  border-top: 1px solid rgb(243 239 231 / 0.08);
-  overflow: hidden;
-}
-
-.project-spread.is-mirror {
-  grid-template-columns: 0.8fr 1.2fr;
-}
-
-.project-spread.is-mirror .project-spread-main {
-  order: 2;
-  text-align: right;
-}
-
-.project-spread.is-mirror .project-spread-copy {
-  order: 1;
-}
-
-.project-watermark {
-  position: absolute;
-  top: 8%;
-  right: 4%;
-  font-family: var(--display);
-  font-size: clamp(8rem, 28vw, 22rem);
-  font-weight: 800;
-  line-height: 0.7;
-  letter-spacing: -0.08em;
-  color: rgb(243 239 231 / 0.06);
-  pointer-events: none;
-  user-select: none;
-}
-
-.project-spread.is-mirror .project-watermark {
-  right: auto;
-  left: 4%;
-}
-
-.project-spread-meta {
-  margin: 0 0 1rem;
-  font-size: 0.75rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.project-spread-main h3 {
-  margin: 0;
-  font-family: var(--display);
-  font-size: clamp(3rem, 8vw, 7rem);
-  font-weight: 800;
-  letter-spacing: -0.055em;
-  line-height: 0.9;
-  max-width: 10ch;
-}
-
-.project-spread-copy {
-  max-width: 28rem;
-  padding-bottom: 0.5rem;
-}
-
-.project-spread-copy p {
-  margin: 0;
-  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  z-index: 1;
+  margin: 0.75rem 0 0;
+  max-width: 36ch;
+  font-size: clamp(1rem, 1.35vw, 1.15rem);
   line-height: 1.65;
   color: rgb(243 239 231 / 0.78);
 }
 
-.project-spread-stack {
-  margin-top: 1.5rem !important;
-  font-size: 0.8rem !important;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted) !important;
+.memory-echo {
+  position: relative;
+  z-index: 1;
+  margin: 1.75rem 0 0;
+  font-family: var(--display);
+  font-size: clamp(1.2rem, 2.4vw, 1.85rem);
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--accent-soft);
+  max-width: 22ch;
 }
 
-/* ——— Contact ——— */
+.memory-scene.is-static .memory-whisper,
+.memory-scene.is-static .memory-title,
+.memory-scene.is-static .memory-body,
+.memory-scene.is-static .memory-echo,
+.memory-scene.is-static .memory-veil {
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
 
-.contact {
+/* ——— Invite ——— */
+
+.scene-invite {
   position: relative;
   padding: 8rem max(20px, calc((100% - 1400px) / 2)) 0;
   overflow: hidden;
 }
 
-.contact-field {
+.invite-field {
   position: absolute;
   inset: -10% 0 auto;
   height: 55%;
@@ -865,27 +778,23 @@ textarea {
 }
 
 @keyframes aurora-drift {
-  from {
-    transform: translate3d(-2%, 0, 0) scale(1);
-  }
-  to {
-    transform: translate3d(3%, 4%, 0) scale(1.06);
-  }
+  from { transform: translate3d(-2%, 0, 0) scale(1); }
+  to { transform: translate3d(3%, 4%, 0) scale(1.06); }
 }
 
-.contact-statement {
+.invite-statement {
   position: relative;
   z-index: 1;
   margin: 0 0 4rem;
   font-family: var(--display);
-  font-size: clamp(3rem, 10vw, 8.5rem);
+  font-size: clamp(2.6rem, 8vw, 6.5rem);
   font-weight: 800;
-  letter-spacing: -0.06em;
-  line-height: 0.9;
-  max-width: 11ch;
+  letter-spacing: -0.055em;
+  line-height: 0.95;
+  max-width: 14ch;
 }
 
-.contact-board {
+.invite-board {
   position: relative;
   z-index: 1;
   display: grid;
@@ -896,7 +805,7 @@ textarea {
   border-top: 1px solid rgb(243 239 231 / 0.14);
 }
 
-.contact-aside {
+.invite-aside {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -904,7 +813,7 @@ textarea {
   padding-top: 0.5rem;
 }
 
-.contact-lead {
+.invite-lead {
   margin: 0 0 1.5rem;
   max-width: 28ch;
   font-size: 1.05rem;
@@ -912,8 +821,8 @@ textarea {
   color: rgb(243 239 231 / 0.75);
 }
 
-.contact-email,
-.contact-phone {
+.invite-email,
+.invite-phone {
   font-family: var(--display);
   font-size: clamp(1.25rem, 2.4vw, 1.85rem);
   font-weight: 650;
@@ -923,24 +832,24 @@ textarea {
   transition: color 0.2s ease, border-color 0.2s ease;
 }
 
-.contact-email:hover,
-.contact-phone:hover {
+.invite-email:hover,
+.invite-phone:hover {
   color: var(--accent-soft);
   border-color: var(--accent-soft);
 }
 
-.contact-place {
+.invite-place {
   margin: 1rem 0 0;
   color: var(--muted);
   font-size: 0.9rem;
 }
 
-.contact-form {
+.invite-form {
   display: flex;
   flex-direction: column;
 }
 
-.contact-form label {
+.invite-form label {
   display: grid;
   grid-template-columns: 5.5rem 1fr;
   gap: 1rem;
@@ -949,7 +858,7 @@ textarea {
   border-bottom: 1px solid rgb(243 239 231 / 0.12);
 }
 
-.contact-form label span {
+.invite-form label span {
   padding-top: 0.35rem;
   font-size: 0.68rem;
   font-weight: 600;
@@ -958,8 +867,8 @@ textarea {
   color: var(--muted);
 }
 
-.contact-form input,
-.contact-form textarea {
+.invite-form input,
+.invite-form textarea {
   width: 100%;
   color: var(--fg);
   background: transparent;
@@ -969,12 +878,12 @@ textarea {
   resize: none;
 }
 
-.contact-form input::placeholder,
-.contact-form textarea::placeholder {
+.invite-form input::placeholder,
+.invite-form textarea::placeholder {
   color: rgb(154 149 140 / 0.55);
 }
 
-.contact-submit {
+.invite-submit {
   align-self: flex-start;
   margin-top: 1.75rem;
   display: inline-flex;
@@ -991,7 +900,7 @@ textarea {
   cursor: pointer;
 }
 
-.contact-submit i {
+.invite-submit i {
   display: block;
   width: 2.5rem;
   height: 1px;
@@ -999,7 +908,7 @@ textarea {
   transition: width 0.25s ease;
 }
 
-.contact-submit:hover i {
+.invite-submit:hover i {
   width: 4rem;
 }
 
@@ -1023,31 +932,16 @@ textarea {
 /* ——— Responsive ——— */
 
 @media (width <= 900px) {
-  .journey-chapter,
-  .journey-chapter--a,
-  .journey-chapter--b {
-    justify-items: start;
+  .memory-scene,
+  .memory-scene.is-mirror {
+    align-items: flex-start;
     text-align: left;
-  }
-
-  .journey-chapter--b .journey-chapter-detail {
-    margin-left: 0;
-  }
-
-  .project-spread,
-  .project-spread.is-mirror {
-    grid-template-columns: 1fr;
     min-height: auto;
     padding-top: 12vh;
     padding-bottom: 10vh;
   }
 
-  .project-spread.is-mirror .project-spread-main {
-    order: 0;
-    text-align: left;
-  }
-
-  .contact-board {
+  .invite-board {
     grid-template-columns: 1fr;
   }
 }
@@ -1138,24 +1032,21 @@ textarea {
     font-size: clamp(2rem, 11vw, 3.2rem);
   }
 
-  .story-beat--left,
-  .story-beat--right {
-    align-items: flex-start;
+  .thought--0,
+  .thought--1,
+  .thought--2 {
+    justify-content: flex-start;
     text-align: left;
-    padding: 0;
+    margin-left: 0;
   }
 
-  .journey-masthead h2,
-  .projects-masthead h2,
-  .contact-statement {
-    font-size: clamp(2.6rem, 14vw, 4.2rem);
+  .invite-statement,
+  .living-quote,
+  .memory-title {
+    font-size: clamp(2.4rem, 12vw, 4rem);
   }
 
-  .project-spread-main h3 {
-    font-size: clamp(2.6rem, 12vw, 4rem);
-  }
-
-  .contact-form label {
+  .invite-form label {
     grid-template-columns: 1fr;
     gap: 0.4rem;
   }
@@ -1183,7 +1074,7 @@ textarea {
     animation: none;
   }
 
-  .contact-field {
+  .invite-field {
     animation: none;
   }
 }

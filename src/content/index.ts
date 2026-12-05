@@ -2,7 +2,13 @@ import { en } from "./en";
 import { pl } from "./pl";
 import type { Content, Locale } from "./types";
 
-export type { Content, Locale, Project, JourneyBeat, StoryBeat } from "./types";
+export type {
+  Content,
+  Locale,
+  Thought,
+  Quote,
+  Memory,
+} from "./types";
 export { en, pl };
 
 export function getContent(locale: Locale): Content {

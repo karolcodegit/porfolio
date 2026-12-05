@@ -28,25 +28,32 @@ export function Nav({ content, onToggleLocale }: Props) {
   const close = () => setOpen(false);
 
   return (
-    <header className={`site-nav${scrolled ? " is-scrolled" : ""}${open ? " is-open" : ""}`}>
+    <header
+      className={`site-nav${scrolled ? " is-scrolled" : ""}${open ? " is-open" : ""}`}
+    >
       <div className="site-nav-inner">
-        <a className="monogram" href="#start" aria-label={t.homeAria} onClick={close}>
+        <a
+          className="monogram"
+          href="#start"
+          aria-label={t.homeAria}
+          onClick={close}
+        >
           KZ
         </a>
 
         <div className="nav-rail">
-          <nav className={open ? "nav-links is-open" : "nav-links"} id="main-nav">
-            <a href="#story" onClick={close} data-index="01">
-              {content.story.kicker}
+          <nav
+            className={open ? "nav-links is-open" : "nav-links"}
+            id="main-nav"
+          >
+            <a href="#thoughts" onClick={close} data-index="01">
+              {t.thoughts}
             </a>
-            <a href="#journey" onClick={close} data-index="02">
-              {t.journey}
+            <a href="#memories" onClick={close} data-index="02">
+              {t.memories}
             </a>
-            <a href="#work" onClick={close} data-index="03">
-              {t.projects}
-            </a>
-            <a href="#contact" onClick={close} data-index="04">
-              {t.contact}
+            <a href="#invite" onClick={close} data-index="03">
+              {t.invite}
             </a>
             <button
               type="button"

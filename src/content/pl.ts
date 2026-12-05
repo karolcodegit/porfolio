@@ -3,15 +3,15 @@ import type { Content } from "./types";
 export const pl: Content = {
   locale: "pl",
   seo: {
-    title: "Karol Znojkiewicz — Edukacja, technologia i doświadczenia",
+    title: "Karol Znojkiewicz — cyfrowa obecność",
     description:
-      "Założyciel CEEA. Developer, designer, AI builder. Tworzę edukację, technologię i zapamiętywalne doświadczenia cyfrowe. Poznań i Almere.",
+      "Poznaj Karola przez wspomnienia w pierwszej osobie: edukacja, startupy, design, engineering i pisanie. Założyciel CEEA. Poznań i Almere.",
   },
   nav: {
-    homeAria: "Karol Znojkiewicz — strona główna",
-    journey: "Droga",
-    projects: "Prace",
-    contact: "Kontakt",
+    homeAria: "Karol — początek",
+    thoughts: "Myśli",
+    memories: "Wspomnienia",
+    invite: "Napisz do mnie",
     menu: "Menu",
     close: "Zamknij",
     langLabel: "EN",
@@ -19,6 +19,7 @@ export const pl: Content = {
   },
   hero: {
     name: "Karol Znojkiewicz",
+    greeting: "Cieszę się, że zostajesz.",
     headline: "Building education, technology and experiences.",
     keywords: [
       "Developer",
@@ -33,111 +34,102 @@ export const pl: Content = {
       "Designer.",
       "AI Builder.",
     ],
-    scroll: "Przewiń, by wejść",
-    scrollAria: "Przewiń, aby rozpocząć doświadczenie",
+    scroll: "Zostań ze mną",
+    scrollAria: "Przewiń, aby iść dalej z Karolem",
     portraitAlt: "Portret Karola Znojkiewicza",
   },
-  story: {
-    kicker: "Wątek",
-    beats: [
-      {
-        id: "clarity",
-        lines: ["Jasność zamiast szumu.", "Systemy, które wydają się oczywiste."],
-      },
-      {
-        id: "craft",
-        lines: ["Rzemiosło w detalach.", "Szybkość bez kompromisów."],
-      },
-      {
-        id: "people",
-        lines: ["Dla ludzi,", "nie tylko dla ekranów."],
-      },
+  thoughts: {
+    anchor: "Myśli",
+    items: [
+      { id: "t1", text: "A gdyby strona mogła być osobą?" },
+      { id: "t2", text: "Przebudowuję, aż cisza staje się zamierzona." },
+      { id: "t3", text: "Edukacja ma dawać prąd — nie broszurę." },
+      { id: "t4", text: "Startupy nauczyły mnie wysyłać, zanim strach skończy mówić." },
+      { id: "t5", text: "Designem przepraszam za złożoność." },
+      { id: "t6", text: "Kod to list, który piszę do następnego obcego." },
     ],
   },
-  journey: {
-    kicker: "Rozdziały",
-    title: "Rozdziały,",
-    subtitle: "nie CV.",
-    beats: [
-      {
-        label: "Założenie",
-        title: "CEEA",
-        detail:
-          "Marka edukacyjna z ciężarem — wydarzenia, społeczność i cyfrowa obecność, która niesie salę.",
-      },
-      {
-        label: "Produkt",
-        title: "Bezpieczny dostęp",
-        detail:
-          "Autentykacja spokojna. Złożoność złożona w interfejs, któremu ufa się bez myślenia.",
-      },
-      {
-        label: "Doświadczenie",
-        title: "Przestrzeń uczestnika",
-        detail:
-          "Magic-link, który usuwa tarcie z żywych wydarzeń — bez haseł, bez ceremonii.",
-      },
-      {
-        label: "Teraz",
-        title: "AI + systemy",
-        detail:
-          "Narzędzia generatywne z rozważnymi systemami wizualnymi i wydajnością, która zostaje niewidoczna.",
-      },
-    ],
-  },
-  projects: {
-    kicker: "Prace",
-    title: "Prace, które trzymają światło",
-    hoverHint: "Rusz, by odkryć",
+  quotes: [
+    { text: "Nie chcę, żebyś pamiętał layout. Chcę, żebyś pamiętał mnie." },
+    { text: "Każdy produkt zaczynam od pytania, którego nie mogłem odkleić." },
+    { text: "Jeśli nie jest ludzkie — nie jest skończone." },
+  ],
+  memories: {
+    anchor: "Wspomnienia",
+    prelude: "Przewiń — znajdziesz pokoje, w których mieszkam.",
     items: [
       {
-        number: "01",
-        title: "CEEA Poznań",
-        type: "Serwis konferencyjny",
-        year: "Trwa",
-        description:
-          "Czytelny serwis wydarzenia, który porządkuje rozbudowany program i pomaga uczestnikom szybko dotrzeć do najważniejszych informacji.",
-        tags: ["React", "Gatsby", "GraphQL"],
+        id: "education",
+        realm: "education",
+        realmLabel: "Edukacja",
+        whisper: "Budowałem sale, w których ludzie uczą się na głos.",
+        title: "CEEA — nauka, która niesie salę",
+        body: "Konferencje, społeczność, cyfrowa obecność, która nie ścisza energii w pokoju. Edukacja jako doświadczenie w klatce piersiowej.",
+        echo: "Uczenie ma zostawiać ślad.",
       },
       {
-        number: "02",
-        title: "Panel Admina TOTP",
-        type: "Aplikacja webowa",
-        year: "2024",
-        description:
-          "Bezpieczne narzędzie do zarządzania dostępem. Złożony proces techniczny przełożony na spokojny, zrozumiały interfejs.",
-        tags: ["React", "TOTP", "REST API"],
+        id: "startup",
+        realm: "startup",
+        realmLabel: "Startupy",
+        whisper: "Robiłem eksperymenty, aż pokazał się wzór.",
+        title: "Eksperymenty startupowe",
+        body: "Niedokończone pomysły, późne noce, odwaga, by kasować. Startupy nauczyły mnie woleć żywy prototyp od idealnego slajdu.",
+        echo: "Wyślij. Posłuchaj. Przepisz.",
       },
       {
-        number: "03",
-        title: "Panel Uczestnika",
-        type: "Platforma wydarzenia",
-        year: "2024",
-        description:
-          "Wygodna przestrzeń uczestnika z logowaniem magic link — bez haseł, zbędnych kroków i tarcia po drodze.",
-        tags: ["Magic link", "React", "UX"],
+        id: "design",
+        realm: "design",
+        realmLabel: "Design",
+        whisper: "Projektuję tak, by nikt nie musiał myśleć o drzwiach.",
+        title: "Praca designerska",
+        body: "Interfejsy, które wydają się oczywiste. Cicha hierarchia, przestrzeń, ruch, który coś znaczy — nigdy dekoracja dla samej siebie.",
+        echo: "Piękno to forma troski.",
+      },
+      {
+        id: "engineering",
+        realm: "engineering",
+        realmLabel: "Engineering",
+        whisper: "Chowam trudne części, żeby zaufanie mogło zostać miękkie.",
+        title: "Wyzwania inżynierskie",
+        body: "Panele TOTP, przestrzenie uczestnika z magic-link, systemy spokojne pod naciskiem. Złożoność złożona, aż znika.",
+        echo: "Niezawodność to język miłości.",
+      },
+      {
+        id: "writing",
+        realm: "writing",
+        realmLabel: "Pisanie",
+        whisper: "Czasem piszę, żeby usłyszeć własne myśli.",
+        title: "Twórcze pisanie",
+        body: "Notatki, fragmenty, zdania, które stają się głosem produktu. Pisanie trzyma mnie w prawdzie, gdy piksele krzyczą.",
+        echo: "Słowami zostawiam zapalone światło.",
       },
     ],
   },
-  contact: {
-    statement: "Let's build something memorable.",
-    lead: "Kilka słów o pomyśle wystarczy. Odpowiedź konkretna — zwykle w ciągu jednego dnia roboczego.",
+  invite: {
+    anchor: "Zaproszenie",
+    statement: "Jeśli coś tu było jak Ty — napisz do mnie.",
+    lead: "Kilka szczerych zdań wystarczy. Odpowiem jak człowiek.",
     email: "pomoc@karolznojkiewicz.pl",
     phone: "+48 534 814 344",
     phoneHref: "tel:+48534814344",
     locations: "Poznań & Almere",
     nameLabel: "Imię",
-    namePlaceholder: "Jak masz na imię?",
+    namePlaceholder: "Jak mam do Ciebie mówić?",
     emailLabel: "E-mail",
     emailPlaceholder: "twoj@email.pl",
     messageLabel: "Wiadomość",
-    messagePlaceholder: "Opowiedz krótko o swoim projekcie...",
-    submit: "Wyślij wiadomość",
+    messagePlaceholder: "Opowiedz, co niesiesz…",
+    submit: "Wyślij do mnie",
     mailSubject: (name) => `Wiadomość od ${name}`,
     mailBody: (message, email) => `${message}\n\nE-mail zwrotny: ${email}`,
   },
   footer: {
     rights: `© ${new Date().getFullYear()} Karol Znojkiewicz`,
-    top: "Wróć do światła ↑",
+    top: "Wróć do początku ↑",
   },
+  projectEchoes: [
+    { number: "01", title: "CEEA Poznań" },
+    { number: "02", title: "Bezpieczny dostęp" },
+    { number: "03", title: "Przestrzeń uczestnika" },
+  ],
 };

@@ -14,18 +14,19 @@ type Props = {
 };
 
 /**
- * Cinematic hero sequence (0–100% scrub):
- * eyes → face → kinetic name → orbit keywords → constellation → project cards.
+ * Cinematic opening where Karol appears — then hands the visitor his mind.
+ * Beats: eyes → face → name → orbit keywords → constellation → memory echoes.
  */
 export function Hero({ content }: Props) {
   const sectionRef = useRef<HTMLElement>(null);
   const progressRef = useRef(0);
   const nameRef = useRef<HTMLHeadingElement>(null);
+  const greetingRef = useRef<HTMLParagraphElement>(null);
   const cueRef = useRef<HTMLAnchorElement>(null);
   const cardsRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const t = content.hero;
-  const projects = content.projects.items;
+  const echoes = content.projectEchoes;
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -33,6 +34,7 @@ export function Hero({ content }: Props) {
 
     const name = nameRef.current;
     const cue = cueRef.current;
+    const greeting = greetingRef.current;
     const letters = name
       ? Array.from(name.querySelectorAll<HTMLElement>("[data-letter]"))
       : [];
@@ -45,7 +47,8 @@ export function Hero({ content }: Props) {
       scale: 0.85,
       transformOrigin: "50% 100%",
     });
-    if (cue) gsap.set(cue, { opacity: 0.4 });
+    if (greeting) gsap.set(greeting, { opacity: 0, filter: "blur(10px)", y: 12 });
+    if (cue) gsap.set(cue, { opacity: 0.45 });
 
     const tl = gsap.timeline({
       scrollTrigger: {
@@ -59,7 +62,6 @@ export function Hero({ content }: Props) {
       },
     });
 
-    // 40%: kinetic name (letters) — positioned at progress ~0.32–0.48
     if (letters.length) {
       tl.to(
         letters,
@@ -75,7 +77,6 @@ export function Hero({ content }: Props) {
         },
         0.32,
       );
-      // Soft dissolve as constellation takes over
       tl.to(
         letters,
         {
@@ -91,11 +92,35 @@ export function Hero({ content }: Props) {
       );
     }
 
+    if (greeting) {
+      tl.to(
+        greeting,
+        {
+          opacity: 1,
+          filter: "blur(0px)",
+          y: 0,
+          ease: "none",
+          duration: 0.1,
+        },
+        0.42,
+      );
+      tl.to(
+        greeting,
+        {
+          opacity: 0,
+          filter: "blur(8px)",
+          y: -16,
+          ease: "none",
+          duration: 0.1,
+        },
+        0.62,
+      );
+    }
+
     if (cue) {
       tl.to(cue, { opacity: 0, y: -16, ease: "none", duration: 0.1 }, 0.18);
     }
 
-    // Refresh after layout
     requestAnimationFrame(() => ScrollTrigger.refresh());
 
     return () => {
@@ -104,7 +129,6 @@ export function Hero({ content }: Props) {
     };
   }, [reduced, content.locale]);
 
-  // Drive HTML card opacity from constellation callback + progress
   useEffect(() => {
     if (reduced) return;
     const cards = cardsRef.current;
@@ -133,18 +157,18 @@ export function Hero({ content }: Props) {
           />
           <div className="hero-copy">
             <h1 className="hero-name">{t.name}</h1>
-            <p className="hero-headline-static">{t.headline}</p>
+            <p className="hero-greeting is-static">{t.greeting}</p>
             <OrbitKeywords keywords={t.keywords} progressRef={progressRef} reduced />
           </div>
           <div className="hero-strips is-static">
-            {projects.map((project, i) => (
+            {echoes.map((echo, i) => (
               <a
-                key={project.number}
+                key={echo.number}
                 className={`hero-strip hero-strip--${i + 1}`}
-                href="#work"
+                href="#memories"
               >
-                <span>{project.number}</span>
-                <strong>{project.title}</strong>
+                <span>{echo.number}</span>
+                <strong>{echo.title}</strong>
               </a>
             ))}
           </div>
@@ -157,7 +181,7 @@ export function Hero({ content }: Props) {
     <section className="hero hero--sequence" id="start" ref={sectionRef}>
       <div className="hero-stage">
         <PortraitScene alt={t.portraitAlt} progressRef={progressRef} />
-        <ConstellationCanvas progressRef={progressRef} projects={projects} />
+        <ConstellationCanvas progressRef={progressRef} projects={echoes} />
 
         <OrbitKeywords keywords={t.keywords} progressRef={progressRef} />
 
@@ -175,22 +199,26 @@ export function Hero({ content }: Props) {
           )}
         </h1>
 
+        <p className="hero-greeting" ref={greetingRef}>
+          {t.greeting}
+        </p>
+
         <div className="hero-strips" ref={cardsRef}>
-          {projects.map((project, i) => (
+          {echoes.map((echo, i) => (
             <a
-              key={project.number}
+              key={echo.number}
               className={`hero-strip hero-strip--${i + 1}`}
-              href="#work"
+              href="#memories"
             >
-              <span>{project.number}</span>
-              <strong>{project.title}</strong>
+              <span>{echo.number}</span>
+              <strong>{echo.title}</strong>
             </a>
           ))}
         </div>
 
         <a
           className="scroll-cue"
-          href="#story"
+          href="#thoughts"
           aria-label={t.scrollAria}
           ref={cueRef}
         >

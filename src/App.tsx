@@ -1,10 +1,11 @@
-import { Contact } from "./components/Contact";
 import { Hero } from "./components/Hero";
-import { Journey } from "./components/Journey";
+import { Invite } from "./components/Invite";
+import { LivingQuote } from "./components/LivingQuote";
+import { Memories } from "./components/Memories";
 import { Nav } from "./components/Nav";
-import { Projects } from "./components/Projects";
+import { Presence } from "./components/Presence";
 import { SectionMorph } from "./components/SectionMorph";
-import { Story } from "./components/Story";
+import { Thoughts } from "./components/Thoughts";
 import { useLocale } from "./hooks/useLocale";
 import { SmoothScrollProvider } from "./scroll/SmoothScroll";
 
@@ -14,14 +15,15 @@ export default function App() {
   return (
     <SmoothScrollProvider>
       <div className="app-root">
+        <Presence />
         <Nav content={content} onToggleLocale={toggleLocale} />
         <SectionMorph />
         <main>
           <Hero content={content} />
-          <Story content={content} />
-          <Journey content={content} />
-          <Projects content={content} />
-          <Contact content={content} />
+          <Thoughts content={content} />
+          <LivingQuote content={content} />
+          <Memories content={content} />
+          <Invite content={content} />
         </main>
       </div>
     </SmoothScrollProvider>

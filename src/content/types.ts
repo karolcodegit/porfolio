@@ -1,23 +1,25 @@
 export type Locale = "pl" | "en";
 
-export type Project = {
-  number: string;
-  title: string;
-  type: string;
-  description: string;
-  tags: string[];
-  year: string;
-};
-
-export type JourneyBeat = {
-  label: string;
-  title: string;
-  detail: string;
-};
-
-export type StoryBeat = {
+export type Thought = {
   id: string;
-  lines: string[];
+  text: string;
+};
+
+export type Quote = {
+  text: string;
+};
+
+export type Memory = {
+  id: string;
+  /** Discovery realm the visitor finds here. */
+  realm: "education" | "startup" | "design" | "engineering" | "writing";
+  realmLabel: string;
+  /** First-person whisper that opens the scene. */
+  whisper: string;
+  title: string;
+  body: string;
+  /** Fleeting thought that flickers in the scene. */
+  echo: string;
 };
 
 export type Content = {
@@ -28,9 +30,9 @@ export type Content = {
   };
   nav: {
     homeAria: string;
-    journey: string;
-    projects: string;
-    contact: string;
+    thoughts: string;
+    memories: string;
+    invite: string;
     menu: string;
     close: string;
     langLabel: string;
@@ -38,31 +40,28 @@ export type Content = {
   };
   hero: {
     name: string;
+    /** First-person opening line under / instead of corporate headline. */
+    greeting: string;
     headline: string;
-    /** Orbiting identity keywords in the hero sequence. */
     keywords: string[];
     roles: string[];
     scroll: string;
     scrollAria: string;
     portraitAlt: string;
   };
-  story: {
-    kicker: string;
-    beats: StoryBeat[];
+  thoughts: {
+    /** Scene anchor label for nav only — not shown as section chrome. */
+    anchor: string;
+    items: Thought[];
   };
-  journey: {
-    kicker: string;
-    title: string;
-    subtitle: string;
-    beats: JourneyBeat[];
+  quotes: Quote[];
+  memories: {
+    anchor: string;
+    prelude: string;
+    items: Memory[];
   };
-  projects: {
-    kicker: string;
-    title: string;
-    hoverHint: string;
-    items: Project[];
-  };
-  contact: {
+  invite: {
+    anchor: string;
     statement: string;
     lead: string;
     email: string;
@@ -83,4 +82,9 @@ export type Content = {
     rights: string;
     top: string;
   };
+  /** Compact project echoes still used by hero constellation strip targets. */
+  projectEchoes: {
+    number: string;
+    title: string;
+  }[];
 };

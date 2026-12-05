@@ -11,20 +11,18 @@ type Props = {
   content: Content;
 };
 
-/** Unboxed contact — statement as the hero; form as bare editorial lines. */
-export function Contact({ content }: Props) {
+/** First-person invitation — talk to Karol, not “contact us”. */
+export function Invite({ content }: Props) {
   const sectionRef = useRef<HTMLElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
-  const t = content.contact;
+  const t = content.invite;
 
   useEffect(() => {
-    const section = sectionRef.current;
     const panel = panelRef.current;
-    if (!section || !panel || reduced) return;
+    if (!panel || reduced) return;
 
-    gsap.set(panel, { opacity: 0, filter: "blur(16px)", y: 48 });
-
+    gsap.set(panel, { opacity: 0, filter: "blur(14px)", y: 40 });
     const tween = gsap.to(panel, {
       opacity: 1,
       filter: "blur(0px)",
@@ -56,37 +54,37 @@ export function Contact({ content }: Props) {
   };
 
   return (
-    <section className="contact" id="contact" ref={sectionRef}>
-      <div className="contact-field" aria-hidden="true" />
+    <section className="scene scene-invite" id="invite" ref={sectionRef}>
+      <div className="invite-field" aria-hidden="true" />
 
       {reduced ? (
-        <h2 className="contact-statement">{t.statement}</h2>
+        <h2 className="invite-statement">{t.statement}</h2>
       ) : (
         <WordReveal
           as="h2"
-          className="contact-statement"
+          className="invite-statement"
           text={t.statement}
           triggerRef={sectionRef}
           scrub={0.5}
           start="top 85%"
           end="top 48%"
-          stagger={0.05}
+          stagger={0.045}
         />
       )}
 
-      <div className="contact-board" ref={panelRef}>
-        <aside className="contact-aside">
-          <p className="contact-lead">{t.lead}</p>
-          <a className="contact-email" href={`mailto:${t.email}`}>
+      <div className="invite-board" ref={panelRef}>
+        <aside className="invite-aside">
+          <p className="invite-lead">{t.lead}</p>
+          <a className="invite-email" href={`mailto:${t.email}`}>
             {t.email}
           </a>
-          <a className="contact-phone" href={t.phoneHref}>
+          <a className="invite-phone" href={t.phoneHref}>
             {t.phone}
           </a>
-          <p className="contact-place">{t.locations}</p>
+          <p className="invite-place">{t.locations}</p>
         </aside>
 
-        <form className="contact-form" onSubmit={onSubmit}>
+        <form className="invite-form" onSubmit={onSubmit}>
           <label>
             <span>{t.nameLabel}</span>
             <input
@@ -116,7 +114,7 @@ export function Contact({ content }: Props) {
               placeholder={t.messagePlaceholder}
             />
           </label>
-          <button className="contact-submit" type="submit">
+          <button className="invite-submit" type="submit">
             {t.submit}
             <i aria-hidden="true" />
           </button>
