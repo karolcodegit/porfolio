@@ -47,7 +47,7 @@ export function PortraitScene({ alt, progressRef, reducedOverride }: Props) {
 
       const maskW = lerp(7, 125, face);
       const maskH = lerp(5, 100, face);
-      const maskY = lerp(36, 44, face);
+      const maskY = lerp(32, 40, face);
       const brightness = lerp(0.55, 1.02, face);
       const contrast = lerp(1.25, 1.05, face);
       const saturate = lerp(0.05, 0.45, face);

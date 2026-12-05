@@ -38,7 +38,7 @@ export function PortraitGlb({ alt, progressRef }: Props) {
     <div className="portrait-glb-canvas" role="img" aria-label={alt}>
       <Canvas
         dpr={mobile ? [1, 1.15] : [1, 1.75]}
-        camera={{ position: [0, 0.05, 2.05], fov: mobile ? 36 : 32 }}
+        camera={{ position: [0, 0.12, 2.2], fov: mobile ? 38 : 34 }}
         gl={{
           antialias: !mobile,
           alpha: true,
@@ -96,13 +96,14 @@ function TexturedAvatar({
 
   // Source: 944×1300 hoodie portrait
   const aspect = 944 / 1300;
-  const height = 2.35;
+  // Slightly shorter + shifted down so hair clears the canvas top edge
+  const height = 2.15;
   const width = height * aspect;
 
   useAvatarMotion(body, head, progressRef, pointer);
 
   return (
-    <group ref={body}>
+    <group ref={body} position={[0, -0.08, 0]}>
       <group ref={head}>
         <mesh>
           <planeGeometry args={[width, height, 1, 1]} />
@@ -202,10 +203,10 @@ function ScrollCamera({
     const p = progressRef.current;
     const dt = Math.min(delta, 0.05);
     const angle = (p - 0.5) * (mobile ? 0.14 : 0.22);
-    const radius = mobile ? 2.2 : 2.05;
+    const radius = mobile ? 2.35 : 2.2;
     const tx = Math.sin(angle) * radius;
     const tz = Math.cos(angle) * radius;
-    const ty = 0.05 + p * 0.05;
+    const ty = 0.1 + p * 0.04;
     state.camera.position.x = THREE.MathUtils.damp(
       state.camera.position.x,
       tx,

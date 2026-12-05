@@ -127,7 +127,7 @@ textarea {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 64px;
+  height: 48px;
 }
 
 .monogram {
@@ -226,10 +226,10 @@ textarea {
   display: grid;
   grid-template-columns:
     minmax(0, 1fr) minmax(300px, min(52vw, 560px)) minmax(0, 0.85fr);
-  grid-template-rows: minmax(3.5rem, 0.55fr) auto minmax(4.5rem, 0.9fr);
+  grid-template-rows: minmax(2rem, 0.18fr) auto minmax(2rem, 0.4fr);
   column-gap: clamp(1rem, 3vw, 2.75rem);
   align-items: end;
-  padding: 5.5rem clamp(1.25rem, 4.5vw, 3.75rem) 3.25rem;
+  padding: 2.75rem clamp(1.25rem, 4.5vw, 3.75rem) 1.75rem;
   box-sizing: border-box;
 }
 
@@ -247,7 +247,7 @@ textarea {
   grid-row: 2;
   z-index: 2;
   width: 100%;
-  margin-top: 6vh;
+  margin-top: 0;
   pointer-events: none;
 }
 
@@ -293,13 +293,14 @@ textarea {
 .portrait-plane {
   position: relative;
   z-index: 2;
-  height: 75svh; /* ~3/4 viewport */
+  /* ~3/4 viewport, capped so stage top padding doesn't clip hair */
+  height: min(75svh, calc(100svh - 5rem));
   width: auto;
-  max-width: min(100%, calc(75svh * 0.8));
+  max-width: min(100%, calc(min(75svh, 100svh - 5rem) * 0.8));
   aspect-ratio: 4 / 5;
   overflow: hidden;
   border-radius: 2px;
-  transform-origin: center 42%;
+  transform-origin: center 38%;
   will-change: transform, filter, opacity;
   margin-inline: auto;
 }
@@ -338,6 +339,7 @@ textarea {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 18%;
   display: block;
   filter: grayscale(1);
 }
@@ -1006,7 +1008,7 @@ textarea {
 
   .site-nav-inner {
     width: calc(100% - 32px);
-    height: 60px;
+    height: 48px;
   }
 
   .menu-toggle {
@@ -1065,7 +1067,7 @@ textarea {
     align-items: start;
     align-content: start;
     row-gap: 0;
-    padding: 4.75rem 1.25rem 3.25rem;
+    padding: 3.25rem 1.25rem 1.75rem;
   }
 
   .hero-portrait-slot {
@@ -1073,12 +1075,12 @@ textarea {
     grid-row: 1;
     width: min(92vw, 420px);
     justify-self: center;
-    margin-top: 0.35rem;
+    margin-top: 0;
   }
 
   .portrait-plane {
-    height: 75svh;
-    max-width: min(100%, calc(75svh * 0.8));
+    height: min(72svh, calc(100svh - 6.5rem));
+    max-width: min(100%, calc(min(72svh, 100svh - 6.5rem) * 0.8));
   }
 
   .hero-identity {
