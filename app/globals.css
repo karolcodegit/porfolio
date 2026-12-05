@@ -178,9 +178,11 @@ textarea {
   padding: 0;
   cursor: pointer;
   color: inherit;
+  font: inherit;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.16em;
+  text-decoration: none;
   opacity: 0.85;
 }
 

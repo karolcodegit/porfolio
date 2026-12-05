@@ -1,16 +1,9 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { getContent, type Locale } from "../content";
 
-function readInitialLocale(): Locale {
-  if (typeof window === "undefined") return "pl";
-  const params = new URLSearchParams(window.location.search);
-  if (params.get("lang") === "en") return "en";
-  const stored = window.localStorage.getItem("locale");
-  if (stored === "en" || stored === "pl") return stored;
-  return "pl";
-}
+const SITE = "https://karolznojkiewicz.pl";
 
 function updateDocumentMeta(locale: Locale) {
   const content = getContent(locale);
@@ -41,29 +34,18 @@ function updateDocumentMeta(locale: Locale) {
   if (canonical) {
     canonical.setAttribute(
       "href",
-      locale === "en"
-        ? "https://karolznojkiewicz.pl/?lang=en"
-        : "https://karolznojkiewicz.pl/",
+      locale === "en" ? `${SITE}/en` : `${SITE}/`,
     );
   }
 }
 
-export function useLocale() {
-  const [locale, setLocale] = useState<Locale>(readInitialLocale);
+/** Locale comes from the route (`/` = pl, `/en` = en). */
+export function useLocale(locale: Locale) {
   const content = getContent(locale);
 
   useEffect(() => {
     updateDocumentMeta(locale);
-    window.localStorage.setItem("locale", locale);
-    const url = new URL(window.location.href);
-    if (locale === "en") url.searchParams.set("lang", "en");
-    else url.searchParams.delete("lang");
-    window.history.replaceState({}, "", url);
   }, [locale]);
 
-  const toggleLocale = () => {
-    setLocale((prev) => (prev === "pl" ? "en" : "pl"));
-  };
-
-  return { locale, content, setLocale, toggleLocale };
+  return { locale, content };
 }

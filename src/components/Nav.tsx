@@ -1,17 +1,19 @@
-'use client';
+"use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Content } from "../content";
 
 type Props = {
   content: Content;
-  onToggleLocale: () => void;
 };
 
-export function Nav({ content, onToggleLocale }: Props) {
+export function Nav({ content }: Props) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const t = content.nav;
+  const otherLocaleHref = content.locale === "pl" ? "/en" : "/";
+  const otherLocale = content.locale === "pl" ? "en" : "pl";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 48);
@@ -57,18 +59,16 @@ export function Nav({ content, onToggleLocale }: Props) {
             <a href="#invite" onClick={close} data-index="03">
               {t.invite}
             </a>
-            <button
-              type="button"
+            <Link
+              href={otherLocaleHref}
               className="lang-toggle"
-              onClick={() => {
-                onToggleLocale();
-                close();
-              }}
+              onClick={close}
               aria-label={t.langAria}
-              lang={content.locale === "pl" ? "en" : "pl"}
+              hrefLang={otherLocale}
+              lang={otherLocale}
             >
               {t.langLabel}
-            </button>
+            </Link>
           </nav>
           <button
             className="menu-toggle"

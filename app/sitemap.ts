@@ -1,14 +1,25 @@
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const lastModified = new Date();
   return [
     {
       url: "https://karolznojkiewicz.pl/",
-      lastModified: new Date(),
+      lastModified,
       alternates: {
         languages: {
           pl: "https://karolznojkiewicz.pl/",
-          en: "https://karolznojkiewicz.pl/?lang=en",
+          en: "https://karolznojkiewicz.pl/en",
+        },
+      },
+    },
+    {
+      url: "https://karolznojkiewicz.pl/en",
+      lastModified,
+      alternates: {
+        languages: {
+          pl: "https://karolznojkiewicz.pl/",
+          en: "https://karolznojkiewicz.pl/en",
         },
       },
     },

@@ -1,5 +1,5 @@
 import { Experience } from "@/components/Experience";
 
 export default function HomePage() {
-  return <Experience />;
+  return <Experience locale="pl" />;
 }

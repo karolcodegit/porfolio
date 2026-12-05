@@ -2,7 +2,7 @@
 
 Next.js 15 · React 19 · Tailwind CSS 3 · GSAP ScrollTrigger · Lenis · Motion · Three.js / R3F.
 
-First-person guided experience (thoughts, quotes, memories, invite). PL default; EN via nav (`?lang=en`).
+First-person guided experience (thoughts, quotes, memories, invite). PL at `/`; EN at `/en` (legacy `?lang=en` redirects).
 
 ## Run locally
 
