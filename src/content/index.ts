@@ -2,14 +2,18 @@ import { en } from "./en";
 import { pl } from "./pl";
 import type { Content, Locale } from "./types";
 
-export type { Content, Locale, Project } from "./types";
+export type { Content, Locale, Project, JourneyBeat, StoryBeat } from "./types";
 export { en, pl };
 
 export function getContent(locale: Locale): Content {
   return locale === "en" ? en : pl;
 }
 
-/** Ready for later GLB swap on the portrait plane */
+/**
+ * Portrait plane config.
+ * When a GLB is ready: set useGlb = true and mount the R3F canvas
+ * in PortraitScene instead of the photo plane.
+ */
 export const SCENE = {
   useGlb: false,
   glbPath: "/models/karol.glb",

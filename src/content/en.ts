@@ -3,15 +3,14 @@ import type { Content } from "./types";
 export const en: Content = {
   locale: "en",
   seo: {
-    title: "Karol Znojkiewicz — React & Gatsby Developer | Poznań & Almere",
+    title: "Karol Znojkiewicz — Education, technology & experiences",
     description:
-      "I build fast, responsive sites with React and Gatsby. Over 5 years of experience. Portfolio includes CEEA Poznań. Based in Poznań and Almere.",
+      "Founder of CEEA. Developer, designer, AI builder. Crafting education, technology and memorable digital experiences. Based in Poznań and Almere.",
   },
   nav: {
     homeAria: "Karol Znojkiewicz — home",
-    about: "About",
+    journey: "Journey",
     projects: "Work",
-    tools: "Tools",
     contact: "Contact",
     menu: "Menu",
     close: "Close",
@@ -19,42 +18,75 @@ export const en: Content = {
     langAria: "Przełącz na polski",
   },
   hero: {
-    eyebrow: "React developer · Poznań / Almere",
-    firstName: "Karol",
-    lastName: "Znojkiewicz",
-    lead: "React & Gatsby developer. Sites that balance aesthetics with performance.",
-    ctaPrimary: "See selected work",
-    ctaSecondary: "Get in touch",
-    scroll: "Scroll",
-    scrollAria: "Scroll to the next section",
+    headline: "Building education, technology and experiences.",
+    roles: [
+      "Founder of CEEA.",
+      "Developer.",
+      "Designer.",
+      "AI Builder.",
+    ],
+    scroll: "Scroll to enter",
+    scrollAria: "Scroll to begin the experience",
+    portraitAlt: "Portrait of Karol Znojkiewicz",
   },
-  portrait: {
-    kicker: "01 — Approach",
-    statementBefore: "I code with ",
-    statementEm: "people",
-    statementAfter: "not only screens.",
-    captionLine1: "Calm process.",
-    captionLine2: "Deliberate result.",
-    imageAlt: "Karol Znojkiewicz, React developer",
+  story: {
+    kicker: "The thread",
+    beats: [
+      {
+        id: "clarity",
+        lines: ["Clarity over noise.", "Systems that feel inevitable."],
+      },
+      {
+        id: "craft",
+        lines: ["Craft in the details.", "Speed without compromise."],
+      },
+      {
+        id: "people",
+        lines: ["Built for people,", "not only screens."],
+      },
+    ],
   },
-  about: {
-    kicker: "02 — About",
-    locations: "Poznań, Poland\nAlmere, Netherlands",
-    titleLine1: "I make digital things",
-    titleBeforeEm: "that are ",
-    titleEm: "simple to use",
-    titleAfter: "and good to look at.",
-    p1: "I combine frontend development with a sense of design. I like order, fast sites, and interfaces that don’t need a manual.",
-    p2: "From first sketch to launch — I stay close to the goal, communicate clearly, and care about the details that make the difference.",
+  journey: {
+    kicker: "Career in space",
+    title: "A path through ideas,",
+    subtitle: "not a line on a résumé.",
+    beats: [
+      {
+        label: "Founding",
+        title: "CEEA",
+        detail:
+          "Building an education brand — events, community, and digital presence that carries weight.",
+      },
+      {
+        label: "Product",
+        title: "Secure access",
+        detail:
+          "Turning complex authentication into calm interfaces people trust.",
+      },
+      {
+        label: "Experience",
+        title: "Participant platforms",
+        detail:
+          "Magic-link journeys and spaces that remove friction from live events.",
+      },
+      {
+        label: "Now",
+        title: "AI + design systems",
+        detail:
+          "Pairing generative tools with deliberate visual systems and performance.",
+      },
+    ],
   },
   projects: {
-    kicker: "03 — Selected work",
-    title: "Selected work",
+    kicker: "Selected work",
+    title: "Work that holds the light",
+    hoverHint: "Move to explore",
     items: [
       {
         number: "01",
         title: "CEEA Poznań",
         type: "Conference site",
+        year: "Ongoing",
         description:
           "A clear event site that organises a rich programme and helps participants reach the essentials quickly.",
         tags: ["React", "Gatsby", "GraphQL"],
@@ -63,6 +95,7 @@ export const en: Content = {
         number: "02",
         title: "Admin Panel TOTP",
         type: "Web app",
+        year: "2024",
         description:
           "A secure access-management tool. Complex technical process translated into a calm, understandable interface.",
         tags: ["React", "TOTP", "REST API"],
@@ -71,31 +104,16 @@ export const en: Content = {
         number: "03",
         title: "Participant Panel",
         type: "Event platform",
+        year: "2024",
         description:
           "A comfortable participant space with magic-link login — no passwords, no extra steps, no friction.",
         tags: ["Magic link", "React", "UX"],
       },
     ],
   },
-  tools: {
-    kicker: "04 — Tools",
-    side: "A proven set.\nNo tech for tech’s sake.",
-    title: "Technology should help, not get in the way.",
-    items: [
-      "React",
-      "Gatsby",
-      "JavaScript",
-      "HTML / CSS",
-      "Tailwind",
-      "GraphQL",
-      "Git",
-    ],
-  },
   contact: {
-    kicker: "05 — Contact",
-    titleBefore: "Have an idea?",
-    titleEm: "Let’s talk.",
-    lead: "Write a few words about the project. I’ll reply clearly — usually within one business day.",
+    statement: "Let's build something memorable.",
+    lead: "A few words about your idea is enough. Clear reply — usually within one business day.",
     email: "pomoc@karolznojkiewicz.pl",
     phone: "+48 534 814 344",
     phoneHref: "tel:+48534814344",
@@ -112,6 +130,6 @@ export const en: Content = {
   },
   footer: {
     rights: `© ${new Date().getFullYear()} Karol Znojkiewicz`,
-    top: "Back up ↑",
+    top: "Back to light ↑",
   },
 };

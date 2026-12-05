@@ -6,6 +6,18 @@ export type Project = {
   type: string;
   description: string;
   tags: string[];
+  year: string;
+};
+
+export type JourneyBeat = {
+  label: string;
+  title: string;
+  detail: string;
+};
+
+export type StoryBeat = {
+  id: string;
+  lines: string[];
 };
 
 export type Content = {
@@ -16,9 +28,8 @@ export type Content = {
   };
   nav: {
     homeAria: string;
-    about: string;
+    journey: string;
     projects: string;
-    tools: string;
     contact: string;
     menu: string;
     close: string;
@@ -26,49 +37,30 @@ export type Content = {
     langAria: string;
   };
   hero: {
-    eyebrow: string;
-    firstName: string;
-    lastName: string;
-    lead: string;
-    ctaPrimary: string;
-    ctaSecondary: string;
+    headline: string;
+    roles: string[];
     scroll: string;
     scrollAria: string;
+    portraitAlt: string;
   };
-  portrait: {
+  story: {
     kicker: string;
-    statementBefore: string;
-    statementEm: string;
-    statementAfter: string;
-    captionLine1: string;
-    captionLine2: string;
-    imageAlt: string;
+    beats: StoryBeat[];
   };
-  about: {
+  journey: {
     kicker: string;
-    locations: string;
-    titleLine1: string;
-    titleBeforeEm: string;
-    titleEm: string;
-    titleAfter: string;
-    p1: string;
-    p2: string;
+    title: string;
+    subtitle: string;
+    beats: JourneyBeat[];
   };
   projects: {
     kicker: string;
     title: string;
+    hoverHint: string;
     items: Project[];
   };
-  tools: {
-    kicker: string;
-    side: string;
-    title: string;
-    items: string[];
-  };
   contact: {
-    kicker: string;
-    titleBefore: string;
-    titleEm: string;
+    statement: string;
     lead: string;
     email: string;
     phone: string;

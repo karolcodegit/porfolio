@@ -3,15 +3,14 @@ import type { Content } from "./types";
 export const pl: Content = {
   locale: "pl",
   seo: {
-    title: "Karol Znojkiewicz — Programista React i Gatsby | Poznań & Almere",
+    title: "Karol Znojkiewicz — Edukacja, technologia i doświadczenia",
     description:
-      "Tworzę szybkie, responsywne strony w React i Gatsby. Ponad 5 lat doświadczenia. Portfolio: m.in. CEEA Poznań. Kontakt: Poznań i Almere.",
+      "Założyciel CEEA. Developer, designer, AI builder. Tworzę edukację, technologię i zapamiętywalne doświadczenia cyfrowe. Poznań i Almere.",
   },
   nav: {
     homeAria: "Karol Znojkiewicz — strona główna",
-    about: "O mnie",
-    projects: "Realizacje",
-    tools: "Narzędzia",
+    journey: "Droga",
+    projects: "Prace",
     contact: "Kontakt",
     menu: "Menu",
     close: "Zamknij",
@@ -19,42 +18,75 @@ export const pl: Content = {
     langAria: "Switch to English",
   },
   hero: {
-    eyebrow: "React developer · Poznań / Almere",
-    firstName: "Karol",
-    lastName: "Znojkiewicz",
-    lead: "Programista React i Gatsby. Strony, które łączą estetykę z działaniem.",
-    ctaPrimary: "Zobacz realizacje",
-    ctaSecondary: "Napisz do mnie",
-    scroll: "Przewiń",
-    scrollAria: "Przewiń do następnej sekcji",
+    headline: "Building education, technology and experiences.",
+    roles: [
+      "Founder of CEEA.",
+      "Developer.",
+      "Designer.",
+      "AI Builder.",
+    ],
+    scroll: "Przewiń, by wejść",
+    scrollAria: "Przewiń, aby rozpocząć doświadczenie",
+    portraitAlt: "Portret Karola Znojkiewicza",
   },
-  portrait: {
-    kicker: "01 — Podejście",
-    statementBefore: "Koduję z myślą o ",
-    statementEm: "ludziach",
-    statementAfter: "nie tylko o ekranach.",
-    captionLine1: "Spokojny proces.",
-    captionLine2: "Przemyślany efekt.",
-    imageAlt: "Karol Znojkiewicz, React developer",
+  story: {
+    kicker: "Wątek",
+    beats: [
+      {
+        id: "clarity",
+        lines: ["Jasność zamiast szumu.", "Systemy, które wydają się oczywiste."],
+      },
+      {
+        id: "craft",
+        lines: ["Rzemiosło w detalach.", "Szybkość bez kompromisów."],
+      },
+      {
+        id: "people",
+        lines: ["Dla ludzi,", "nie tylko dla ekranów."],
+      },
+    ],
   },
-  about: {
-    kicker: "02 — O mnie",
-    locations: "Poznań, Polska\nAlmere, Holandia",
-    titleLine1: "Tworzę cyfrowe rzeczy,",
-    titleBeforeEm: "które są ",
-    titleEm: "proste w użyciu",
-    titleAfter: "i dobre do oglądania.",
-    p1: "Łączę frontend development z wyczuciem projektu. Lubię porządek, szybkie strony i interfejsy, które nie wymagają instrukcji.",
-    p2: "Od pierwszego szkicu do wdrożenia — pracuję blisko celu, komunikuję się konkretnie i dbam o detale, które robią różnicę.",
+  journey: {
+    kicker: "Ścieżka w przestrzeni",
+    title: "Droga przez idee,",
+    subtitle: "nie linia na CV.",
+    beats: [
+      {
+        label: "Założenie",
+        title: "CEEA",
+        detail:
+          "Budowanie marki edukacyjnej — wydarzenia, społeczność i cyfrowa obecność z ciężarem.",
+      },
+      {
+        label: "Produkt",
+        title: "Bezpieczny dostęp",
+        detail:
+          "Złożoną autentykację przekładam na spokojne interfejsy, którym się ufa.",
+      },
+      {
+        label: "Doświadczenie",
+        title: "Platformy uczestnika",
+        detail:
+          "Magic-link i przestrzenie, które usuwają tarcie z żywych wydarzeń.",
+      },
+      {
+        label: "Teraz",
+        title: "AI + systemy designu",
+        detail:
+          "Narzędzia generatywne z rozważnymi systemami wizualnymi i wydajnością.",
+      },
+    ],
   },
   projects: {
-    kicker: "03 — Wybrane realizacje",
-    title: "Wybrane prace",
+    kicker: "Wybrane prace",
+    title: "Prace, które trzymają światło",
+    hoverHint: "Rusz, by odkryć",
     items: [
       {
         number: "01",
         title: "CEEA Poznań",
         type: "Serwis konferencyjny",
+        year: "Trwa",
         description:
           "Czytelny serwis wydarzenia, który porządkuje rozbudowany program i pomaga uczestnikom szybko dotrzeć do najważniejszych informacji.",
         tags: ["React", "Gatsby", "GraphQL"],
@@ -63,6 +95,7 @@ export const pl: Content = {
         number: "02",
         title: "Panel Admina TOTP",
         type: "Aplikacja webowa",
+        year: "2024",
         description:
           "Bezpieczne narzędzie do zarządzania dostępem. Złożony proces techniczny przełożony na spokojny, zrozumiały interfejs.",
         tags: ["React", "TOTP", "REST API"],
@@ -71,31 +104,16 @@ export const pl: Content = {
         number: "03",
         title: "Panel Uczestnika",
         type: "Platforma wydarzenia",
+        year: "2024",
         description:
           "Wygodna przestrzeń uczestnika z logowaniem magic link — bez haseł, zbędnych kroków i tarcia po drodze.",
         tags: ["Magic link", "React", "UX"],
       },
     ],
   },
-  tools: {
-    kicker: "04 — Narzędzia",
-    side: "Sprawdzony zestaw.\nBez technologii dla technologii.",
-    title: "Technologia ma pomagać, nie przeszkadzać.",
-    items: [
-      "React",
-      "Gatsby",
-      "JavaScript",
-      "HTML / CSS",
-      "Tailwind",
-      "GraphQL",
-      "Git",
-    ],
-  },
   contact: {
-    kicker: "05 — Kontakt",
-    titleBefore: "Masz pomysł?",
-    titleEm: "Porozmawiajmy.",
-    lead: "Napisz kilka słów o projekcie. Odpowiem konkretnie — zwykle w ciągu jednego dnia roboczego.",
+    statement: "Let's build something memorable.",
+    lead: "Kilka słów o pomyśle wystarczy. Odpowiedź konkretna — zwykle w ciągu jednego dnia roboczego.",
     email: "pomoc@karolznojkiewicz.pl",
     phone: "+48 534 814 344",
     phoneHref: "tel:+48534814344",
@@ -112,6 +130,6 @@ export const pl: Content = {
   },
   footer: {
     rights: `© ${new Date().getFullYear()} Karol Znojkiewicz`,
-    top: "Do góry ↑",
+    top: "Wróć do światła ↑",
   },
 };
