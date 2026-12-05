@@ -211,7 +211,8 @@ textarea {
 }
 
 .hero--sequence {
-  height: 520svh;
+  /* Shorter scrub: face + identity finish before echoes / next scene */
+  height: 260svh;
 }
 
 .hero--reduced {
@@ -666,8 +667,10 @@ textarea {
   min-height: 100svh;
   display: grid;
   place-items: center;
-  padding: 4rem 1.25rem;
+  padding: 2.5rem 1.25rem;
   box-sizing: border-box;
+  /* GSAP pin spacing owns the scroll; keep section lean before Memories */
+  margin-bottom: 0;
 }
 
 .living-quote {
@@ -694,12 +697,12 @@ textarea {
 /* ——— Memories ——— */
 
 .scene-memories {
-  padding: 2rem 0 4rem;
+  padding: 0.5rem 0 4rem;
 }
 
 .memories-prelude {
   width: min(100% - 40px, 1400px);
-  margin: 0 auto 3rem;
+  margin: 0 auto 1.25rem;
   font-size: clamp(1.1rem, 2.2vw, 1.45rem);
   color: var(--muted);
   max-width: 28ch;
@@ -1144,7 +1147,7 @@ textarea {
   }
 
   .hero--sequence {
-    height: 480svh;
+    height: 230svh;
   }
 
   .orbit-keywords {

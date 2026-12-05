@@ -15,9 +15,9 @@ import {
 
 gsap.registerPlugin(ScrollTrigger);
 
-/** Scroll distance (vh) pinned per key thought — deliberate reading pause. */
-const VH_PER_THOUGHT_DESKTOP = 135;
-const VH_PER_THOUGHT_MOBILE = 115;
+/** Scroll distance (vh) pinned per key thought — readable, not empty. */
+const VH_PER_THOUGHT_DESKTOP = 100;
+const VH_PER_THOUGHT_MOBILE = 90;
 
 type Props = {
   content: Content;
@@ -65,11 +65,13 @@ export function Thoughts({ content }: Props) {
     });
 
     const slice = 1 / nodes.length;
+    const last = nodes.length - 1;
     nodes.forEach((node, index) => {
       const enter = index * slice;
       const revealAt = enter + slice * REVEAL_END;
       const readingAt = enter + slice * READING_END;
       const leave = enter + slice;
+      const isLast = index === last;
 
       tl.to(
         node,
@@ -78,18 +80,25 @@ export function Thoughts({ content }: Props) {
       );
       tl.set(node, { ...TEXT_CLEAR }, revealAt);
 
-      // Long readable hold while section stays pinned
-      tl.to(
-        node,
-        { ...TEXT_CLEAR, ease: "none", duration: readingAt - revealAt },
-        revealAt,
-      );
-
-      tl.to(
-        node,
-        { ...TEXT_EXIT, ease: "none", duration: leave - readingAt },
-        readingAt,
-      );
+      if (isLast) {
+        // Hold last line through pin end — no dead silence before next scene
+        tl.to(
+          node,
+          { ...TEXT_CLEAR, ease: "none", duration: leave - revealAt },
+          revealAt,
+        );
+      } else {
+        tl.to(
+          node,
+          { ...TEXT_CLEAR, ease: "none", duration: readingAt - revealAt },
+          revealAt,
+        );
+        tl.to(
+          node,
+          { ...TEXT_EXIT, ease: "none", duration: leave - readingAt },
+          readingAt,
+        );
+      }
     });
 
     const onResize = () => ScrollTrigger.refresh();

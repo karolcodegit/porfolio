@@ -41,9 +41,9 @@ export function PortraitScene({ alt, progressRef, reducedOverride }: Props) {
     let last = -1;
 
     const apply = (p: number) => {
-      // 0% eyes only → 20% face → hold → 80% dissolve
-      const face = smoothstep(0, 0.22, p);
-      const dissolve = smoothstep(0.72, 0.88, p);
+      // Face lands fast; dissolve finishes before echo strips
+      const face = smoothstep(0, 0.1, p);
+      const dissolve = smoothstep(0.58, 0.74, p);
 
       const maskW = lerp(7, 125, face);
       const maskH = lerp(5, 100, face);

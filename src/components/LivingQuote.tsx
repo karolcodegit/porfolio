@@ -9,7 +9,8 @@ import { REVEAL_END, TEXT_CLEAR, TEXT_HIDDEN } from "../scroll/readableReveal";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const PIN_VH = 130;
+/** Per-quote pin distance — tight handoff into Memories. */
+const PIN_VH = 75;
 
 type Props = {
   content: Content;

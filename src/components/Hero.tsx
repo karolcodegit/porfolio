@@ -49,27 +49,28 @@ export function Hero({ content }: Props) {
         trigger: section,
         start: "top top",
         end: "bottom bottom",
-        scrub: 0.55,
+        scrub: 0.35,
         onUpdate: (self) => {
           progressRef.current = self.progress;
         },
       },
     });
 
+    // Compressed beats — portrait complete before strips; no overlap with hide
     if (name) {
-      tl.to(name, { opacity: 1, ease: "none", duration: 0.08 }, 0.3);
-      tl.to(name, { opacity: 1, ease: "none", duration: 0.34 }, 0.38);
-      tl.to(name, { opacity: 0, ease: "none", duration: 0.08 }, 0.72);
+      tl.to(name, { opacity: 1, ease: "none", duration: 0.06 }, 0.1);
+      tl.to(name, { opacity: 1, ease: "none", duration: 0.28 }, 0.16);
+      tl.to(name, { opacity: 0, ease: "none", duration: 0.06 }, 0.5);
     }
 
     if (greeting) {
-      tl.to(greeting, { opacity: 1, ease: "none", duration: 0.06 }, 0.38);
-      tl.to(greeting, { opacity: 1, ease: "none", duration: 0.24 }, 0.44);
-      tl.to(greeting, { opacity: 0, ease: "none", duration: 0.08 }, 0.68);
+      tl.to(greeting, { opacity: 1, ease: "none", duration: 0.05 }, 0.14);
+      tl.to(greeting, { opacity: 1, ease: "none", duration: 0.22 }, 0.19);
+      tl.to(greeting, { opacity: 0, ease: "none", duration: 0.05 }, 0.48);
     }
 
     if (cue) {
-      tl.to(cue, { opacity: 0, ease: "none", duration: 0.1 }, 0.18);
+      tl.to(cue, { opacity: 0, ease: "none", duration: 0.06 }, 0.08);
     }
 
     requestAnimationFrame(() => ScrollTrigger.refresh());
@@ -87,7 +88,8 @@ export function Hero({ content }: Props) {
     let raf = 0;
     const tick = () => {
       const p = progressRef.current;
-      const show = smoothstep(0.86, 0.98, p);
+      // After portrait dissolve (ends ~0.74) — never overlap the hide
+      const show = smoothstep(0.78, 0.92, p);
       cards.style.opacity = String(show);
       cards.style.pointerEvents = show > 0.6 ? "auto" : "none";
       raf = requestAnimationFrame(tick);
