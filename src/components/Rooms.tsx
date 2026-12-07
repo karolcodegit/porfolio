@@ -21,8 +21,8 @@ type Props = {
 };
 
 /**
- * Evidence rooms — Story → Visual → Achievement → Impact → Label.
- * Staggered reveal inside first 20%, then long readable hold, then exit.
+ * Product rooms — show first, explain second.
+ * Visual → Product → Outcome → Story. Long readable hold kept.
  */
 export function Rooms({ content }: Props) {
   const ref = useRef<HTMLElement>(null);
@@ -38,15 +38,14 @@ export function Rooms({ content }: Props) {
     );
 
     const tweens = scenes.map((scene) => {
-      const story = scene.querySelector("[data-story]");
       const visual = scene.querySelector("[data-visual]");
-      const achievement = scene.querySelector("[data-achievement]");
-      const impact = scene.querySelector("[data-impact]");
-      const label = scene.querySelector("[data-label]");
-      const copy = [story, achievement, impact, label].filter(Boolean);
+      const product = scene.querySelector("[data-product]");
+      const outcome = scene.querySelector("[data-outcome]");
+      const story = scene.querySelector("[data-story]");
+      const copy = [product, outcome, story].filter(Boolean);
 
       gsap.set(copy, { ...TEXT_HIDDEN });
-      gsap.set(visual, { opacity: 0, y: 8, filter: "blur(0px)", scale: 1 });
+      gsap.set(visual, { opacity: 0, y: 12, scale: 0.985 });
 
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -60,29 +59,20 @@ export function Rooms({ content }: Props) {
         },
       });
 
-      // Reveal window 0 → REVEAL_END: guided handoff, then everything clear
       const r = REVEAL_END;
-      tl.to(story, { ...TEXT_CLEAR, ease: "none", duration: r * 0.45 }, 0);
+      // Show first
       tl.to(
         visual,
-        { opacity: 1, y: 0, ease: "none", duration: r * 0.4 },
-        r * 0.2,
+        { opacity: 1, y: 0, scale: 1, ease: "none", duration: r * 0.45 },
+        0,
       );
-      tl.to(
-        [achievement, impact],
-        { ...TEXT_CLEAR, ease: "none", duration: r * 0.4 },
-        r * 0.4,
-      );
-      tl.to(
-        label,
-        { ...TEXT_CLEAR, ease: "none", duration: r * 0.3 },
-        r * 0.65,
-      );
+      tl.to(product, { ...TEXT_CLEAR, ease: "none", duration: r * 0.35 }, r * 0.25);
+      tl.to(outcome, { ...TEXT_CLEAR, ease: "none", duration: r * 0.3 }, r * 0.5);
+      tl.to(story, { ...TEXT_CLEAR, ease: "none", duration: r * 0.3 }, r * 0.7);
 
       tl.set(copy, { ...TEXT_CLEAR }, r);
-      tl.set(visual, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }, r);
+      tl.set(visual, { opacity: 1, y: 0, scale: 1 }, r);
 
-      // Reading hold — locked clear, no drift
       tl.to(
         [...copy, visual],
         {
@@ -96,7 +86,6 @@ export function Rooms({ content }: Props) {
         r,
       );
 
-      // Exit — opacity only
       tl.to(
         [...copy, visual],
         { ...TEXT_EXIT, ease: "none", duration: 1 - READING_END },
@@ -116,7 +105,6 @@ export function Rooms({ content }: Props) {
 
   return (
     <section className="scene scene-rooms" id="rooms" ref={ref}>
-      <p className="rooms-prelude">{t.prelude}</p>
       <div className="room-river">
         {t.items.map((room, i) => (
           <RoomScene
@@ -148,28 +136,44 @@ function RoomScene({
     >
       <div className="room-veil" aria-hidden="true" />
 
-      <p className="room-story" data-story>
-        {room.story}
-      </p>
-
       <div className="room-visual" data-visual>
-        {room.visualSrc ? (
-          <img src={room.visualSrc} alt={room.visualAlt} />
-        ) : (
-          <div className="room-visual-gap" role="img" aria-label={room.visualAlt}>
-            <span>{room.visualGap}</span>
+        <div className="room-device">
+          <div className="room-device-bezel">
+            <div className="room-device-chrome" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </div>
+            <div className="room-device-screen">
+              {room.visualSrc ? (
+                <img src={room.visualSrc} alt={room.visualAlt} />
+              ) : (
+                <div
+                  className="room-showcase"
+                  role="img"
+                  aria-label={room.visualAlt}
+                >
+                  <div className="room-showcase-glow" aria-hidden="true" />
+                  <div className="room-showcase-panel room-showcase-panel--main" />
+                  <div className="room-showcase-panel room-showcase-panel--side" />
+                  <div className="room-showcase-panel room-showcase-panel--float" />
+                  <p className="room-showcase-caption">{room.visualGap}</p>
+                </div>
+              )}
+            </div>
           </div>
-        )}
+          <div className="room-device-base" aria-hidden="true" />
+        </div>
       </div>
 
-      <p className="room-achievement" data-achievement>
-        {room.achievement}
+      <h2 className="room-product" data-product>
+        {room.product}
+      </h2>
+      <p className="room-outcome" data-outcome>
+        {room.outcome}
       </p>
-      <p className="room-impact" data-impact>
-        {room.impact}
-      </p>
-      <p className="room-label" data-label>
-        {room.label}
+      <p className="room-story" data-story>
+        {room.story}
       </p>
     </article>
   );

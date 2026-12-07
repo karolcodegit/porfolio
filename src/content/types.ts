@@ -7,19 +7,19 @@ export type Thought = {
 
 export type Room = {
   id: string;
-  kind: "foundations" | "automation" | "ai" | "experiments";
-  /** Story first — human context before proof. */
+  kind: "ceea" | "participant" | "ai" | "bug";
+  /** Product name — primary memory. */
+  product: string;
+  /** Concrete outcome of the product. */
+  outcome: string;
+  /** Human story — after show. */
   story: string;
-  /** Alt text for the evidence visual (or placeholder). */
+  /** Alt text for the product visual. */
   visualAlt: string;
-  /** Real screenshot path when available; omit for honest gap. */
+  /** Real screenshot path when available. */
   visualSrc?: string;
-  /** Shown when visualSrc is missing — never fake stock. */
+  /** Short caption inside premium placeholder. */
   visualGap: string;
-  achievement: string;
-  impact: string;
-  /** Product / room label — last. */
-  label: string;
 };
 
 export type NowNote = {
@@ -60,7 +60,6 @@ export type Content = {
   };
   rooms: {
     anchor: string;
-    prelude: string;
     items: Room[];
   };
   now: {

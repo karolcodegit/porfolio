@@ -55,54 +55,49 @@ export const en: Content = {
   },
   rooms: {
     anchor: "Rooms",
-    prelude: "Four evidence rooms — not a project grid.",
     items: [
       {
-        id: "foundations",
-        kind: "foundations",
+        id: "ceea",
+        kind: "ceea",
+        product: "CEEA Platform",
+        outcome:
+          "One quiet entry point instead of scattered tools around every event.",
         story:
           "Few people see this place.\n\nBut this is where most of the things begin\nthat later just work.",
-        visualAlt: "CEEA panel — system screenshot",
-        visualGap: "CEEA panel screenshot — coming (no stock stand-ins).",
-        achievement: "CEEA panel — the operating system for the Open University.",
-        impact:
-          "One quiet entry point instead of scattered tools around every event.",
-        label: "CEEA · Foundations",
+        visualAlt: "CEEA Platform — product preview",
+        visualGap: "Product preview coming",
       },
       {
-        id: "automation",
-        kind: "automation",
+        id: "participant",
+        kind: "participant",
+        product: "Participant Space",
+        outcome:
+          "Entry and participation without friction — complexity stays on the system side.",
         story:
           "If a participant has to wonder\nhow to get into a course,\n\nthe system has failed.",
-        visualAlt: "Access automation — screenshot",
-        visualGap: "Automation / secure access screen — coming.",
-        achievement: "Secure access and Participant space.",
-        impact:
-          "Entry and participation without friction — complexity stays on the system side.",
-        label: "Automation",
+        visualAlt: "Participant Space — product preview",
+        visualGap: "Product preview coming",
       },
       {
         id: "ai",
         kind: "ai",
+        product: "AI Workflow",
+        outcome:
+          "Less repetitive work — more attention on what still needs a human.",
         story:
           "I don’t ship AI\njust to have AI.\n\nI ship it when\nit actually helps.",
-        visualAlt: "AI solution in use — screenshot",
-        visualGap: "AI-in-practice screen — coming.",
-        achievement: "Practical AI around education and process work.",
-        impact:
-          "Less repetitive work — more attention on what still needs a human.",
-        label: "AI",
+        visualAlt: "AI Workflow — product preview",
+        visualGap: "Product preview coming",
       },
       {
-        id: "experiments",
-        kind: "experiments",
+        id: "bug",
+        kind: "bug",
+        product: "Bug Reporter",
+        outcome: "A fast loop: build → watch → keep or kill.",
         story:
           "I don’t get attached to ideas.\n\nI get attached to what\nthey taught me.",
-        visualAlt: "Bug Reporter — experiment screenshot",
-        visualGap: "Bug Reporter screenshot — coming.",
-        achievement: "Bug Reporter and other small tools that test a hypothesis.",
-        impact: "A fast loop: build → watch → keep or kill.",
-        label: "Experiments",
+        visualAlt: "Bug Reporter — product preview",
+        visualGap: "Product preview coming",
       },
     ],
   },

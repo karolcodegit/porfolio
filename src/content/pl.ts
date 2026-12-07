@@ -55,55 +55,49 @@ export const pl: Content = {
   },
   rooms: {
     anchor: "Pokoje",
-    prelude: "Cztery pokoje z dowodami — nie siatką projektów.",
     items: [
       {
-        id: "foundations",
-        kind: "foundations",
+        id: "ceea",
+        kind: "ceea",
+        product: "CEEA Platform",
+        outcome:
+          "Jeden spokojny punkt wejścia zamiast rozproszonych narzędzi wokół wydarzeń.",
         story:
           "To miejsce widzi niewiele osób.\n\nAle właśnie tutaj zaczyna się większość rzeczy,\nktóre później działają bez problemów.",
-        visualAlt: "Panel CEEA — zrzut ekranu systemu",
-        visualGap: "Zrzut panelu CEEA — w drodze (bez stockowych atrap).",
-        achievement: "Panel CEEA — system operacyjny Uniwersytetu Otwartego.",
-        impact:
-          "Jeden spokojny punkt wejścia zamiast rozproszonych narzędzi wokół wydarzeń.",
-        label: "CEEA · Foundations",
+        visualAlt: "CEEA Platform — podgląd produktu",
+        visualGap: "Podgląd produktu w drodze",
       },
       {
-        id: "automation",
-        kind: "automation",
+        id: "participant",
+        kind: "participant",
+        product: "Participant Space",
+        outcome:
+          "Wejście i udział bez tarcia — złożoność zostaje po stronie systemu.",
         story:
           "Jeżeli uczestnik musi zastanawiać się,\njak dostać się do kursu,\n\nto znaczy, że system zawiódł.",
-        visualAlt: "Automatyzacja dostępu — zrzut ekranu",
-        visualGap: "Ekran automatyzacji / Bezpieczny dostęp — w drodze.",
-        achievement: "Bezpieczny dostęp i Przestrzeń uczestnika.",
-        impact:
-          "Wejście i udział bez tarcia — złożoność zostaje po stronie systemu.",
-        label: "Automation",
+        visualAlt: "Participant Space — podgląd produktu",
+        visualGap: "Podgląd produktu w drodze",
       },
       {
         id: "ai",
         kind: "ai",
+        product: "AI Workflow",
+        outcome:
+          "Mniej powtarzalnej pracy — więcej uwagi na to, co naprawdę wymaga człowieka.",
         story:
           "Nie wdrażam AI po to,\nżeby mieć AI.\n\nWdrażam je wtedy,\ngdy naprawdę pomaga.",
-        visualAlt: "Rozwiązanie AI w użyciu — zrzut ekranu",
-        visualGap: "Ekran AI w praktyce — w drodze.",
-        achievement: "Praktyczne rozwiązania AI wokół edukacji i procesów.",
-        impact:
-          "Mniej powtarzalnej pracy — więcej uwagi na to, co naprawdę wymaga człowieka.",
-        label: "AI",
+        visualAlt: "AI Workflow — podgląd produktu",
+        visualGap: "Podgląd produktu w drodze",
       },
       {
-        id: "experiments",
-        kind: "experiments",
+        id: "bug",
+        kind: "bug",
+        product: "Bug Reporter",
+        outcome: "Szybka pętla: zbuduj → zobacz → zostaw albo wyrzuć.",
         story:
           "Nie przywiązuję się do pomysłów.\n\nPrzywiązuję się do tego,\nczego mnie nauczyły.",
-        visualAlt: "Bug Reporter — zrzut ekranu eksperymentu",
-        visualGap: "Bug Reporter — zrzut ekranu w drodze.",
-        achievement: "Bug Reporter i inne małe narzędzia testujące hipotezy.",
-        impact:
-          "Szybka pętla: zbuduj → zobacz → zostaw albo wyrzuć.",
-        label: "Experiments",
+        visualAlt: "Bug Reporter — podgląd produktu",
+        visualGap: "Podgląd produktu w drodze",
       },
     ],
   },
