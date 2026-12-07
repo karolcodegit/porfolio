@@ -5,7 +5,7 @@ export const pl: Content = {
   seo: {
     title: "Karol Znojkiewicz — systemy, automatyzacja, AI",
     description:
-      "Buduję systemy, automatyzację i rozwiązania AI dla edukacji. Panele CEEA, dostęp, eksperymenty — Poznań i Almere.",
+      "Buduję systemy, automatyzacje i rozwiązania AI dla edukacji. Panele CEEA, dostęp, eksperymenty — Poznań i Almere.",
   },
   nav: {
     homeAria: "Karol — początek",
@@ -19,7 +19,8 @@ export const pl: Content = {
   },
   hero: {
     name: "Karol Znojkiewicz",
-    sentence: "Buduję systemy, automatyzację i rozwiązania AI dla edukacji.",
+    sentence:
+      "Buduję systemy, automatyzacje i rozwiązania AI dla edukacji.\n\nNajczęściej tam, gdzie ktoś mówi:\n'to da się zrobić lepiej'.",
     scroll: "Dalej",
     scrollAria: "Przewiń, aby poznać, jak myślę i co zbudowałem",
     portraitAlt: "Portret Karola Znojkiewicza",
@@ -45,7 +46,7 @@ export const pl: Content = {
       },
       {
         id: "t5",
-        text: "System ma znikać, żeby praca mogła zostać.",
+        text: "Kiedy system działa dobrze,\nprzestajesz o nim myśleć.",
       },
     ],
   },
@@ -60,7 +61,7 @@ export const pl: Content = {
         id: "foundations",
         kind: "foundations",
         story:
-          "Zaczynam od fundamentu: panel, który trzyma konferencję, społeczność i dostęp w jednym spokojnym systemie.",
+          "To miejsce widzi niewiele osób.\n\nAle właśnie tutaj zaczyna się większość rzeczy,\nktóre później działają bez problemów.",
         visualAlt: "Panel CEEA — zrzut ekranu systemu",
         visualGap: "Zrzut panelu CEEA — w drodze (bez stockowych atrap).",
         achievement: "Panel CEEA — system operacyjny Uniwersytetu Otwartego.",
@@ -72,7 +73,7 @@ export const pl: Content = {
         id: "automation",
         kind: "automation",
         story:
-          "Ukrywam złożoność dostępu i uczestnictwa, żeby ludzie nie musieli o niej myśleć.",
+          "Jeżeli uczestnik musi zastanawiać się,\njak dostać się do kursu,\n\nto znaczy, że system zawiódł.",
         visualAlt: "Automatyzacja dostępu — zrzut ekranu",
         visualGap: "Ekran automatyzacji / Bezpieczny dostęp — w drodze.",
         achievement: "Bezpieczny dostęp i Przestrzeń uczestnika.",
@@ -84,7 +85,7 @@ export const pl: Content = {
         id: "ai",
         kind: "ai",
         story:
-          "AI wdrażam tam, gdzie odciąża pracę — nie tam, gdzie ma tylko wyglądać nowocześnie.",
+          "Nie wdrażam AI po to,\nżeby mieć AI.\n\nWdrażam je wtedy,\ngdy naprawdę pomaga.",
         visualAlt: "Rozwiązanie AI w użyciu — zrzut ekranu",
         visualGap: "Ekran AI w praktyce — w drodze.",
         achievement: "Praktyczne rozwiązania AI wokół edukacji i procesów.",
@@ -96,7 +97,7 @@ export const pl: Content = {
         id: "experiments",
         kind: "experiments",
         story:
-          "Zostawiam eksperymenty, które uczą człowieka i system — resztę kasuję.",
+          "Nie przywiązuję się do pomysłów.\n\nPrzywiązuję się do tego,\nczego mnie nauczyły.",
         visualAlt: "Bug Reporter — zrzut ekranu eksperymentu",
         visualGap: "Bug Reporter — zrzut ekranu w drodze.",
         achievement: "Bug Reporter i inne małe narzędzia testujące hipotezy.",
@@ -108,28 +109,29 @@ export const pl: Content = {
   },
   now: {
     anchor: "Teraz",
-    title: "Teraz buduję",
-    lead: "Notatnik z tego, nad czym pracuję — bez roadmapy marketingowej.",
+    title: "Obecnie:",
+    lead: "",
     notes: [
       {
         id: "n1",
-        text: "Systemy CEEA — spokojniejszy panel, mniej ręcznej pracy wokół wydarzeń.",
+        text: "→ upraszczam systemy CEEA",
       },
       {
         id: "n2",
-        text: "AI w praktyce — tam, gdzie naprawdę skraca drogę od problemu do rozwiązania.",
+        text: "→ sprawdzam, gdzie AI faktycznie oszczędza czas",
       },
       {
         id: "n3",
-        text: "Nowe pomysły w szkicu — małe eksperymenty, zanim cokolwiek nazwiemy produktem.",
+        text: "→ buduję kilka małych rzeczy,\nktóre być może urosną w coś większego",
       },
     ],
   },
   invite: {
     anchor: "Napisz",
-    statement: "Jeśli budujesz coś podobnego — napisz do mnie.",
+    statement:
+      "Jeśli budujesz coś ciekawego,\nmasz problem do rozwiązania\nalbo po prostu chcesz pogadać,\n\nnapisz.",
     lead: "Kilka szczerych zdań wystarczy. Odpowiem jak człowiek.",
-    email: "pomoc@karolznojkiewicz.pl",
+    email: "karol@karolznojkiewicz.pl",
     phone: "+48 534 814 344",
     phoneHref: "tel:+48534814344",
     locations: "Poznań & Almere",

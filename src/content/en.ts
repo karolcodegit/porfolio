@@ -19,7 +19,8 @@ export const en: Content = {
   },
   hero: {
     name: "Karol Znojkiewicz",
-    sentence: "I build systems, automation and AI solutions for education.",
+    sentence:
+      "I build systems, automation and AI solutions for education.\n\nMost often where someone says:\n“this could be done better.”",
     scroll: "Continue",
     scrollAria: "Scroll to see how I think and what I’ve built",
     portraitAlt: "Portrait of Karol Znojkiewicz",
@@ -45,7 +46,7 @@ export const en: Content = {
       },
       {
         id: "t5",
-        text: "A system should disappear so the work can stay.",
+        text: "When a system works well,\nyou stop thinking about it.",
       },
     ],
   },
@@ -60,7 +61,7 @@ export const en: Content = {
         id: "foundations",
         kind: "foundations",
         story:
-          "I start with the foundation: a panel that holds conference, community, and access in one calm system.",
+          "Few people see this place.\n\nBut this is where most of the things begin\nthat later just work.",
         visualAlt: "CEEA panel — system screenshot",
         visualGap: "CEEA panel screenshot — coming (no stock stand-ins).",
         achievement: "CEEA panel — the operating system for the Open University.",
@@ -72,7 +73,7 @@ export const en: Content = {
         id: "automation",
         kind: "automation",
         story:
-          "I hide the complexity of access and participation so people never have to think about it.",
+          "If a participant has to wonder\nhow to get into a course,\n\nthe system has failed.",
         visualAlt: "Access automation — screenshot",
         visualGap: "Automation / secure access screen — coming.",
         achievement: "Secure access and Participant space.",
@@ -84,7 +85,7 @@ export const en: Content = {
         id: "ai",
         kind: "ai",
         story:
-          "I ship AI where it lifts real work — not where it only looks modern.",
+          "I don’t ship AI\njust to have AI.\n\nI ship it when\nit actually helps.",
         visualAlt: "AI solution in use — screenshot",
         visualGap: "AI-in-practice screen — coming.",
         achievement: "Practical AI around education and process work.",
@@ -96,7 +97,7 @@ export const en: Content = {
         id: "experiments",
         kind: "experiments",
         story:
-          "I keep experiments that teach people and systems — I delete the rest.",
+          "I don’t get attached to ideas.\n\nI get attached to what\nthey taught me.",
         visualAlt: "Bug Reporter — experiment screenshot",
         visualGap: "Bug Reporter screenshot — coming.",
         achievement: "Bug Reporter and other small tools that test a hypothesis.",
@@ -107,28 +108,29 @@ export const en: Content = {
   },
   now: {
     anchor: "Now",
-    title: "What I’m building now",
-    lead: "A notebook of active work — not a marketing roadmap.",
+    title: "Right now:",
+    lead: "",
     notes: [
       {
         id: "n1",
-        text: "CEEA systems — a quieter panel, less manual work around events.",
+        text: "→ simplifying CEEA systems",
       },
       {
         id: "n2",
-        text: "AI in practice — only where it shortens the path from problem to answer.",
+        text: "→ checking where AI actually saves time",
       },
       {
         id: "n3",
-        text: "New ideas in sketch — small experiments before anything earns a product name.",
+        text: "→ building a few small things\nthat might grow into something bigger",
       },
     ],
   },
   invite: {
     anchor: "Write",
-    statement: "If you’re building something similar — write to me.",
+    statement:
+      "If you’re building something interesting,\nhave a problem to solve\nor just want to talk,\n\nwrite.",
     lead: "A few honest sentences are enough. I’ll answer like a person.",
-    email: "pomoc@karolznojkiewicz.pl",
+    email: "karol@karolznojkiewicz.pl",
     phone: "+48 534 814 344",
     phoneHref: "tel:+48534814344",
     locations: "Poznań & Almere",

@@ -78,7 +78,7 @@ export default function RootLayout({
         "@id": `${siteUrl}/#person`,
         name: "Karol Znojkiewicz",
         url: siteUrl,
-        email: "pomoc@karolznojkiewicz.pl",
+        email: "karol@karolznojkiewicz.pl",
         telephone: "+48 534 814 344",
         image: `${siteUrl}${portrait}`,
         jobTitle: "Builder of systems, automation and AI for education",

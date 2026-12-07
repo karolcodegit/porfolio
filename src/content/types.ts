@@ -45,7 +45,7 @@ export type Content = {
   };
   hero: {
     name: string;
-    /** One builder sentence under the name — nothing else. */
+    /** Builder line(s) under the name — newlines allowed (pre-line). */
     sentence: string;
     scroll: string;
     scrollAria: string;

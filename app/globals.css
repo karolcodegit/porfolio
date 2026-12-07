@@ -368,6 +368,7 @@ textarea {
   letter-spacing: 0.02em;
   line-height: 1.45;
   max-width: 22rem;
+  white-space: pre-line;
   pointer-events: none;
   opacity: 0;
 }
@@ -462,6 +463,7 @@ textarea {
   letter-spacing: -0.045em;
   line-height: 1.05;
   max-width: 16ch;
+  white-space: pre-line;
   pointer-events: none;
 }
 
@@ -589,6 +591,7 @@ textarea {
   max-width: 34ch;
   font-size: clamp(1.05rem, 2vw, 1.3rem);
   line-height: 1.45;
+  white-space: pre-line;
   color: rgb(243 239 231 / 0.78);
 }
 
@@ -721,6 +724,7 @@ textarea {
   font-size: clamp(1.05rem, 1.6vw, 1.2rem);
   line-height: 1.55;
   max-width: 38ch;
+  white-space: pre-line;
 }
 
 .now-note:last-child {
@@ -745,6 +749,7 @@ textarea {
   letter-spacing: -0.055em;
   line-height: 0.95;
   max-width: 14ch;
+  white-space: pre-line;
 }
 
 .invite-board {

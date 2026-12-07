@@ -53,7 +53,7 @@ export function Now({ content }: Props) {
         <header className="now-header">
           <p className="now-kicker">{t.anchor}</p>
           <h2 className="now-title">{t.title}</h2>
-          <p className="now-lead">{t.lead}</p>
+          {t.lead ? <p className="now-lead">{t.lead}</p> : null}
         </header>
         <ul className="now-notes">
           {t.notes.map((note) => (
