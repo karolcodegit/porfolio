@@ -6,6 +6,7 @@ import { useEffect, useRef } from "react";
 import type { Content } from "../content";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 import {
+  PIN,
   READING_END,
   REVEAL_END,
   TEXT_CLEAR,
@@ -15,15 +16,12 @@ import {
 
 gsap.registerPlugin(ScrollTrigger);
 
-/** Single thesis pin — readable hold, then handoff to rooms. */
-const PIN_VH = 90;
-
 type Props = {
   content: Content;
 };
 
 /**
- * One large thesis statement — systems that help people focus.
+ * One large thesis — 20% reveal / 60% read / 20% exit.
  */
 export function LivingQuote({ content }: Props) {
   const ref = useRef<HTMLElement>(null);
@@ -36,15 +34,15 @@ export function LivingQuote({ content }: Props) {
     const line = lineRef.current;
     if (!section || !line || reduced) return;
 
-    gsap.set(line, { ...TEXT_HIDDEN, scale: 0.98 });
+    gsap.set(line, { ...TEXT_HIDDEN });
 
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: section,
         pin: true,
-        scrub: 0.4,
+        scrub: PIN.scrub,
         start: "top top",
-        end: () => `+=${PIN_VH}vh`,
+        end: () => `+=${PIN.thesisVh}vh`,
         anticipatePin: 1,
         invalidateOnRefresh: true,
       },

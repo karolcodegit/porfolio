@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -6,6 +6,7 @@ import { useEffect, useRef } from "react";
 import type { Content } from "../content";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 import {
+  PIN,
   READING_END,
   REVEAL_END,
   TEXT_CLEAR,
@@ -15,17 +16,13 @@ import {
 
 gsap.registerPlugin(ScrollTrigger);
 
-/** Scroll distance (vh) pinned per builder thought — readable hold. */
-const VH_PER_THOUGHT_DESKTOP = 95;
-const VH_PER_THOUGHT_MOBILE = 85;
-
 type Props = {
   content: Content;
 };
 
 /**
  * Pinned thought stream — one key line at a time.
- * Reveal → long Reading (blur=0) → Exit; ~100–150vh per message.
+ * 20% reveal → 60% reading hold → 20% exit.
  */
 export function Thoughts({ content }: Props) {
   const ref = useRef<HTMLElement>(null);
@@ -50,13 +47,13 @@ export function Thoughts({ content }: Props) {
     });
 
     const mobile = window.matchMedia("(max-width: 800px)").matches;
-    const vhEach = mobile ? VH_PER_THOUGHT_MOBILE : VH_PER_THOUGHT_DESKTOP;
+    const vhEach = mobile ? PIN.thoughtMobileVh : PIN.thoughtDesktopVh;
 
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: pin,
         pin: true,
-        scrub: 0.45,
+        scrub: PIN.scrub,
         start: "top top",
         end: () => `+=${nodes.length * vhEach}vh`,
         anticipatePin: 1,
@@ -81,7 +78,6 @@ export function Thoughts({ content }: Props) {
       tl.set(node, { ...TEXT_CLEAR }, revealAt);
 
       if (isLast) {
-        // Hold last line through pin end — no dead silence before next scene
         tl.to(
           node,
           { ...TEXT_CLEAR, ease: "none", duration: leave - revealAt },

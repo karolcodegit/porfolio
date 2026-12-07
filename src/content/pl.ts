@@ -128,8 +128,7 @@ export const pl: Content = {
   },
   invite: {
     anchor: "Napisz",
-    statement:
-      "Jeśli budujesz coś ciekawego,\nmasz problem do rozwiązania\nalbo po prostu chcesz pogadać,\n\nnapisz.",
+    statement: "Masz pomysł,\nproblem\nalbo pytanie?\n\nNapisz.",
     lead: "Kilka szczerych zdań wystarczy. Odpowiem jak człowiek.",
     email: "karol@karolznojkiewicz.pl",
     phone: "+48 534 814 344",

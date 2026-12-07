@@ -6,6 +6,7 @@ import { useEffect, useRef } from "react";
 import type { Content, Room } from "../content";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 import {
+  PIN,
   READING_END,
   REVEAL_END,
   TEXT_CLEAR,
@@ -20,8 +21,8 @@ type Props = {
 };
 
 /**
- * Evidence rooms — Story → Visual → Achievement → Impact → Label last.
- * One purpose per room; honest placeholder when a screenshot is missing.
+ * Evidence rooms — Story → Visual → Achievement → Impact → Label.
+ * Staggered reveal inside first 20%, then long readable hold, then exit.
  */
 export function Rooms({ content }: Props) {
   const ref = useRef<HTMLElement>(null);
@@ -45,49 +46,57 @@ export function Rooms({ content }: Props) {
       const copy = [story, achievement, impact, label].filter(Boolean);
 
       gsap.set(copy, { ...TEXT_HIDDEN });
-      gsap.set(visual, { opacity: 0, y: 16 });
+      gsap.set(visual, { opacity: 0, y: 8, filter: "blur(0px)", scale: 1 });
 
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: scene,
           pin: true,
-          scrub: 0.4,
+          scrub: PIN.scrub,
           start: "top top",
-          end: "+=130vh",
+          end: () => `+=${PIN.roomVh}vh`,
           anticipatePin: 1,
           invalidateOnRefresh: true,
         },
       });
 
-      // Story first
-      tl.to(story, { ...TEXT_CLEAR, ease: "none", duration: REVEAL_END * 0.7 }, 0);
-      // Visual
+      // Reveal window 0 → REVEAL_END: guided handoff, then everything clear
+      const r = REVEAL_END;
+      tl.to(story, { ...TEXT_CLEAR, ease: "none", duration: r * 0.45 }, 0);
       tl.to(
         visual,
-        { opacity: 1, y: 0, ease: "none", duration: REVEAL_END * 0.6 },
-        REVEAL_END * 0.35,
+        { opacity: 1, y: 0, ease: "none", duration: r * 0.4 },
+        r * 0.2,
       );
-      // Achievement + impact
       tl.to(
         [achievement, impact],
-        { ...TEXT_CLEAR, ease: "none", duration: REVEAL_END * 0.7 },
-        REVEAL_END * 0.55,
+        { ...TEXT_CLEAR, ease: "none", duration: r * 0.4 },
+        r * 0.4,
       );
-      // Label last
       tl.to(
         label,
-        { ...TEXT_CLEAR, ease: "none", duration: REVEAL_END * 0.5 },
-        REVEAL_END * 0.9,
+        { ...TEXT_CLEAR, ease: "none", duration: r * 0.3 },
+        r * 0.65,
       );
 
-      tl.set(copy, { ...TEXT_CLEAR }, REVEAL_END);
-      tl.set(visual, { opacity: 1, y: 0 }, REVEAL_END);
+      tl.set(copy, { ...TEXT_CLEAR }, r);
+      tl.set(visual, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }, r);
 
+      // Reading hold — locked clear, no drift
       tl.to(
         [...copy, visual],
-        { opacity: 1, ease: "none", duration: READING_END - REVEAL_END },
-        REVEAL_END,
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          filter: "blur(0px)",
+          ease: "none",
+          duration: READING_END - r,
+        },
+        r,
       );
+
+      // Exit — opacity only
       tl.to(
         [...copy, visual],
         { ...TEXT_EXIT, ease: "none", duration: 1 - READING_END },

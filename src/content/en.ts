@@ -127,8 +127,7 @@ export const en: Content = {
   },
   invite: {
     anchor: "Write",
-    statement:
-      "If you’re building something interesting,\nhave a problem to solve\nor just want to talk,\n\nwrite.",
+    statement: "Got an idea,\na problem,\nor a question?\n\nWrite.",
     lead: "A few honest sentences are enough. I’ll answer like a person.",
     email: "karol@karolznojkiewicz.pl",
     phone: "+48 534 814 344",
