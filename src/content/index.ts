@@ -7,6 +7,8 @@ export type {
   Locale,
   Thought,
   Room,
+  RoomScene,
+  RoomSceneKind,
   NowNote,
 } from "./types";
 export { en, pl };

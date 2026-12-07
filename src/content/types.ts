@@ -5,25 +5,35 @@ export type Thought = {
   text: string;
 };
 
+export type RoomSceneKind =
+  | "identity"
+  | "problem"
+  | "why"
+  | "solution"
+  | "product"
+  | "feature"
+  | "outcome"
+  | "takeaway";
+
+export type RoomScene = {
+  id: string;
+  kind: RoomSceneKind;
+  /** Small beat label (Problem / Why / …). Optional for identity. */
+  eyebrow?: string;
+  /** Main line for the scene. */
+  title: string;
+  /** Optional supporting sentence. */
+  body?: string;
+  /** Real asset only — never a fake preview. */
+  visualSrc?: string;
+  visualAlt?: string;
+};
+
 export type Room = {
   id: string;
   kind: "ceea" | "participant" | "ai" | "bug";
-  /** Product name — first beat. */
   product: string;
-  /** What was broken / missing. */
-  problem: string;
-  /** What Karol built. */
-  solution: string;
-  /** What changed afterwards. */
-  result: string;
-  /** Hero product visual. */
-  visualAlt: string;
-  visualSrc?: string;
-  visualGap: string;
-  /** Visual proof after the story. */
-  proofAlt: string;
-  proofSrc?: string;
-  proofGap: string;
+  scenes: RoomScene[];
 };
 
 export type NowNote = {
@@ -64,11 +74,6 @@ export type Content = {
   };
   rooms: {
     anchor: string;
-    labels: {
-      problem: string;
-      solution: string;
-      result: string;
-    };
     items: Room[];
   };
   now: {
