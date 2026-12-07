@@ -38,7 +38,7 @@ export const PIN = {
   thoughtDesktopVh: 230,
   thoughtMobileVh: 200,
   thesisVh: 240,
-  roomVh: 320,
+  roomVh: 380,
   /** Higher scrub = slower catch-up / calmer transitions. */
   scrub: 1.15,
 } as const;

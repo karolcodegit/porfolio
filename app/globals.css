@@ -444,7 +444,7 @@ textarea {
   place-items: center;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 30% 40%, #14110e 0%, #030303 60%);
+    radial-gradient(ellipse at 30% 40%, #151b28 0%, var(--bg) 60%);
 }
 
 .scene-thoughts-stage {
@@ -543,8 +543,8 @@ textarea {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 0.75rem;
-  padding: 12vh max(20px, calc((100% - 1400px) / 2)) 10vh;
+  gap: 0.65rem;
+  padding: 10vh max(20px, calc((100% - 1400px) / 2)) 8vh;
   overflow: hidden;
   border-top: 1px solid rgb(243 239 231 / 0.07);
   background: linear-gradient(
@@ -594,11 +594,24 @@ textarea {
   position: relative;
   z-index: 1;
   width: min(100%, 44rem);
-  margin: 0 0 0.75rem;
+  margin: 0.15rem 0 0.35rem;
+}
+
+.room-visual--proof {
+  width: min(100%, 32rem);
+  margin-top: 0.5rem;
 }
 
 .room-scene.is-mirror .room-visual {
   margin-left: auto;
+}
+
+.room-device.is-compact .room-device-screen {
+  min-height: clamp(8rem, 18vh, 12rem);
+}
+
+.room-device.is-compact .room-showcase {
+  min-height: clamp(8rem, 18vh, 12rem);
 }
 
 .room-device {
@@ -740,7 +753,7 @@ textarea {
 .room-product {
   position: relative;
   z-index: 1;
-  margin: 0.35rem 0 0;
+  margin: 0;
   max-width: 18ch;
   font-family: var(--display);
   font-size: clamp(1.85rem, 4.2vw, 3.1rem);
@@ -765,31 +778,42 @@ textarea {
   color: #b794f6;
 }
 
-.room-outcome {
+.room-beat {
   position: relative;
   z-index: 1;
-  margin: 0;
-  max-width: 36ch;
-  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
-  line-height: 1.5;
-  color: rgb(243 239 231 / 0.88);
+  max-width: 40ch;
 }
 
-.room-story {
-  position: relative;
-  z-index: 1;
-  margin: 0.35rem 0 0;
-  max-width: 34ch;
+.room-beat-label {
+  margin: 0 0 0.25rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.room-scene--participant .room-beat-label {
+  color: #9eb6d4;
+}
+
+.room-scene--ai .room-beat-label {
+  color: #5ec4b8;
+}
+
+.room-scene--bug .room-beat-label {
+  color: #b794f6;
+}
+
+.room-beat-body {
+  margin: 0;
   font-size: clamp(0.98rem, 1.25vw, 1.1rem);
   line-height: 1.55;
-  white-space: pre-line;
-  color: rgb(243 239 231 / 0.62);
+  color: rgb(243 239 231 / 0.82);
 }
 
-.room-scene.is-static .room-story,
-.room-scene.is-static .room-visual,
 .room-scene.is-static .room-product,
-.room-scene.is-static .room-outcome {
+.room-scene.is-static .room-visual,
+.room-scene.is-static .room-beat {
   opacity: 1;
   filter: none;
   transform: none;

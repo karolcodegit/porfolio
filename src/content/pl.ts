@@ -55,49 +55,71 @@ export const pl: Content = {
   },
   rooms: {
     anchor: "Pokoje",
+    labels: {
+      problem: "Problem",
+      solution: "Rozwiązanie",
+      result: "Efekt",
+    },
     items: [
       {
         id: "ceea",
         kind: "ceea",
         product: "CEEA Platform",
-        outcome:
-          "Jeden spokojny punkt wejścia zamiast rozproszonych narzędzi wokół wydarzeń.",
-        story:
-          "To miejsce widzi niewiele osób.\n\nAle właśnie tutaj zaczyna się większość rzeczy,\nktóre później działają bez problemów.",
+        problem:
+          "Wydarzenia, zapisy, dostęp i administracja żyły w rozproszonych narzędziach. Zespół tracił czas na przełączanie — nie było jednego systemu.",
+        solution:
+          "Zbudowałem CEEA Platform: panel operacyjny Uniwersytetu Otwartego — wydarzenia, dostęp i społeczność w jednym miejscu.",
+        result:
+          "Jeden spokojny punkt wejścia. Zespół prowadzi kolejne wydarzenie z jednego systemu zamiast gasić pożary w pięciu.",
         visualAlt: "CEEA Platform — podgląd produktu",
         visualGap: "Podgląd produktu w drodze",
+        proofAlt: "CEEA Platform — dowód w użyciu",
+        proofGap: "Dowód wizualny w drodze",
       },
       {
         id: "participant",
         kind: "participant",
         product: "Participant Space",
-        outcome:
-          "Wejście i udział bez tarcia — złożoność zostaje po stronie systemu.",
-        story:
-          "Jeżeli uczestnik musi zastanawiać się,\njak dostać się do kursu,\n\nto znaczy, że system zawiódł.",
+        problem:
+          "Uczestnik musiał zgadywać, jak wejść na kurs — linki, hasła, tarcie zanim nauka w ogóle się zaczęła.",
+        solution:
+          "Zbudowałem Participant Space z zaufanym dostępem (magic-link / bezpieczne wejście), żeby dołączenie było oczywiste.",
+        result:
+          "Ludzie wchodzą i biorą udział bez myślenia o drzwiach. Złożoność zostaje po stronie systemu.",
         visualAlt: "Participant Space — podgląd produktu",
         visualGap: "Podgląd produktu w drodze",
+        proofAlt: "Participant Space — dowód w użyciu",
+        proofGap: "Dowód wizualny w drodze",
       },
       {
         id: "ai",
         kind: "ai",
         product: "AI Workflow",
-        outcome:
-          "Mniej powtarzalnej pracy — więcej uwagi na to, co naprawdę wymaga człowieka.",
-        story:
-          "Nie wdrażam AI po to,\nżeby mieć AI.\n\nWdrażam je wtedy,\ngdy naprawdę pomaga.",
+        problem:
+          "Powtarzalna praca wokół edukacji i procesów zjadała godziny, które powinny iść na ludzi i decyzje.",
+        solution:
+          "Zbudowałem AI Workflow — automatyzacje tam, gdzie realnie skracają drogę, nie tam, gdzie mają tylko wyglądać nowocześnie.",
+        result:
+          "Mniej kopiowania i ręcznej roboty. Ludzie zostawiają uwagę na ocenę i decyzje, nie na busywork.",
         visualAlt: "AI Workflow — podgląd produktu",
         visualGap: "Podgląd produktu w drodze",
+        proofAlt: "AI Workflow — dowód w użyciu",
+        proofGap: "Dowód wizualny w drodze",
       },
       {
         id: "bug",
         kind: "bug",
         product: "Bug Reporter",
-        outcome: "Szybka pętla: zbuduj → zobacz → zostaw albo wyrzuć.",
-        story:
-          "Nie przywiązuję się do pomysłów.\n\nPrzywiązuję się do tego,\nczego mnie nauczyły.",
+        problem:
+          "Feedback i błędy ginęły w czatach. Eksperymenty nie miały krótkiej pętli od sygnału do poprawki.",
+        solution:
+          "Zbudowałem Bug Reporter — małe narzędzie do szybkiego zbierania, wysyłania i uczenia się na realnych zgłoszeniach.",
+        result:
+          "Szybsza pętla: zbuduj → zobacz → zostaw albo wyrzuć. Pomysł zostaje tylko, jeśli się sprawdzi.",
         visualAlt: "Bug Reporter — podgląd produktu",
         visualGap: "Podgląd produktu w drodze",
+        proofAlt: "Bug Reporter — dowód w użyciu",
+        proofGap: "Dowód wizualny w drodze",
       },
     ],
   },

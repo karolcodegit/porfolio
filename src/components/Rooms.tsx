@@ -21,8 +21,8 @@ type Props = {
 };
 
 /**
- * Product rooms — show first, explain second.
- * Visual → Product → Outcome → Story. Long readable hold kept.
+ * Product story rooms.
+ * Name → hero visual → Problem → Solution → Result → proof visual.
  */
 export function Rooms({ content }: Props) {
   const ref = useRef<HTMLElement>(null);
@@ -38,14 +38,16 @@ export function Rooms({ content }: Props) {
     );
 
     const tweens = scenes.map((scene) => {
-      const visual = scene.querySelector("[data-visual]");
       const product = scene.querySelector("[data-product]");
-      const outcome = scene.querySelector("[data-outcome]");
-      const story = scene.querySelector("[data-story]");
-      const copy = [product, outcome, story].filter(Boolean);
+      const visual = scene.querySelector("[data-visual]");
+      const problem = scene.querySelector("[data-problem]");
+      const solution = scene.querySelector("[data-solution]");
+      const result = scene.querySelector("[data-result]");
+      const proof = scene.querySelector("[data-proof]");
+      const copy = [product, problem, solution, result].filter(Boolean);
 
       gsap.set(copy, { ...TEXT_HIDDEN });
-      gsap.set(visual, { opacity: 0, y: 12, scale: 0.985 });
+      gsap.set([visual, proof], { opacity: 0, y: 12, scale: 0.985 });
 
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -60,21 +62,27 @@ export function Rooms({ content }: Props) {
       });
 
       const r = REVEAL_END;
-      // Show first
+      // 1 name → 2 hero → 3 problem → 4 solution → 5 result → 6 proof
+      tl.to(product, { ...TEXT_CLEAR, ease: "none", duration: r * 0.22 }, 0);
       tl.to(
         visual,
-        { opacity: 1, y: 0, scale: 1, ease: "none", duration: r * 0.45 },
-        0,
+        { opacity: 1, y: 0, scale: 1, ease: "none", duration: r * 0.28 },
+        r * 0.12,
       );
-      tl.to(product, { ...TEXT_CLEAR, ease: "none", duration: r * 0.35 }, r * 0.25);
-      tl.to(outcome, { ...TEXT_CLEAR, ease: "none", duration: r * 0.3 }, r * 0.5);
-      tl.to(story, { ...TEXT_CLEAR, ease: "none", duration: r * 0.3 }, r * 0.7);
+      tl.to(problem, { ...TEXT_CLEAR, ease: "none", duration: r * 0.22 }, r * 0.32);
+      tl.to(solution, { ...TEXT_CLEAR, ease: "none", duration: r * 0.22 }, r * 0.48);
+      tl.to(result, { ...TEXT_CLEAR, ease: "none", duration: r * 0.22 }, r * 0.64);
+      tl.to(
+        proof,
+        { opacity: 1, y: 0, scale: 1, ease: "none", duration: r * 0.28 },
+        r * 0.78,
+      );
 
       tl.set(copy, { ...TEXT_CLEAR }, r);
-      tl.set(visual, { opacity: 1, y: 0, scale: 1 }, r);
+      tl.set([visual, proof], { opacity: 1, y: 0, scale: 1 }, r);
 
       tl.to(
-        [...copy, visual],
+        [...copy, visual, proof],
         {
           opacity: 1,
           y: 0,
@@ -87,7 +95,7 @@ export function Rooms({ content }: Props) {
       );
 
       tl.to(
-        [...copy, visual],
+        [...copy, visual, proof],
         { ...TEXT_EXIT, ease: "none", duration: 1 - READING_END },
         READING_END,
       );
@@ -110,6 +118,7 @@ export function Rooms({ content }: Props) {
           <RoomScene
             key={room.id}
             room={room}
+            labels={t.labels}
             mirror={i % 2 === 1}
             reduced={reduced}
           />
@@ -121,10 +130,12 @@ export function Rooms({ content }: Props) {
 
 function RoomScene({
   room,
+  labels,
   mirror,
   reduced,
 }: {
   room: Room;
+  labels: Content["rooms"]["labels"];
   mirror: boolean;
   reduced: boolean;
 }) {
@@ -136,45 +147,79 @@ function RoomScene({
     >
       <div className="room-veil" aria-hidden="true" />
 
-      <div className="room-visual" data-visual>
-        <div className="room-device">
-          <div className="room-device-bezel">
-            <div className="room-device-chrome" aria-hidden="true">
-              <span />
-              <span />
-              <span />
-            </div>
-            <div className="room-device-screen">
-              {room.visualSrc ? (
-                <img src={room.visualSrc} alt={room.visualAlt} />
-              ) : (
-                <div
-                  className="room-showcase"
-                  role="img"
-                  aria-label={room.visualAlt}
-                >
-                  <div className="room-showcase-glow" aria-hidden="true" />
-                  <div className="room-showcase-panel room-showcase-panel--main" />
-                  <div className="room-showcase-panel room-showcase-panel--side" />
-                  <div className="room-showcase-panel room-showcase-panel--float" />
-                  <p className="room-showcase-caption">{room.visualGap}</p>
-                </div>
-              )}
-            </div>
-          </div>
-          <div className="room-device-base" aria-hidden="true" />
-        </div>
-      </div>
-
       <h2 className="room-product" data-product>
         {room.product}
       </h2>
-      <p className="room-outcome" data-outcome>
-        {room.outcome}
-      </p>
-      <p className="room-story" data-story>
-        {room.story}
-      </p>
+
+      <div className="room-visual" data-visual>
+        <ProductDevice
+          alt={room.visualAlt}
+          src={room.visualSrc}
+          gap={room.visualGap}
+        />
+      </div>
+
+      <div className="room-beat" data-problem>
+        <p className="room-beat-label">{labels.problem}</p>
+        <p className="room-beat-body">{room.problem}</p>
+      </div>
+
+      <div className="room-beat" data-solution>
+        <p className="room-beat-label">{labels.solution}</p>
+        <p className="room-beat-body">{room.solution}</p>
+      </div>
+
+      <div className="room-beat" data-result>
+        <p className="room-beat-label">{labels.result}</p>
+        <p className="room-beat-body">{room.result}</p>
+      </div>
+
+      <div className="room-visual room-visual--proof" data-proof>
+        <ProductDevice
+          alt={room.proofAlt}
+          src={room.proofSrc}
+          gap={room.proofGap}
+          compact
+        />
+      </div>
     </article>
+  );
+}
+
+function ProductDevice({
+  alt,
+  src,
+  gap,
+  compact,
+}: {
+  alt: string;
+  src?: string;
+  gap: string;
+  compact?: boolean;
+}) {
+  return (
+    <div className={`room-device${compact ? " is-compact" : ""}`}>
+      <div className="room-device-bezel">
+        <div className="room-device-chrome" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </div>
+        <div className="room-device-screen">
+          {src ? (
+            <img src={src} alt={alt} />
+          ) : (
+            <div className="room-showcase" role="img" aria-label={alt}>
+              <div className="room-showcase-glow" aria-hidden="true" />
+              <div className="room-showcase-panel room-showcase-panel--main" />
+              <div className="room-showcase-panel room-showcase-panel--side" />
+              <div className="room-showcase-panel room-showcase-panel--float" />
+              <p className="room-showcase-caption">{gap}</p>
+            </div>
+          )}
+        </div>
+      </div>
+      <div className="room-device-base" aria-hidden="true" />
+    </div>
   );
 }

@@ -8,18 +8,22 @@ export type Thought = {
 export type Room = {
   id: string;
   kind: "ceea" | "participant" | "ai" | "bug";
-  /** Product name — primary memory. */
+  /** Product name — first beat. */
   product: string;
-  /** Concrete outcome of the product. */
-  outcome: string;
-  /** Human story — after show. */
-  story: string;
-  /** Alt text for the product visual. */
+  /** What was broken / missing. */
+  problem: string;
+  /** What Karol built. */
+  solution: string;
+  /** What changed afterwards. */
+  result: string;
+  /** Hero product visual. */
   visualAlt: string;
-  /** Real screenshot path when available. */
   visualSrc?: string;
-  /** Short caption inside premium placeholder. */
   visualGap: string;
+  /** Visual proof after the story. */
+  proofAlt: string;
+  proofSrc?: string;
+  proofGap: string;
 };
 
 export type NowNote = {
@@ -60,6 +64,11 @@ export type Content = {
   };
   rooms: {
     anchor: string;
+    labels: {
+      problem: string;
+      solution: string;
+      result: string;
+    };
     items: Room[];
   };
   now: {

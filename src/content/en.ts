@@ -55,49 +55,71 @@ export const en: Content = {
   },
   rooms: {
     anchor: "Rooms",
+    labels: {
+      problem: "Problem",
+      solution: "Solution",
+      result: "Result",
+    },
     items: [
       {
         id: "ceea",
         kind: "ceea",
         product: "CEEA Platform",
-        outcome:
-          "One quiet entry point instead of scattered tools around every event.",
-        story:
-          "Few people see this place.\n\nBut this is where most of the things begin\nthat later just work.",
+        problem:
+          "Events, sign-ups, access and admin lived in scattered tools. The team lost time switching — there was no single system.",
+        solution:
+          "I built CEEA Platform: the operating panel for the Open University — events, access and community in one place.",
+        result:
+          "One calm entry point. The team runs the next event from one system instead of firefighting five.",
         visualAlt: "CEEA Platform — product preview",
         visualGap: "Product preview coming",
+        proofAlt: "CEEA Platform — proof in use",
+        proofGap: "Visual proof coming",
       },
       {
         id: "participant",
         kind: "participant",
         product: "Participant Space",
-        outcome:
-          "Entry and participation without friction — complexity stays on the system side.",
-        story:
-          "If a participant has to wonder\nhow to get into a course,\n\nthe system has failed.",
+        problem:
+          "Participants had to guess how to get into a course — links, passwords, friction before learning even started.",
+        solution:
+          "I built Participant Space with trusted access (magic-link / secure entry) so joining feels obvious.",
+        result:
+          "People enter and take part without thinking about the door. Complexity stays on the system side.",
         visualAlt: "Participant Space — product preview",
         visualGap: "Product preview coming",
+        proofAlt: "Participant Space — proof in use",
+        proofGap: "Visual proof coming",
       },
       {
         id: "ai",
         kind: "ai",
         product: "AI Workflow",
-        outcome:
-          "Less repetitive work — more attention on what still needs a human.",
-        story:
-          "I don’t ship AI\njust to have AI.\n\nI ship it when\nit actually helps.",
+        problem:
+          "Repetitive work around education and processes ate hours that should go to people and decisions.",
+        solution:
+          "I built AI Workflow — automation where it actually shortens the path, not where it only looks modern.",
+        result:
+          "Less copy-paste busywork. People keep attention for judgment and decisions.",
         visualAlt: "AI Workflow — product preview",
         visualGap: "Product preview coming",
+        proofAlt: "AI Workflow — proof in use",
+        proofGap: "Visual proof coming",
       },
       {
         id: "bug",
         kind: "bug",
         product: "Bug Reporter",
-        outcome: "A fast loop: build → watch → keep or kill.",
-        story:
-          "I don’t get attached to ideas.\n\nI get attached to what\nthey taught me.",
+        problem:
+          "Feedback and bugs died in chat threads. Experiments had no short loop from signal to fix.",
+        solution:
+          "I built Bug Reporter — a small tool to capture, ship and learn from real reports fast.",
+        result:
+          "A faster loop: build → watch → keep or kill. An idea stays only if it earns it.",
         visualAlt: "Bug Reporter — product preview",
         visualGap: "Product preview coming",
+        proofAlt: "Bug Reporter — proof in use",
+        proofGap: "Visual proof coming",
       },
     ],
   },
