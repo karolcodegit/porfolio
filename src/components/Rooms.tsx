@@ -21,9 +21,11 @@ type Props = {
 };
 
 /**
- * Product narratives — one scene at a time per scroll beat.
- * Never show the whole case study on a single screen.
- * Real visuals only when visualSrc exists; no fake previews.
+ * Apple-style cinematic product chapters.
+ * Seven scenes per product — one scroll moment each.
+ * Product is the hero; text supports. No case-study labels.
+ * Real screenshots only when present; otherwise quiet hero frames
+ * (no fake UI, no “coming soon”).
  */
 export function Rooms({ content }: Props) {
   const ref = useRef<HTMLElement>(null);
@@ -43,7 +45,7 @@ export function Rooms({ content }: Props) {
       const visual = scene.querySelector("[data-visual]");
 
       gsap.set(stage, { ...TEXT_HIDDEN });
-      if (visual) gsap.set(visual, { opacity: 0, y: 10 });
+      if (visual) gsap.set(visual, { opacity: 0, y: 14, scale: 0.985 });
 
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -58,16 +60,20 @@ export function Rooms({ content }: Props) {
       });
 
       const r = REVEAL_END;
-      tl.to(stage, { ...TEXT_CLEAR, ease: "none", duration: r }, 0);
+      // Visual first when present — product leads
       if (visual) {
         tl.to(
           visual,
-          { opacity: 1, y: 0, ease: "none", duration: r * 0.7 },
-          r * 0.15,
+          { opacity: 1, y: 0, scale: 1, ease: "none", duration: r * 0.55 },
+          0,
         );
+        tl.to(stage, { ...TEXT_CLEAR, ease: "none", duration: r * 0.55 }, r * 0.25);
+      } else {
+        tl.to(stage, { ...TEXT_CLEAR, ease: "none", duration: r }, 0);
       }
+
       tl.set(stage, { ...TEXT_CLEAR }, r);
-      if (visual) tl.set(visual, { opacity: 1, y: 0 }, r);
+      if (visual) tl.set(visual, { opacity: 1, y: 0, scale: 1 }, r);
 
       const holdTargets = visual ? [stage, visual] : [stage];
       tl.to(
@@ -108,7 +114,7 @@ export function Rooms({ content }: Props) {
           id={`room-${room.id}`}
         >
           {room.scenes.map((scene, i) => (
-            <RoomSceneView
+            <ChapterScene
               key={scene.id}
               room={room}
               scene={scene}
@@ -122,7 +128,7 @@ export function Rooms({ content }: Props) {
   );
 }
 
-function RoomSceneView({
+function ChapterScene({
   room,
   scene,
   mirror,
@@ -133,39 +139,41 @@ function RoomSceneView({
   mirror: boolean;
   reduced: boolean;
 }) {
-  const hasVisual = Boolean(scene.visualSrc);
+  const showFrame = Boolean(scene.heroFrame || scene.visualSrc);
+  const isReveal = scene.kind === "reveal" || scene.kind === "identity";
 
   return (
     <article
-      className={`room-scene room-scene--${room.kind} room-scene--${scene.kind}${mirror ? " is-mirror" : ""}${reduced ? " is-static" : ""}`}
+      className={`room-scene room-scene--${room.kind} room-scene--${scene.kind}${isReveal ? " is-heroic" : ""}${mirror ? " is-mirror" : ""}${reduced ? " is-static" : ""}`}
       data-scene
       data-scene-kind={scene.kind}
     >
       <div className="room-veil" aria-hidden="true" />
 
-      <div className="room-stage" data-stage>
-        {scene.kind === "identity" ? (
-          <>
-            <p className="room-kicker">{room.product}</p>
-            <h2 className="room-title room-title--identity">{scene.title}</h2>
-            {scene.body ? <p className="room-body">{scene.body}</p> : null}
-          </>
-        ) : (
-          <>
-            {scene.eyebrow ? (
-              <p className="room-eyebrow">{scene.eyebrow}</p>
-            ) : null}
-            <h2 className="room-title">{scene.title}</h2>
-            {scene.body ? <p className="room-body">{scene.body}</p> : null}
-          </>
-        )}
-      </div>
-
-      {hasVisual ? (
-        <div className="room-visual" data-visual>
-          <img src={scene.visualSrc} alt={scene.visualAlt ?? room.product} />
+      {showFrame ? (
+        <div className="room-hero-frame" data-visual>
+          {scene.visualSrc ? (
+            <img
+              src={scene.visualSrc}
+              alt={scene.visualAlt ?? room.product}
+            />
+          ) : (
+            <div className="room-hero-atmosphere" aria-hidden="true">
+              <span className="room-hero-glow" />
+              <span className="room-hero-plane" />
+            </div>
+          )}
         </div>
       ) : null}
+
+      <div className="room-stage" data-stage>
+        {scene.kind === "identity" ? (
+          <h2 className="room-title room-title--identity">{scene.title}</h2>
+        ) : (
+          <h2 className="room-title">{scene.title}</h2>
+        )}
+        {scene.body ? <p className="room-body">{scene.body}</p> : null}
+      </div>
     </article>
   );
 }

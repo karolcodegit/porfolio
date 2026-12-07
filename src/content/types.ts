@@ -7,26 +7,25 @@ export type Thought = {
 
 export type RoomSceneKind =
   | "identity"
-  | "problem"
-  | "why"
-  | "solution"
-  | "product"
+  | "reveal"
   | "feature"
+  | "feature2"
+  | "experience"
   | "outcome"
-  | "takeaway";
+  | "statement";
 
 export type RoomScene = {
   id: string;
   kind: RoomSceneKind;
-  /** Small beat label (Problem / Why / …). Optional for identity. */
-  eyebrow?: string;
-  /** Main line for the scene. */
+  /** Main line — product-forward, never case-study labels. */
   title: string;
-  /** Optional supporting sentence. */
+  /** Short supporting line. */
   body?: string;
-  /** Real asset only — never a fake preview. */
+  /** Real screenshot only when it exists. */
   visualSrc?: string;
   visualAlt?: string;
+  /** Show cinematic product-hero frame (no fake UI). */
+  heroFrame?: boolean;
 };
 
 export type Room = {
@@ -59,7 +58,6 @@ export type Content = {
   };
   hero: {
     name: string;
-    /** Builder line(s) under the name — newlines allowed (pre-line). */
     sentence: string;
     scroll: string;
     scrollAria: string;
