@@ -18,14 +18,14 @@ export function getContent(locale: Locale): Content {
 }
 
 /**
- * Hero portrait / avatar config.
- * - useGlb: mount the R3F avatar canvas in the portrait slot
- * - glbReady: flip true when /public/models/karol.glb exists (real head mesh)
- * Until then the avatar is a premium textured plane of portraitSrc (Karol’s photo).
+ * Hero portrait slot — photo now; R3F/GLB later.
+ * Replacement point: set useGlb + glbReady when `/models/karol-head.glb` exists.
+ * Do not invent a mesh; keep PortraitScene photo path until then.
  */
 export const SCENE = {
-  useGlb: true,
+  /** Mount R3F canvas only when intentionally enabled + asset ready. */
+  useGlb: false,
   glbReady: false,
-  glbPath: "/models/karol.glb",
+  glbPath: "/models/karol-head.glb",
   portraitSrc: "/karol-portrait-hoodie.png",
 } as const;

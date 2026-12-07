@@ -14,14 +14,15 @@ type Props = {
 };
 
 /**
- * Intro only: face → name → one builder sentence.
- * Name + sentence fade before the next section; portrait stays.
+ * Hero: large portrait + name + headline + supporting line.
+ * PortraitScene is the modular swap point for future /models/karol-head.glb.
  */
 export function Hero({ content }: Props) {
   const sectionRef = useRef<HTMLElement>(null);
   const progressRef = useRef(0);
   const nameRef = useRef<HTMLHeadingElement>(null);
-  const sentenceRef = useRef<HTMLParagraphElement>(null);
+  const headlineRef = useRef<HTMLParagraphElement>(null);
+  const supportingRef = useRef<HTMLParagraphElement>(null);
   const cueRef = useRef<HTMLAnchorElement>(null);
   const reduced = useReducedMotion();
   const t = content.hero;
@@ -50,20 +51,10 @@ export function Hero({ content }: Props) {
   useEffect(() => {
     if (reduced) return;
     const name = nameRef.current;
-    const sentence = sentenceRef.current;
+    const headline = headlineRef.current;
+    const supporting = supportingRef.current;
     const cue = cueRef.current;
-    if (!name || !sentence) return;
-
-    const NAME_IN_A = 0.08;
-    const NAME_IN_B = 0.18;
-    const NAME_OUT_A = 0.72;
-    const NAME_OUT_B = 0.9;
-    const LINE_IN_A = 0.14;
-    const LINE_IN_B = 0.24;
-    const LINE_OUT_A = 0.7;
-    const LINE_OUT_B = 0.88;
-    const CUE_OUT_A = 0.08;
-    const CUE_OUT_B = 0.2;
+    if (!name || !headline || !supporting) return;
 
     let raf = 0;
     let last = -1;
@@ -74,18 +65,20 @@ export function Hero({ content }: Props) {
       if (q !== last) {
         last = q;
 
-        const nameIn = smoothstep(NAME_IN_A, NAME_IN_B, p);
-        const nameOut = 1 - smoothstep(NAME_OUT_A, NAME_OUT_B, p);
+        const nameIn = smoothstep(0.06, 0.16, p);
+        const nameOut = 1 - smoothstep(0.72, 0.9, p);
         name.style.opacity = String(nameIn * nameOut);
 
-        const lineIn = smoothstep(LINE_IN_A, LINE_IN_B, p);
-        const lineOut = 1 - smoothstep(LINE_OUT_A, LINE_OUT_B, p);
-        sentence.style.opacity = String(lineIn * lineOut);
+        const hIn = smoothstep(0.12, 0.22, p);
+        const hOut = 1 - smoothstep(0.7, 0.88, p);
+        headline.style.opacity = String(hIn * hOut);
+
+        const sIn = smoothstep(0.18, 0.28, p);
+        const sOut = 1 - smoothstep(0.68, 0.86, p);
+        supporting.style.opacity = String(sIn * sOut);
 
         if (cue) {
-          cue.style.opacity = String(
-            0.55 * (1 - smoothstep(CUE_OUT_A, CUE_OUT_B, p)),
-          );
+          cue.style.opacity = String(0.55 * (1 - smoothstep(0.08, 0.22, p)));
         }
       }
       raf = requestAnimationFrame(tick);
@@ -96,19 +89,26 @@ export function Hero({ content }: Props) {
 
   const identity = (
     <div className="hero-identity">
-      <h1
+      <p
         className="hero-name"
         ref={reduced ? undefined : nameRef}
         style={reduced ? undefined : { opacity: 0 }}
       >
         {t.name}
-      </h1>
-      <p
-        className={`hero-greeting${reduced ? " is-static" : ""}`}
-        ref={reduced ? undefined : sentenceRef}
+      </p>
+      <h1
+        className="hero-greeting"
+        ref={reduced ? undefined : headlineRef}
         style={reduced ? undefined : { opacity: 0 }}
       >
-        {t.sentence}
+        {t.headline}
+      </h1>
+      <p
+        className={`hero-supporting${reduced ? " is-static" : ""}`}
+        ref={reduced ? undefined : supportingRef}
+        style={reduced ? undefined : { opacity: 0 }}
+      >
+        {t.supporting}
       </p>
     </div>
   );
@@ -141,7 +141,7 @@ export function Hero({ content }: Props) {
 
         <a
           className="scroll-cue"
-          href="#thoughts"
+          href="#about"
           aria-label={t.scrollAria}
           ref={cueRef}
         >

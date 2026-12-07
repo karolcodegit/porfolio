@@ -18,8 +18,9 @@ type Props = {
 };
 
 /**
- * Portrait slot: R3F avatar when SCENE.useGlb, else photo.
- * Quiet eyes→face reveal. No dissolve — portrait stays through the intro.
+ * Portrait slot — modular hero face.
+ * Photo by default (`SCENE.useGlb: false`).
+ * Future R3F head: drop `/public/models/karol-head.glb`, set useGlb+glbReady.
  */
 export function PortraitScene({ alt, progressRef, reducedOverride }: Props) {
   const reducedHook = useReducedMotion();
@@ -41,16 +42,17 @@ export function PortraitScene({ alt, progressRef, reducedOverride }: Props) {
     let last = -1;
 
     const apply = (p: number) => {
-      const face = smoothstep(0, 0.12, p);
+      const face = smoothstep(0, 0.14, p);
 
-      const maskW = lerp(7, 125, face);
-      const maskH = lerp(5, 100, face);
-      const maskY = lerp(32, 40, face);
-      const brightness = lerp(0.55, 1.02, face);
-      const contrast = lerp(1.25, 1.05, face);
-      const saturate = lerp(0.05, 0.45, face);
-      const blur = lerp(1.5, 0, face);
-      const scale = lerp(1.1, 1, face);
+      /* Wider open so eyes/face stay composed, not clipped */
+      const maskW = lerp(28, 130, face);
+      const maskH = lerp(22, 110, face);
+      const maskY = lerp(34, 42, face);
+      const brightness = lerp(0.7, 1.02, face);
+      const contrast = lerp(1.15, 1.05, face);
+      const saturate = lerp(0.12, 0.45, face);
+      const blur = lerp(0.8, 0, face);
+      const scale = lerp(1.06, 1, face);
 
       plane.style.setProperty("--mask-w", `${maskW}%`);
       plane.style.setProperty("--mask-h", `${maskH}%`);

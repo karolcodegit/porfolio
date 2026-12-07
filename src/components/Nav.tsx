@@ -50,14 +50,20 @@ export function Nav({ content }: Props) {
             className={open ? "nav-links is-open" : "nav-links"}
             id="main-nav"
           >
+            <a href="#start" onClick={close}>
+              {t.home}
+            </a>
+            <a href="#about" onClick={close}>
+              {t.about}
+            </a>
+            <a href="#projects" onClick={close}>
+              {t.projects}
+            </a>
             <a href="#thoughts" onClick={close}>
               {t.thoughts}
             </a>
-            <a href="#rooms" onClick={close}>
-              {t.rooms}
-            </a>
-            <a href="#invite" onClick={close}>
-              {t.invite}
+            <a href="#contact" onClick={close}>
+              {t.contact}
             </a>
             <Link
               href={otherLocaleHref}

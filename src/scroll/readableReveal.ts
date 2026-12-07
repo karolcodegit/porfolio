@@ -40,8 +40,8 @@ export const PIN = {
   thesisVh: 240,
   /** Legacy whole-room pin (unused by multi-scene rooms). */
   roomVh: 380,
-  /** One narrative beat per project scene. */
-  roomSceneVh: 175,
+  /** One narrative beat per project scene — long reading hold. */
+  roomSceneVh: 190,
   /** Higher scrub = slower catch-up / calmer transitions. */
   scrub: 1.15,
 } as const;

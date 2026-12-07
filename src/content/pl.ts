@@ -3,15 +3,17 @@ import type { Content } from "./types";
 export const pl: Content = {
   locale: "pl",
   seo: {
-    title: "Karol Znojkiewicz — systemy, automatyzacja, AI",
+    title: "Karol Znojkiewicz — Systemy, automatyzacja i AI",
     description:
-      "Buduję systemy, automatyzacje i rozwiązania AI dla edukacji. Panele CEEA, dostęp, eksperymenty — Poznań i Almere.",
+      "Buduję systemy, automatyzacje i rozwiązania cyfrowe, które upraszczają pracę.",
   },
   nav: {
     homeAria: "Karol — początek",
+    home: "Start",
+    about: "O mnie",
+    projects: "Projekty",
     thoughts: "Myśli",
-    rooms: "Pokoje",
-    invite: "Napisz",
+    contact: "Kontakt",
     menu: "Menu",
     close: "Zamknij",
     langLabel: "EN",
@@ -19,11 +21,120 @@ export const pl: Content = {
   },
   hero: {
     name: "Karol Znojkiewicz",
-    sentence:
-      "Buduję systemy, automatyzacje i rozwiązania AI dla edukacji.\n\nNajczęściej tam, gdzie ktoś mówi:\n'to da się zrobić lepiej'.",
+    headline: "Buduję rzeczy, które robią różnicę.",
+    supporting: "Systemy. Automatyzacja. Technologia.",
     scroll: "Dalej",
-    scrollAria: "Przewiń, aby poznać, jak myślę i co zbudowałem",
+    scrollAria: "Przewiń dalej",
     portraitAlt: "Portret Karola Znojkiewicza",
+  },
+  about: {
+    anchor: "O mnie",
+    headline: "Wierzę, że technologia powinna upraszczać.",
+    paragraphs: [
+      "Projektuję systemy, automatyzacje i nowe rozwiązania technologiczne — od pomysłu do działającego produktu.",
+      "Chodzi o to, żeby praca była prostsza, a ludzie mogli skupić się na tym, co ważne.",
+    ],
+  },
+  rooms: {
+    anchor: "Projekty",
+    items: [
+      {
+        id: "ceea",
+        kind: "ceea",
+        product: "CEEA Digital Ecosystem",
+        scenes: [
+          {
+            id: "ceea-id",
+            kind: "identity",
+            title: "CEEA Digital Ecosystem",
+            heroFrame: true,
+          },
+          {
+            id: "ceea-reveal",
+            kind: "reveal",
+            title: "Jeden ekosystem. Wiele możliwości.",
+            heroFrame: true,
+          },
+          {
+            id: "ceea-web",
+            kind: "feature",
+            title: "Publiczna strona. Punkt wejścia.",
+            heroFrame: true,
+          },
+          {
+            id: "ceea-panels",
+            kind: "feature2",
+            title: "Panel operacyjny i administracyjny.",
+            heroFrame: true,
+          },
+          {
+            id: "ceea-end",
+            kind: "statement",
+            title: "Jedna spójna całość.",
+          },
+        ],
+      },
+      {
+        id: "bug",
+        kind: "bug",
+        product: "Bug Reporter",
+        scenes: [
+          {
+            id: "bug-id",
+            kind: "identity",
+            title: "Bug Reporter",
+            heroFrame: true,
+          },
+          {
+            id: "bug-reveal",
+            kind: "reveal",
+            title: "Każdy problem zasługuje na uwagę.",
+            heroFrame: true,
+          },
+          {
+            id: "bug-f1",
+            kind: "feature",
+            title: "Niezależne zgłaszanie błędów na stronie.",
+            heroFrame: true,
+          },
+          {
+            id: "bug-end",
+            kind: "statement",
+            title: "Sygnał wraca do produktu.",
+          },
+        ],
+      },
+      {
+        id: "ai",
+        kind: "ai",
+        product: "AI & Automation",
+        scenes: [
+          {
+            id: "ai-id",
+            kind: "identity",
+            title: "AI & Automation",
+            heroFrame: true,
+          },
+          {
+            id: "ai-reveal",
+            kind: "reveal",
+            title: "Mniej powtarzalnej pracy. Więcej możliwości.",
+            heroFrame: true,
+          },
+          {
+            id: "ai-f1",
+            kind: "feature",
+            title: "Prawdziwe eksperymenty w procesie.",
+            heroFrame: true,
+          },
+          {
+            id: "ai-end",
+            kind: "statement",
+            title: "Tam, gdzie AI realnie oszczędza czas.",
+          },
+        ],
+      },
+    ],
   },
   thoughts: {
     anchor: "Myśli",
@@ -50,215 +161,14 @@ export const pl: Content = {
       },
     ],
   },
-  thesis: {
-    text: "Nie buduję technologii dla technologii. Buduję systemy, które pomagają ludziom skupić się na tym, co ważne.",
-  },
-  rooms: {
-    anchor: "Pokoje",
-    items: [
-      {
-        id: "ceea",
-        kind: "ceea",
-        product: "CEEA Platform",
-        scenes: [
-          {
-            id: "ceea-id",
-            kind: "identity",
-            title: "CEEA Platform",
-            heroFrame: true,
-          },
-          {
-            id: "ceea-reveal",
-            kind: "reveal",
-            title: "Jeden system. Całe wydarzenie.",
-            heroFrame: true,
-          },
-          {
-            id: "ceea-f1",
-            kind: "feature",
-            title: "Spokojny punkt wejścia.",
-            heroFrame: true,
-          },
-          {
-            id: "ceea-f2",
-            kind: "feature2",
-            title: "Wydarzenia, dostęp, społeczność.",
-            heroFrame: true,
-          },
-          {
-            id: "ceea-ux",
-            kind: "experience",
-            title: "Praca bez przełączania narzędzi.",
-            heroFrame: true,
-          },
-          {
-            id: "ceea-out",
-            kind: "outcome",
-            title: "Kolejne wydarzenie z jednego systemu.",
-            heroFrame: true,
-          },
-          {
-            id: "ceea-end",
-            kind: "statement",
-            title: "System znika. Zostaje praca.",
-          },
-        ],
-      },
-      {
-        id: "participant",
-        kind: "participant",
-        product: "Participant Space",
-        scenes: [
-          {
-            id: "ps-id",
-            kind: "identity",
-            title: "Participant Space",
-            heroFrame: true,
-          },
-          {
-            id: "ps-reveal",
-            kind: "reveal",
-            title: "Wejście bez zgadywania.",
-            heroFrame: true,
-          },
-          {
-            id: "ps-f1",
-            kind: "feature",
-            title: "Zaufany dostęp.",
-            heroFrame: true,
-          },
-          {
-            id: "ps-f2",
-            kind: "feature2",
-            title: "Udział od pierwszego ekranu.",
-            heroFrame: true,
-          },
-          {
-            id: "ps-ux",
-            kind: "experience",
-            title: "Zero tarcia przed nauką.",
-            heroFrame: true,
-          },
-          {
-            id: "ps-out",
-            kind: "outcome",
-            title: "Ludzie wchodzą i biorą udział.",
-            heroFrame: true,
-          },
-          {
-            id: "ps-end",
-            kind: "statement",
-            title: "Jeśli ktoś myśli o drzwiach — drzwi zawiodły.",
-          },
-        ],
-      },
-      {
-        id: "ai",
-        kind: "ai",
-        product: "AI Workflow",
-        scenes: [
-          {
-            id: "ai-id",
-            kind: "identity",
-            title: "AI Workflow",
-            heroFrame: true,
-          },
-          {
-            id: "ai-reveal",
-            kind: "reveal",
-            title: "AI w procesie — nie na slajdzie.",
-            heroFrame: true,
-          },
-          {
-            id: "ai-f1",
-            kind: "feature",
-            title: "Cięcie powtarzalnych kroków.",
-            heroFrame: true,
-          },
-          {
-            id: "ai-f2",
-            kind: "feature2",
-            title: "Mierzone wynikiem, nie demem.",
-            heroFrame: true,
-          },
-          {
-            id: "ai-ux",
-            kind: "experience",
-            title: "Człowiek wraca do decyzji.",
-            heroFrame: true,
-          },
-          {
-            id: "ai-out",
-            kind: "outcome",
-            title: "Więcej uwagi. Mniej ręcznej roboty.",
-            heroFrame: true,
-          },
-          {
-            id: "ai-end",
-            kind: "statement",
-            title: "AI wtedy, gdy pomaga.",
-          },
-        ],
-      },
-      {
-        id: "bug",
-        kind: "bug",
-        product: "Bug Reporter",
-        scenes: [
-          {
-            id: "bug-id",
-            kind: "identity",
-            title: "Bug Reporter",
-            heroFrame: true,
-          },
-          {
-            id: "bug-reveal",
-            kind: "reveal",
-            title: "Sygnał nie ginie w czacie.",
-            heroFrame: true,
-          },
-          {
-            id: "bug-f1",
-            kind: "feature",
-            title: "Szybkie złapanie problemu.",
-            heroFrame: true,
-          },
-          {
-            id: "bug-f2",
-            kind: "feature2",
-            title: "Pętla: zbuduj → zobacz → zostaw albo wyrzuć.",
-            heroFrame: true,
-          },
-          {
-            id: "bug-ux",
-            kind: "experience",
-            title: "Feedback wraca do produktu.",
-            heroFrame: true,
-          },
-          {
-            id: "bug-out",
-            kind: "outcome",
-            title: "Pomysł zostaje tylko, jeśli się sprawdzi.",
-            heroFrame: true,
-          },
-          {
-            id: "bug-end",
-            kind: "statement",
-            title: "Uczę się, budując. Kasuję resztę.",
-          },
-        ],
-      },
-    ],
-  },
-
   now: {
     anchor: "Teraz",
-    title: "Obecnie:",
+    title: "Nad czym pracuję",
     lead: "",
     notes: [
       {
         id: "n1",
-        text: "→ upraszczam systemy CEEA",
+        text: "→ ulepszam systemy CEEA",
       },
       {
         id: "n2",
@@ -266,13 +176,13 @@ export const pl: Content = {
       },
       {
         id: "n3",
-        text: "→ buduję kilka małych rzeczy,\nktóre być może urosną w coś większego",
+        text: "→ buduję małe narzędzia i eksperymenty",
       },
     ],
   },
   invite: {
-    anchor: "Napisz",
-    statement: "Masz pomysł,\nproblem\nalbo pytanie?\n\nNapisz.",
+    anchor: "Kontakt",
+    statement: "Masz coś na myśli?\nPorozmawiajmy.",
     lead: "Kilka szczerych zdań wystarczy. Odpowiem jak człowiek.",
     email: "karol@karolznojkiewicz.pl",
     phone: "+48 534 814 344",
@@ -284,12 +194,12 @@ export const pl: Content = {
     emailPlaceholder: "twoj@email.pl",
     messageLabel: "Wiadomość",
     messagePlaceholder: "Nad czym pracujesz?",
-    submit: "Wyślij do mnie",
+    submit: "Wyślij",
     mailSubject: (name) => `Wiadomość od ${name}`,
     mailBody: (message, email) => `${message}\n\nE-mail zwrotny: ${email}`,
   },
   footer: {
-    rights: `© ${new Date().getFullYear()} Karol Znojkiewicz`,
-    top: "Wróć do początku ↑",
+    rights: "© 2026 Karol Znojkiewicz",
+    top: "Wróć do góry ↑",
   },
 };

@@ -1,8 +1,9 @@
 "use client";
 
+import { About } from "@/components/About";
+import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
 import { Invite } from "@/components/Invite";
-import { LivingQuote } from "@/components/LivingQuote";
 import { Nav } from "@/components/Nav";
 import { Now } from "@/components/Now";
 import { Rooms } from "@/components/Rooms";
@@ -16,8 +17,8 @@ type Props = {
 };
 
 /**
- * Builder meeting shell — 9 beats.
- * Orbit / particles / constellation / morph removed.
+ * Approved IA:
+ * Hero → About → Selected Projects → My Thinking → Now → Contact → Footer
  */
 export function Experience({ locale }: Props) {
   const { content } = useLocale(locale);
@@ -28,12 +29,13 @@ export function Experience({ locale }: Props) {
         <Nav content={content} />
         <main>
           <Hero content={content} />
-          <Thoughts content={content} />
-          <LivingQuote content={content} />
+          <About content={content} />
           <Rooms content={content} />
+          <Thoughts content={content} />
           <Now content={content} />
           <Invite content={content} />
         </main>
+        <Footer content={content} />
       </div>
     </SmoothScrollProvider>
   );

@@ -21,11 +21,9 @@ type Props = {
 };
 
 /**
- * Apple keynote product chapters.
- * One message per scroll. Product is the hero; text supports.
- * Premium device mockups with zoom / focus / depth.
- * Real screenshots when present; otherwise cinematic screen frames
- * (no “coming soon”, no fake chrome labels).
+ * Selected Projects — Apple keynote chapters (3–5 beats each).
+ * One message per scroll. Real screenshots via scene.visualSrc;
+ * otherwise neutral atmospheric placeholders (no fabricated UI).
  */
 export function Rooms({ content }: Props) {
   const ref = useRef<HTMLElement>(null);
@@ -217,12 +215,12 @@ export function Rooms({ content }: Props) {
   }, [reduced, content.locale]);
 
   return (
-    <section className="scene scene-rooms" id="rooms" ref={ref}>
+    <section className="scene scene-rooms" id="projects" ref={ref}>
       {t.items.map((room) => (
         <div
           key={room.id}
           className={`room-project room-project--${room.kind}`}
-          id={`room-${room.id}`}
+          id={`project-${room.id}`}
         >
           {room.scenes.map((scene, i) => (
             <ChapterScene
@@ -360,7 +358,10 @@ function ChapterScene({
   );
 }
 
-/** Cinematic in-screen composition — no labels, no “coming soon”. */
+/**
+ * Neutral placeholder screen — atmosphere only.
+ * Swap real shots via scene.visualSrc in content (no fabricated UI).
+ */
 function DeviceScreen({
   kind,
   focus,
@@ -374,10 +375,6 @@ function DeviceScreen({
       aria-hidden="true"
     >
       <span className="room-screen-glow" />
-      <span className="room-screen-rail" />
-      <span className="room-screen-panel room-screen-panel--a" />
-      <span className="room-screen-panel room-screen-panel--b" />
-      <span className="room-screen-panel room-screen-panel--c" />
       <span className="room-screen-focus" />
     </div>
   );

@@ -79,7 +79,7 @@ export function Invite({ content }: Props) {
   };
 
   return (
-    <section className="scene scene-invite" id="invite" ref={sectionRef}>
+    <section className="scene scene-invite" id="contact" ref={sectionRef}>
       <h2
         className="invite-statement"
         ref={reduced ? undefined : statementRef}
@@ -140,14 +140,6 @@ export function Invite({ content }: Props) {
           </button>
         </form>
       </div>
-
-      <footer className="site-footer">
-        <a className="monogram" href="#start">
-          KZ
-        </a>
-        <p>{content.footer.rights}</p>
-        <a href="#start">{content.footer.top}</a>
-      </footer>
     </section>
   );
 }

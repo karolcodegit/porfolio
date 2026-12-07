@@ -17,20 +17,18 @@ export type RoomSceneKind =
 export type RoomScene = {
   id: string;
   kind: RoomSceneKind;
-  /** Main line — product-forward, never case-study labels. */
+  /** One message for this scroll beat. */
   title: string;
-  /** Short supporting line. */
-  body?: string;
-  /** Real screenshot only when it exists. */
+  /** Real screenshot only when it exists — easy swap via content. */
   visualSrc?: string;
   visualAlt?: string;
-  /** Show cinematic product-hero frame (no fake UI). */
+  /** Show device mockup / neutral placeholder frame. */
   heroFrame?: boolean;
 };
 
 export type Room = {
   id: string;
-  kind: "ceea" | "participant" | "ai" | "bug";
+  kind: "ceea" | "bug" | "ai";
   product: string;
   scenes: RoomScene[];
 };
@@ -48,9 +46,11 @@ export type Content = {
   };
   nav: {
     homeAria: string;
+    home: string;
+    about: string;
+    projects: string;
     thoughts: string;
-    rooms: string;
-    invite: string;
+    contact: string;
     menu: string;
     close: string;
     langLabel: string;
@@ -58,21 +58,24 @@ export type Content = {
   };
   hero: {
     name: string;
-    sentence: string;
+    headline: string;
+    supporting: string;
     scroll: string;
     scrollAria: string;
     portraitAlt: string;
   };
-  thoughts: {
+  about: {
     anchor: string;
-    items: Thought[];
-  };
-  thesis: {
-    text: string;
+    headline: string;
+    paragraphs: string[];
   };
   rooms: {
     anchor: string;
     items: Room[];
+  };
+  thoughts: {
+    anchor: string;
+    items: Thought[];
   };
   now: {
     anchor: string;

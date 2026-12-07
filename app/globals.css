@@ -125,10 +125,10 @@ textarea {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: clamp(1.1rem, 2.4vw, 2.2rem);
-  font-size: 0.72rem;
+  gap: clamp(0.75rem, 1.6vw, 1.45rem);
+  font-size: 0.68rem;
   font-weight: 550;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
@@ -312,7 +312,8 @@ textarea {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 18%;
+  /* Keep eyes / face in the clear zone; avoid hair crop */
+  object-position: center 12%;
   display: block;
   filter: grayscale(1);
 }
@@ -342,12 +343,13 @@ textarea {
   padding: 0;
   text-align: left;
   font-family: var(--display);
-  font-weight: 800;
-  font-size: clamp(1.45rem, 2.9vw, 2.75rem);
-  letter-spacing: -0.05em;
-  line-height: 1;
+  font-weight: 700;
+  font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  color: rgb(243 239 231 / 0.72);
   white-space: nowrap;
-  perspective: 700px;
   pointer-events: none;
 }
 
@@ -364,19 +366,39 @@ textarea {
 .hero-greeting {
   position: relative;
   z-index: 5;
-  margin: 0.85rem 0 0;
+  margin: 0.75rem 0 0;
   text-align: left;
-  font-size: clamp(0.95rem, 1.5vw, 1.15rem);
-  color: var(--accent-soft);
-  letter-spacing: 0.02em;
-  line-height: 1.45;
-  max-width: 22rem;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.35rem, 3.2vw, 2.35rem);
+  color: var(--fg);
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  max-width: 16ch;
   white-space: pre-line;
   pointer-events: none;
   opacity: 0;
 }
 
 .hero-greeting.is-static {
+  opacity: 1;
+}
+
+.hero-supporting {
+  position: relative;
+  z-index: 5;
+  margin: 0.85rem 0 0;
+  text-align: left;
+  font-size: clamp(0.92rem, 1.35vw, 1.05rem);
+  color: var(--accent-soft);
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  max-width: 22rem;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.hero-supporting.is-static {
   opacity: 1;
 }
 
@@ -428,6 +450,54 @@ textarea {
     opacity: 1;
     transform: scaleY(1);
   }
+}
+
+/* ——— About ——— */
+
+.scene-about {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 2.5rem max(20px, calc((100% - 900px) / 2));
+  box-sizing: border-box;
+}
+
+.about-stage {
+  max-width: 36rem;
+  text-align: left;
+}
+
+.about-kicker {
+  margin: 0 0 1rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.about-headline {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(1.85rem, 4.2vw, 3.1rem);
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+  max-width: 16ch;
+}
+
+.about-body {
+  margin: 1.15rem 0 0;
+  font-size: clamp(1.02rem, 1.4vw, 1.15rem);
+  line-height: 1.6;
+  color: rgb(243 239 231 / 0.72);
+  max-width: 38ch;
+}
+
+.scene-about.is-static .about-stage {
+  opacity: 1;
+  filter: none;
+  transform: none;
 }
 
 /* ——— Thoughts ——— */
@@ -966,6 +1036,7 @@ textarea {
   z-index: 1;
   margin: 0 0 4rem;
   font-family: var(--display);
+  white-space: pre-line;
   /* ~35% smaller than previous clamp(2.6rem, 8vw, 6.5rem) */
   font-size: clamp(1.7rem, 5.2vw, 4.2rem);
   font-weight: 800;
@@ -1103,6 +1174,13 @@ textarea {
   border-top: 1px solid rgb(243 239 231 / 0.1);
   font-size: 0.72rem;
   letter-spacing: 0.06em;
+}
+
+.site-footer--standalone {
+  width: min(100% - 40px, 1400px);
+  margin: 0 auto;
+  margin-top: 0;
+  padding: 1.75rem 0 2.5rem;
   color: var(--muted);
 }
 
@@ -1247,13 +1325,19 @@ textarea {
 
   .hero-name {
     text-align: center;
-    font-size: clamp(1.2rem, 6.2vw, 2.15rem);
+    font-size: clamp(0.85rem, 3.2vw, 1rem);
     white-space: nowrap;
   }
 
   .hero-greeting {
     text-align: center;
-    max-width: none;
+    max-width: 14ch;
+    margin-inline: auto;
+    font-size: clamp(1.45rem, 7vw, 2.2rem);
+  }
+
+  .hero-supporting {
+    text-align: center;
     margin-inline: auto;
   }
 
