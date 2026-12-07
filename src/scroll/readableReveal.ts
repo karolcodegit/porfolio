@@ -1,10 +1,11 @@
 /**
  * Scrub text phases (progress 0–1 of a local timeline window):
- * Reveal 0–20% · Reading 20–80% · Exit 80–100%
- * After reveal: opacity 1, blur 0, transform none — hold to read.
+ * Reveal ~15% · Reading ~75% · Exit ~10%
+ * Bias toward reading hold — Apple keynote pacing, not a motion reel.
+ * After reveal: opacity 1, blur 0, transform none.
  */
-export const REVEAL_END = 0.2;
-export const READING_END = 0.8;
+export const REVEAL_END = 0.15;
+export const READING_END = 0.9;
 
 export const TEXT_HIDDEN = {
   opacity: 0,
@@ -21,7 +22,7 @@ export const TEXT_CLEAR = {
   y: 0,
 } as const;
 
-/** Exit: opacity only — stay blur-free, no scale demo. */
+/** Exit: opacity only — delayed by long reading hold above. */
 export const TEXT_EXIT = {
   opacity: 0,
   filter: "blur(0px)",
@@ -29,11 +30,15 @@ export const TEXT_EXIT = {
   y: 0,
 } as const;
 
-/** Shared pin distances — long enough to read without hunting. */
+/**
+ * Pin distances — substantial enough that a fast trackpad flick
+ * still leaves content on screen long enough to read twice.
+ */
 export const PIN = {
-  thoughtDesktopVh: 145,
-  thoughtMobileVh: 125,
-  thesisVh: 150,
-  roomVh: 200,
-  scrub: 0.65,
+  thoughtDesktopVh: 230,
+  thoughtMobileVh: 200,
+  thesisVh: 240,
+  roomVh: 320,
+  /** Higher scrub = slower catch-up / calmer transitions. */
+  scrub: 1.15,
 } as const;

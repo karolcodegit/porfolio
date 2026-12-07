@@ -51,10 +51,10 @@ export function SmoothScrollProvider({ children }: Props) {
     document.documentElement.classList.add("has-smooth-scroll");
 
     const lenis = new Lenis({
-      duration: 1.25,
+      duration: 1.45,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      touchMultiplier: 1.35,
+      touchMultiplier: 1.25,
     });
     lenisRef.current = lenis;
 
@@ -71,7 +71,7 @@ export function SmoothScrollProvider({ children }: Props) {
       const el = document.querySelector(id);
       if (!el) return;
       event.preventDefault();
-      lenis.scrollTo(el as HTMLElement, { offset: 0, duration: 1.15 });
+      lenis.scrollTo(el as HTMLElement, { offset: 0, duration: 1.35 });
     };
     document.addEventListener("click", onAnchorClick);
 
