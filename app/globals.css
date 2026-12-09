@@ -2734,6 +2734,179 @@ textarea {
   border-color: rgb(212 165 116 / 0.55);
 }
 
+.ceea-chapter-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+.ceea-chapter-cta--ghost {
+  background: transparent;
+  border-color: rgb(243 239 231 / 0.14);
+  color: rgb(243 239 231 / 0.72);
+}
+
+.ceea-chapter-ext-icon {
+  flex-shrink: 0;
+  opacity: 0.75;
+}
+
+.ceea-chapter-atmosphere {
+  position: absolute;
+  inset: -8%;
+  pointer-events: none;
+  z-index: 0;
+  transition: none;
+  background: transparent;
+}
+
+.ceea-chapter-atmosphere[data-mood="problem"] {
+  background:
+    radial-gradient(ellipse 50% 40% at 20% 30%, rgb(140 40 48 / 0.28), transparent 55%),
+    radial-gradient(ellipse 40% 35% at 85% 70%, rgb(90 50 30 / 0.22), transparent 50%);
+}
+
+.ceea-chapter-atmosphere[data-mood="why"] {
+  background:
+    radial-gradient(ellipse 55% 50% at 50% 50%, rgb(212 165 116 / 0.18), transparent 60%);
+}
+
+.ceea-chapter-atmosphere[data-mood="entry"] {
+  background:
+    radial-gradient(ellipse 45% 40% at 60% 25%, rgb(40 90 120 / 0.28), transparent 55%);
+}
+
+.ceea-chapter-atmosphere[data-mood="participant"] {
+  background:
+    radial-gradient(ellipse 50% 45% at 30% 40%, rgb(60 100 90 / 0.22), transparent 55%);
+}
+
+.ceea-chapter-atmosphere[data-mood="admin"] {
+  background:
+    radial-gradient(ellipse 48% 42% at 50% 75%, rgb(120 70 40 / 0.26), transparent 55%);
+}
+
+.ceea-chapter-atmosphere[data-mood="impact"],
+.ceea-chapter-atmosphere[data-mood="unite"] {
+  background:
+    radial-gradient(ellipse 60% 50% at 48% 48%, rgb(212 165 116 / 0.14), transparent 62%);
+}
+
+.ceea-chapter-diagram {
+  z-index: 1;
+}
+
+.ceea-chapter-islands rect {
+  fill: rgb(18 22 32 / 0.9);
+  stroke: rgb(196 120 100 / 0.55);
+  stroke-width: 0.4;
+}
+
+.ceea-chapter-islands text {
+  fill: rgb(243 239 231 / 0.7);
+  font-size: 2.8px;
+  font-family: var(--sans, system-ui, sans-serif);
+}
+
+.ceea-chapter-broken {
+  fill: none;
+  stroke: rgb(196 100 90 / 0.55);
+  stroke-width: 0.4;
+  stroke-dasharray: 1.2 1.4;
+}
+
+.ceea-chapter-why path {
+  fill: none;
+  stroke: rgb(212 165 116 / 0.55);
+  stroke-width: 0.45;
+  stroke-linecap: round;
+}
+
+.ceea-chapter-control circle,
+.ceea-chapter-control path {
+  fill: none;
+  stroke: rgb(212 165 116 / 0.5);
+  stroke-width: 0.4;
+}
+
+.ceea-chapter-control circle:last-of-type {
+  stroke-dasharray: 1.5 1.2;
+}
+
+.ceea-chapter-journey-rail {
+  position: absolute;
+  left: 3%;
+  bottom: 6%;
+  z-index: 5;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.ceea-chapter-journey-rail li {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgb(243 239 231 / 0.14);
+  background: rgb(10 14 22 / 0.72);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgb(243 239 231 / 0.78);
+}
+
+.ceea-chapter-journey-rail span {
+  color: rgb(212 165 116 / 0.9);
+  font-variant-numeric: tabular-nums;
+}
+
+.ceea-chapter-impact {
+  position: absolute;
+  right: 4%;
+  top: 18%;
+  z-index: 5;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.4rem;
+  max-width: 14rem;
+}
+
+.ceea-chapter-impact li {
+  padding: 0.45rem 0.7rem;
+  border-left: 2px solid rgb(212 165 116 / 0.55);
+  background: rgb(10 14 22 / 0.55);
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: rgb(243 239 231 / 0.78);
+}
+
+@media (width <= 800px) {
+  .ceea-chapter-journey-rail {
+    left: 2%;
+    bottom: 2%;
+  }
+
+  .ceea-chapter-impact {
+    top: auto;
+    bottom: 2%;
+    right: 2%;
+    max-width: 11rem;
+  }
+
+  .ceea-chapter-cta-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+
 .ceea-chapter-static {
   width: min(720px, 100%);
   margin-inline: auto;

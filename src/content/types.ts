@@ -134,13 +134,17 @@ export type Content = {
       administration: string;
       access: string;
     };
+    openProjectLabel: string;
     scenes: Array<{
       id:
         | "ecosystem"
         | "flow"
+        | "problem"
+        | "why"
         | "entry"
-        | "portal"
+        | "participant"
         | "admin"
+        | "impact"
         | "unite";
       step: string;
       label: string;
