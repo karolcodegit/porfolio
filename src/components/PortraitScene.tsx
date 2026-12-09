@@ -20,67 +20,59 @@ type Props = {
 /**
  * Portrait slot — modular hero face.
  * Photo by default (`SCENE.useGlb: false`).
- * Future R3F head: drop `/public/models/karol-head.glb`, set useGlb+glbReady.
+ * Future R3F head: drop `/public/models/karol-head.glb`, set useGlb + glbReady.
  */
 export function PortraitScene({ alt, progressRef, reducedOverride }: Props) {
   const reducedHook = useReducedMotion();
   const reduced = reducedOverride ?? reducedHook;
   const planeRef = useRef<HTMLDivElement>(null);
   const glowRef = useRef<HTMLDivElement>(null);
-  const silhouetteRef = useRef<HTMLDivElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
+  const enteredRef = useRef(false);
 
   useEffect(() => {
     if (reduced) return;
     const plane = planeRef.current;
     const glow = glowRef.current;
-    const silhouette = silhouetteRef.current;
     const root = rootRef.current;
     if (!plane || !root) return;
 
     let raf = 0;
     let last = -1;
+    const start = performance.now();
+    const emergeMs = 2400;
 
-    const apply = (p: number) => {
-      const face = smoothstep(0, 0.14, p);
+    const apply = (p: number, now: number) => {
+      const emerge = Math.min(1, Math.max(0, (now - start) / emergeMs));
+      const e = easeOutCubic(emerge);
+      enteredRef.current = e >= 1;
 
-      // Start with the full portrait. A small easing on scroll keeps the
-      // portrait present without making visitors scroll to discover it.
-      const maskW = lerp(130, 122, face);
-      const maskH = lerp(110, 108, face);
-      const maskY = 42;
-      const brightness = 1;
-      const contrast = 1;
-      const saturate = 0.9;
-      const blur = 0;
-      const scale = lerp(1, 0.98, face);
+      const leave = smoothstep(0.35, 0.95, p);
 
-      plane.style.setProperty("--mask-w", `${maskW}%`);
-      plane.style.setProperty("--mask-h", `${maskH}%`);
-      plane.style.setProperty("--mask-y", `${maskY}%`);
-      plane.style.filter = `brightness(${brightness}) contrast(${contrast}) saturate(${saturate}) blur(${blur}px)`;
-      plane.style.opacity = String(
-        1 - smoothstep(0.62, 1, progressRef.current) * 0.22,
-      );
-      plane.style.transform = `translate3d(0, ${lerp(0, -1.5, face)}%, 0) scale(${scale})`;
+      const opacity = e * (1 - leave * 0.55);
+      const blur = (1 - e) * 16 + leave * 4;
+      const brightness = 0.28 + e * 0.72 - leave * 0.12;
+      const scale = 1.045 - e * 0.045 - leave * 0.02;
+      const y = (1 - e) * 18 + leave * -12;
+
+      plane.style.opacity = String(opacity);
+      plane.style.filter = `brightness(${brightness}) contrast(${0.96 + e * 0.06}) saturate(0.92) blur(${blur}px)`;
+      plane.style.transform = `translate3d(0, ${y}px, 0) scale(${scale})`;
 
       if (glow) {
-        glow.style.opacity = String(lerp(0.2, 0.3, face));
-        glow.style.transform = `scale(${lerp(0.9, 1.05, face)})`;
-      }
-      if (silhouette) {
-        silhouette.style.opacity = "0";
+        glow.style.opacity = String(0.08 + e * 0.34 - leave * 0.2);
+        glow.style.transform = `scale(${0.88 + e * 0.18})`;
       }
     };
 
-    apply(0);
+    apply(0, start);
 
-    const tick = () => {
+    const tick = (now: number) => {
       const p = progressRef.current;
-      const quantized = Math.round(p * 240) / 240;
-      if (quantized !== last) {
+      const quantized = Math.round((p + emergeProgress(now, start, emergeMs)) * 240) / 240;
+      if (quantized !== last || !enteredRef.current) {
         last = quantized;
-        apply(p);
+        apply(p, now);
       }
       raf = requestAnimationFrame(tick);
     };
@@ -92,7 +84,9 @@ export function PortraitScene({ alt, progressRef, reducedOverride }: Props) {
   if (reduced) {
     return (
       <div className="portrait-scene is-static">
-        <PortraitPhoto alt={alt} />
+        <div className="portrait-plane portrait-plane--masked">
+          <PortraitPhoto alt={alt} />
+        </div>
       </div>
     );
   }
@@ -106,11 +100,6 @@ export function PortraitScene({ alt, progressRef, reducedOverride }: Props) {
         ) : (
           <PortraitPhoto alt={alt} />
         )}
-        <div
-          ref={silhouetteRef}
-          className="portrait-silhouette"
-          aria-hidden="true"
-        />
       </div>
     </div>
   );
@@ -129,8 +118,12 @@ function PortraitPhoto({ alt }: { alt: string }) {
   );
 }
 
-function lerp(a: number, b: number, t: number) {
-  return a + (b - a) * t;
+function emergeProgress(now: number, start: number, ms: number) {
+  return Math.min(1, Math.max(0, (now - start) / ms));
+}
+
+function easeOutCubic(t: number) {
+  return 1 - Math.pow(1 - t, 3);
 }
 
 function smoothstep(edge0: number, edge1: number, x: number) {

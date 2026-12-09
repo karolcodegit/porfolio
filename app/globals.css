@@ -86,63 +86,68 @@ textarea {
   position: fixed;
   inset: 0 0 auto;
   z-index: 40;
-  mix-blend-mode: difference;
-  color: #fff;
-  transition: mix-blend-mode 0.2s ease;
+  color: var(--fg);
+  background: transparent;
+  transition:
+    background 280ms ease,
+    backdrop-filter 280ms ease,
+    box-shadow 280ms ease;
 }
 
 .site-nav.is-scrolled {
-  mix-blend-mode: normal;
-  color: var(--fg);
-  background: rgb(12 17 27 / 0.72);
+  background: rgb(12 17 27 / 0.78);
   backdrop-filter: blur(18px);
+  box-shadow: 0 1px 0 rgb(243 239 231 / 0.06);
 }
 
 .site-nav-inner {
-  width: min(100% - 40px, 1400px);
+  width: min(100% - 48px, 1400px);
   margin-inline: auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  /* Slimmer top bar so hair clears under nav */
-  height: 54px;
+  gap: 1.5rem;
+  height: 4.75rem;
+  padding-block: 0.35rem;
 }
 
 .monogram {
   display: inline-flex;
   align-items: center;
-  width: 8.25rem;
   flex: 0 0 auto;
+  /* Full wordmark SVG — size so KZ mark + name stay clearly readable */
+  width: clamp(15.5rem, 24vw, 24rem);
+  max-width: min(52vw, 24rem);
 }
-
-.site-nav .monogram { width: 11.5rem; }
 
 .monogram img {
   display: block;
   width: 100%;
   height: auto;
+  filter: drop-shadow(0 1px 10px rgb(0 0 0 / 0.35));
 }
 
 .nav-rail {
   display: flex;
   align-items: center;
   gap: 1.75rem;
+  min-width: 0;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: clamp(0.75rem, 1.6vw, 1.45rem);
-  font-size: 0.68rem;
-  font-weight: 550;
-  letter-spacing: 0.12em;
+  gap: clamp(0.85rem, 1.7vw, 1.55rem);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
 .nav-links a {
   position: relative;
   color: inherit;
-  opacity: 0.55;
+  opacity: 0.62;
   transition: opacity 0.2s ease;
 }
 
@@ -157,11 +162,11 @@ textarea {
   cursor: pointer;
   color: inherit;
   font: inherit;
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-decoration: none;
-  opacity: 0.85;
+  opacity: 0.9;
 }
 
 .lang-toggle:hover {
@@ -175,7 +180,7 @@ textarea {
   color: inherit;
   cursor: pointer;
   padding: 0;
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
@@ -184,36 +189,38 @@ textarea {
 
 .hero {
   position: relative;
-  height: 160svh;
-  background: var(--bg);
+  /* Near studio grey so hoodie/portrait edges dissolve into the page */
+  background:
+    radial-gradient(ellipse 58% 62% at 78% 46%, rgb(36 37 37 / 0.95), transparent 70%),
+    radial-gradient(ellipse 42% 48% at 16% 62%, rgb(30 58 95 / 0.2), transparent 72%),
+    #121314;
 }
 
 .hero--sequence {
-  /* A short introduction beat; keep the person visible on first paint. */
-  height: 125svh;
+  height: 155svh;
 }
 
 .hero--reduced {
   height: auto;
   min-height: 100svh;
-  padding: 6rem 0 4rem;
+  padding: 6.5rem 0 4rem;
 }
 
 .hero-stage {
   position: sticky;
   top: 0;
   height: 100svh;
-  /* visible: don’t flat-crop hair under the top bar */
-  overflow: visible;
+  overflow: hidden;
   display: grid;
-  grid-template-columns:
-    minmax(0, 1fr) minmax(300px, min(52vw, 560px)) minmax(0, 0.85fr);
-  grid-template-rows: minmax(1.25rem, 0.12fr) auto minmax(2rem, 0.4fr);
-  column-gap: clamp(1rem, 3vw, 2.75rem);
-  align-items: end;
-  /* Less top inset — black bar was covering hair crown */
-  padding: 1.65rem clamp(1.25rem, 4.5vw, 3.75rem) 1.75rem;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  grid-template-rows: 1fr auto;
+  column-gap: clamp(1.5rem, 4vw, 4.5rem);
+  align-items: center;
+  width: min(100% - 48px, 1400px);
+  margin-inline: auto;
+  padding: 5.5rem 0 2.25rem;
   box-sizing: border-box;
+  will-change: transform, opacity, filter;
 }
 
 .hero--reduced .hero-stage {
@@ -223,23 +230,18 @@ textarea {
   align-content: center;
 }
 
-/* Portrait centered; name stays bottom-left — never over the face */
 .hero-portrait-slot {
-  position: absolute;
-  left: 50%;
-  top: 53%;
-  /* Nudge down so crown clears the top bar */
-  transform: translate(-50%, calc(-50% + 44px));
-  grid-column: 1 / -1;
-  grid-row: 1 / -1;
+  grid-column: 2;
+  grid-row: 1;
   z-index: 2;
-  width: min(52vw, 560px);
-  max-width: calc(100% - 2rem);
+  width: 100%;
+  max-width: min(40rem, 48vw);
+  justify-self: end;
+  align-self: center;
   margin: 0;
   pointer-events: none;
   display: grid;
   place-items: center;
-  animation: portrait-in 900ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
 }
 
 .portrait-scene {
@@ -252,67 +254,78 @@ textarea {
   width: 100%;
 }
 
-.portrait-scene.is-static .portrait-plane,
-.portrait-scene.is-static img {
-  opacity: 0.92;
-  filter: brightness(0.96) saturate(0.8) contrast(1.02);
-  mask-image: none;
+.portrait-scene.is-static .portrait-plane {
+  opacity: 1;
+  filter: brightness(0.98) saturate(0.92) contrast(1.02);
 }
 
 .portrait-glow {
   position: absolute;
-  width: 120%;
-  height: 90%;
+  width: 78%;
+  height: 78%;
+  left: 50%;
+  top: 46%;
+  translate: -50% -50%;
   border-radius: 50%;
   background:
-    radial-gradient(circle, rgb(232 214 180 / 0.28), transparent 65%);
-  filter: blur(32px);
+    radial-gradient(circle at 50% 42%, rgb(232 214 180 / 0.34), transparent 62%),
+    radial-gradient(circle at 62% 58%, rgb(125 180 220 / 0.12), transparent 58%);
+  filter: blur(36px);
   z-index: 1;
+  opacity: 0;
   will-change: transform, opacity;
+  pointer-events: none;
 }
 
 .portrait-plane {
   position: relative;
   z-index: 2;
-  /* ~3/4 viewport, capped so stage top padding doesn't clip hair */
-  height: min(66svh, calc(100svh - 9rem));
-  width: auto;
-  max-width: min(100%, calc(min(75svh, 100svh - 5rem) * 0.8));
-  aspect-ratio: 4 / 5;
+  width: min(100%, 34rem);
+  height: auto;
+  max-height: min(78svh, calc(100svh - 7.5rem));
+  aspect-ratio: 4 / 5.2;
   overflow: visible;
   border-radius: 0;
-  transform-origin: center 38%;
+  transform-origin: center 42%;
   will-change: transform, filter, opacity;
   margin-inline: auto;
+  opacity: 0;
 }
 
 .portrait-plane--masked {
-  --mask-w: 130%;
-  --mask-h: 110%;
-  --mask-y: 42%;
+  /* Soft-blend studio ~#1b1c1c edges into the page — no hard rectangle */
   -webkit-mask-image: radial-gradient(
-    ellipse var(--mask-w) var(--mask-h) at 50% var(--mask-y),
-    #000 10%,
-    transparent 72%
+    ellipse 92% 90% at 50% 42%,
+    #000 40%,
+    rgb(0 0 0 / 0.92) 55%,
+    rgb(0 0 0 / 0.55) 68%,
+    rgb(0 0 0 / 0.18) 80%,
+    transparent 92%
   );
   mask-image: radial-gradient(
-    ellipse var(--mask-w) var(--mask-h) at 50% var(--mask-y),
-    #000 10%,
-    transparent 72%
+    ellipse 92% 90% at 50% 42%,
+    #000 40%,
+    rgb(0 0 0 / 0.92) 55%,
+    rgb(0 0 0 / 0.55) 68%,
+    rgb(0 0 0 / 0.18) 80%,
+    transparent 92%
   );
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  mask-position: center;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
 }
 
-.portrait-silhouette {
+.portrait-plane::after {
+  content: "";
   position: absolute;
-  inset: 0;
-  background: var(--bg);
-  mix-blend-mode: multiply;
-  opacity: 0.85;
+  inset: -8%;
+  z-index: 3;
   pointer-events: none;
+  background:
+    radial-gradient(ellipse 72% 68% at 50% 42%, transparent 46%, #121314 78%),
+    linear-gradient(to bottom, #121314 0%, transparent 14%, transparent 78%, #121314 100%),
+    linear-gradient(to right, #121314 0%, transparent 12%, transparent 88%, #121314 100%);
 }
 
 .portrait-plane img,
@@ -320,29 +333,26 @@ textarea {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  /* Keep eyes / face in the clear zone; avoid hair crop */
-  object-position: center 12%;
+  object-position: center 10%;
   display: block;
   filter: none;
 }
 
 .portrait-glb-slot {
-  background: linear-gradient(160deg, #1a1814, #0a0a0a);
+  background: linear-gradient(160deg, #1b1c1c, #0a0a0a);
 }
 
-/* Dedicated name area — desktop left / bottom-left; never over eyes */
 .hero-identity {
   position: relative;
   grid-column: 1;
-  grid-row: 2;
+  grid-row: 1;
   z-index: 5;
-  align-self: end;
-  width: max-content;
+  align-self: center;
+  justify-self: start;
+  width: min(100%, 34rem);
   max-width: 100%;
-  padding-bottom: 1.25rem;
   text-align: left;
   pointer-events: none;
-  animation: identity-in 750ms 120ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
 }
 
 .hero-name {
@@ -352,41 +362,31 @@ textarea {
   padding: 0;
   text-align: left;
   font-family: var(--display);
-  font-weight: 700;
-  font-size: clamp(0.95rem, 1.5vw, 1.15rem);
-  letter-spacing: 0.08em;
+  font-weight: 750;
+  font-size: clamp(0.78rem, 1.15vw, 0.92rem);
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  line-height: 1.2;
-  color: rgb(243 239 231 / 0.72);
+  line-height: 1.25;
+  color: rgb(243 239 231 / 0.58);
   white-space: nowrap;
   pointer-events: none;
-}
-
-.hero-name-letter {
-  display: inline-block;
-  will-change: transform, filter, opacity;
-}
-
-.hero-name-space {
-  display: inline-block;
-  width: 0.28em;
 }
 
 .hero-greeting {
   position: relative;
   z-index: 5;
-  margin: 0.75rem 0 0;
+  margin: 1.1rem 0 0;
   text-align: left;
   font-family: var(--display);
-  font-weight: 700;
-  font-size: clamp(1.35rem, 3.2vw, 2.35rem);
+  font-weight: 750;
+  font-size: clamp(2.35rem, 5.4vw, 4.35rem);
   color: var(--fg);
-  letter-spacing: -0.035em;
-  line-height: 1.15;
-  max-width: 16ch;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+  max-width: 11ch;
   white-space: pre-line;
   pointer-events: none;
-  opacity: 1;
+  text-wrap: balance;
 }
 
 .hero-greeting.is-static {
@@ -396,15 +396,14 @@ textarea {
 .hero-supporting {
   position: relative;
   z-index: 5;
-  margin: 0.85rem 0 0;
+  margin: 1.35rem 0 0;
   text-align: left;
-  font-size: clamp(0.92rem, 1.35vw, 1.05rem);
-  color: var(--accent-soft);
-  letter-spacing: 0.04em;
-  line-height: 1.4;
-  max-width: 22rem;
+  font-size: clamp(1rem, 1.45vw, 1.2rem);
+  color: rgb(154 163 178 / 0.92);
+  letter-spacing: 0.015em;
+  line-height: 1.45;
+  max-width: 28rem;
   pointer-events: none;
-  opacity: 1;
 }
 
 .hero-supporting.is-static {
@@ -427,7 +426,7 @@ textarea {
 .scroll-cue {
   position: relative;
   grid-column: 1;
-  grid-row: 3;
+  grid-row: 2;
   z-index: 7;
   justify-self: start;
   align-self: end;
@@ -435,22 +434,13 @@ textarea {
   flex-direction: column;
   align-items: flex-start;
   gap: 0.75rem;
+  margin-bottom: 0.25rem;
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--muted);
-  animation: identity-in 600ms 550ms ease-out both;
-}
-
-@keyframes portrait-in {
-  from { opacity: 0; filter: blur(10px); }
-  to { opacity: 1; filter: blur(0); }
-}
-
-@keyframes identity-in {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
+  opacity: 0;
 }
 
 .scroll-cue i {
@@ -1704,16 +1694,15 @@ textarea {
 }
 
 @media (width <= 800px) {
-  .site-nav {
-    mix-blend-mode: normal;
-  }
-
   .site-nav-inner {
     width: calc(100% - 32px);
-    height: 44px;
+    height: 4.15rem;
   }
 
-  .site-nav .monogram { width: 9.5rem; }
+  .monogram {
+    width: clamp(14.5rem, 72vw, 18.5rem);
+    max-width: min(78vw, 18.5rem);
+  }
 
   .menu-toggle {
     display: inline-flex;
@@ -1760,31 +1749,32 @@ textarea {
     text-align: left;
   }
 
-  /* Mobile: portrait first, name below — stacked, no overlap */
+  /* Mobile: portrait first, copy below — never over the face */
+  .hero--sequence {
+    height: 145svh;
+  }
+
   .hero-stage {
     grid-template-columns: 1fr;
-    grid-template-rows: auto auto 1fr auto;
+    grid-template-rows: auto auto auto;
     align-items: start;
     align-content: start;
-    row-gap: 0;
-    padding: 3.25rem 1.25rem 1.75rem;
+    row-gap: 0.35rem;
+    width: min(100% - 32px, 1400px);
+    padding: 4.75rem 0 1.75rem;
   }
 
   .hero-portrait-slot {
-    position: relative;
-    left: auto;
-    top: auto;
-    transform: none;
     grid-column: 1;
     grid-row: 1;
-    width: min(92vw, 420px);
+    width: min(92vw, 26rem);
+    max-width: 100%;
     justify-self: center;
-    margin-top: 0;
   }
 
   .portrait-plane {
-    height: min(48svh, calc(100svh - 16rem));
-    max-width: min(100%, calc(min(48svh, 100svh - 16rem) * 0.8));
+    width: min(100%, 26rem);
+    max-height: min(52svh, calc(100svh - 18rem));
   }
 
   .hero-identity {
@@ -1792,24 +1782,23 @@ textarea {
     grid-row: 2;
     justify-self: center;
     align-self: start;
-    width: max-content;
-    max-width: 100%;
-    margin-top: 1.5rem;
-    padding-bottom: 0;
+    width: min(100%, 28rem);
+    margin-top: 0.85rem;
     text-align: center;
   }
 
   .hero-name {
     text-align: center;
-    font-size: clamp(0.85rem, 3.2vw, 1rem);
+    font-size: clamp(0.72rem, 2.8vw, 0.84rem);
+    letter-spacing: 0.18em;
     white-space: nowrap;
   }
 
   .hero-greeting {
     text-align: center;
-    max-width: 14ch;
+    max-width: 12ch;
     margin-inline: auto;
-    font-size: clamp(1.45rem, 7vw, 2.2rem);
+    font-size: clamp(1.85rem, 8.2vw, 2.75rem);
   }
 
   .hero-supporting {
@@ -1822,11 +1811,7 @@ textarea {
     grid-row: 3;
     justify-self: center;
     align-items: center;
-    margin-top: 1.25rem;
-  }
-
-  .hero--sequence {
-    height: 115svh;
+    margin-top: 1.1rem;
   }
 
   .room-screen-labels {

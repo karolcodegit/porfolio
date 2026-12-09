@@ -14,14 +14,15 @@ type Props = {
 };
 
 /**
- * Hero: large portrait + name + headline + supporting line.
- * PortraitScene is the modular swap point for future /models/karol-head.glb.
+ * Hero: Apple-keynote first slide — copy left, portrait right.
+ * PortraitScene keeps the modular GLB swap (`/models/karol-head.glb`).
  */
 export function Hero({ content }: Props) {
   const sectionRef = useRef<HTMLElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef(0);
-  const nameRef = useRef<HTMLHeadingElement>(null);
-  const headlineRef = useRef<HTMLParagraphElement>(null);
+  const nameRef = useRef<HTMLParagraphElement>(null);
+  const headlineRef = useRef<HTMLHeadingElement>(null);
   const supportingRef = useRef<HTMLParagraphElement>(null);
   const cueRef = useRef<HTMLAnchorElement>(null);
   const reduced = useReducedMotion();
@@ -29,15 +30,20 @@ export function Hero({ content }: Props) {
 
   useEffect(() => {
     const section = sectionRef.current;
-    if (!section || reduced) return;
+    const stage = stageRef.current;
+    if (!section || !stage || reduced) return;
 
     const st = ScrollTrigger.create({
       trigger: section,
       start: "top top",
-      end: "bottom bottom",
-      scrub: true,
+      end: "bottom top",
+      scrub: 0.55,
       onUpdate: (self) => {
         progressRef.current = self.progress;
+        const leave = smoothstep(0.12, 0.92, self.progress);
+        stage.style.opacity = String(1 - leave * 0.92);
+        stage.style.filter = `blur(${leave * 6}px)`;
+        stage.style.transform = `translate3d(0, ${leave * -4}vh, 0) scale(${1 - leave * 0.025})`;
       },
     });
 
@@ -45,6 +51,9 @@ export function Hero({ content }: Props) {
 
     return () => {
       st.kill();
+      stage.style.opacity = "";
+      stage.style.filter = "";
+      stage.style.transform = "";
     };
   }, [reduced, content.locale]);
 
@@ -56,44 +65,29 @@ export function Hero({ content }: Props) {
     const cue = cueRef.current;
     if (!name || !headline || !supporting) return;
 
-    let raf = 0;
-    let last = -1;
+    const nodes = [name, headline, supporting, cue].filter(Boolean) as HTMLElement[];
+    gsap.set(nodes, { opacity: 0, y: 14, filter: "blur(6px)" });
 
-    const tick = () => {
-      const p = progressRef.current;
-      const q = Math.round(p * 240) / 240;
-      if (q !== last) {
-        last = q;
+    const tl = gsap.timeline({ defaults: { ease: "power2.out" } });
+    tl.to(name, { opacity: 1, y: 0, filter: "blur(0px)", duration: 1.05 }, 1.15)
+      .to(headline, { opacity: 1, y: 0, filter: "blur(0px)", duration: 1.15 }, 1.45)
+      .to(supporting, { opacity: 1, y: 0, filter: "blur(0px)", duration: 1 }, 1.85);
 
-        // Keep identity visible on first paint; only fade it after the
-        // visitor has had time to read the opening screen.
-        const contentOpacity = 1 - smoothstep(0.5, 0.96, p);
-        name.style.opacity = String(contentOpacity);
-        headline.style.opacity = String(contentOpacity);
-        supporting.style.opacity = String(contentOpacity);
+    if (cue) {
+      tl.to(cue, { opacity: 0.7, y: 0, filter: "blur(0px)", duration: 0.85 }, 2.25);
+    }
 
-        if (cue) {
-          cue.style.opacity = String(0.55 * (1 - smoothstep(0.08, 0.22, p)));
-        }
-      }
-      raf = requestAnimationFrame(tick);
+    return () => {
+      tl.kill();
     };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [reduced]);
+  }, [reduced, content.locale]);
 
   const identity = (
     <div className="hero-identity">
-      <p
-        className="hero-name"
-        ref={reduced ? undefined : nameRef}
-      >
+      <p className="hero-name" ref={reduced ? undefined : nameRef}>
         {t.name}
       </p>
-      <h1
-        className="hero-greeting"
-        ref={reduced ? undefined : headlineRef}
-      >
+      <h1 className="hero-greeting" ref={reduced ? undefined : headlineRef}>
         {t.headline}
       </h1>
       <p
@@ -108,7 +102,7 @@ export function Hero({ content }: Props) {
   if (reduced) {
     return (
       <section className="hero hero--reduced" id="start" ref={sectionRef}>
-        <div className="hero-stage">
+        <div className="hero-stage" ref={stageRef}>
           <div className="hero-portrait-slot">
             <PortraitScene
               alt={t.portraitAlt}
@@ -124,12 +118,12 @@ export function Hero({ content }: Props) {
 
   return (
     <section className="hero hero--sequence" id="start" ref={sectionRef}>
-      <div className="hero-stage">
+      <div className="hero-stage" ref={stageRef}>
+        {identity}
+
         <div className="hero-portrait-slot">
           <PortraitScene alt={t.portraitAlt} progressRef={progressRef} />
         </div>
-
-        {identity}
 
         <a
           className="scroll-cue"
