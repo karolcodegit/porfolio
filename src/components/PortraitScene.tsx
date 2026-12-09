@@ -18,8 +18,8 @@ type Props = {
 };
 
 /**
- * Portrait slot — modular hero face.
- * Photo by default (`SCENE.useGlb: false`).
+ * Portrait slot — modular hero face / figure.
+ * Photo cutout by default (`SCENE.useGlb: false`).
  * Future R3F head: drop `/public/models/karol-head.glb`, set useGlb + glbReady.
  */
 export function PortraitScene({ alt, progressRef, reducedOverride }: Props) {
@@ -40,28 +40,27 @@ export function PortraitScene({ alt, progressRef, reducedOverride }: Props) {
     let raf = 0;
     let last = -1;
     const start = performance.now();
-    const emergeMs = 2400;
+    const emergeMs = 2800;
 
     const apply = (p: number, now: number) => {
       const emerge = Math.min(1, Math.max(0, (now - start) / emergeMs));
       const e = easeOutCubic(emerge);
       enteredRef.current = e >= 1;
 
-      const leave = smoothstep(0.35, 0.95, p);
-
-      const opacity = e * (1 - leave * 0.55);
-      const blur = (1 - e) * 16 + leave * 4;
-      const brightness = 0.28 + e * 0.72 - leave * 0.12;
-      const scale = 1.045 - e * 0.045 - leave * 0.02;
-      const y = (1 - e) * 18 + leave * -12;
+      const leave = smoothstep(0.4, 0.95, p);
+      const opacity = e * (1 - leave * 0.35);
+      const blur = (1 - e) * 18 + leave * 3;
+      const brightness = 0.22 + e * 0.78 - leave * 0.08;
+      const scale = 1.06 - e * 0.06 - leave * 0.015;
+      const y = (1 - e) * 28 + leave * -8;
 
       plane.style.opacity = String(opacity);
-      plane.style.filter = `brightness(${brightness}) contrast(${0.96 + e * 0.06}) saturate(0.92) blur(${blur}px)`;
+      plane.style.filter = `brightness(${brightness}) contrast(${0.94 + e * 0.08}) saturate(0.95) blur(${blur}px)`;
       plane.style.transform = `translate3d(0, ${y}px, 0) scale(${scale})`;
 
       if (glow) {
-        glow.style.opacity = String(0.08 + e * 0.34 - leave * 0.2);
-        glow.style.transform = `scale(${0.88 + e * 0.18})`;
+        glow.style.opacity = String(0.05 + e * 0.42 - leave * 0.18);
+        glow.style.transform = `scale(${0.86 + e * 0.22})`;
       }
     };
 
@@ -69,7 +68,8 @@ export function PortraitScene({ alt, progressRef, reducedOverride }: Props) {
 
     const tick = (now: number) => {
       const p = progressRef.current;
-      const quantized = Math.round((p + emergeProgress(now, start, emergeMs)) * 240) / 240;
+      const quantized =
+        Math.round((p + emergeProgress(now, start, emergeMs)) * 240) / 240;
       if (quantized !== last || !enteredRef.current) {
         last = quantized;
         apply(p, now);
@@ -84,7 +84,7 @@ export function PortraitScene({ alt, progressRef, reducedOverride }: Props) {
   if (reduced) {
     return (
       <div className="portrait-scene is-static">
-        <div className="portrait-plane portrait-plane--masked">
+        <div className="portrait-plane">
           <PortraitPhoto alt={alt} />
         </div>
       </div>
@@ -94,7 +94,7 @@ export function PortraitScene({ alt, progressRef, reducedOverride }: Props) {
   return (
     <div className="portrait-scene" ref={rootRef}>
       <div ref={glowRef} className="portrait-glow" aria-hidden="true" />
-      <div ref={planeRef} className="portrait-plane portrait-plane--masked">
+      <div ref={planeRef} className="portrait-plane">
         {SCENE.useGlb ? (
           <PortraitGlb alt={alt} progressRef={progressRef} />
         ) : (

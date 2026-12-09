@@ -1,6 +1,7 @@
 "use client";
 
 import { About } from "@/components/About";
+import { Atmosphere } from "@/components/Atmosphere";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
 import { Invite } from "@/components/Invite";
@@ -26,6 +27,7 @@ export function Experience({ locale }: Props) {
   return (
     <SmoothScrollProvider>
       <div className="app-root">
+        <Atmosphere />
         <Nav content={content} />
         <main>
           <Hero content={content} />
