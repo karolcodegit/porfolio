@@ -9,24 +9,33 @@ import { useReducedMotion } from "../hooks/useReducedMotion";
 
 gsap.registerPlugin(ScrollTrigger);
 
-/** ~200vh per scene × 8 — long reading holds, flick-resistant. */
-export const CEEA_SCROLL_VH = 1600;
+/** 6 scenes × ~200vh — reading-dominant, flick-resistant. */
+export const CEEA_SCROLL_VH = 1200;
 export const CEEA_SCRUB = 1.25;
 
 const SHOTS = {
   portal: "/projects/ceea/participant-portal.webp",
   admin: "/projects/ceea/admin-panel.webp",
-  /** Brand atmosphere only — not a website UI screenshot. */
-  atmosphere: "/projects/ceea/course-neurology.webp",
 } as const;
+
+const NODE_IDS = [
+  "access",
+  "courses",
+  "participants",
+  "materials",
+  "certificates",
+  "administration",
+] as const;
+
+type NodeId = (typeof NODE_IDS)[number];
 
 type Props = {
   content: Content;
 };
 
 /**
- * Homepage CEEA chapter — cinematic ecosystem keynote.
- * Products lead; captions support. Real screenshots only where they exist.
+ * Homepage CEEA — system architecture chapter.
+ * Diagram and data flow lead; real screenshots only support product nodes.
  */
 export function CeeaChapter({ content }: Props) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -36,6 +45,7 @@ export function CeeaChapter({ content }: Props) {
   const reduced = useReducedMotion();
   const chapter = content.ceeaChapter;
   const scenes = chapter.scenes;
+  const nodes = chapter.nodes;
   const locale = content.locale;
 
   useEffect(() => {
@@ -47,14 +57,28 @@ export function CeeaChapter({ content }: Props) {
     const captions = Array.from(
       captionsRoot.querySelectorAll<HTMLElement>("[data-ceea-caption]"),
     );
-    const publicCard = stage.querySelector<HTMLElement>('[data-ceea-card="public"]');
-    const portalCard = stage.querySelector<HTMLElement>('[data-ceea-card="portal"]');
-    const adminCard = stage.querySelector<HTMLElement>('[data-ceea-card="admin"]');
-    const links = stage.querySelector<SVGElement>("[data-ceea-links]");
-    const flow = stage.querySelector<HTMLElement>("[data-ceea-flow]");
-    const cards = [publicCard, portalCard, adminCard].filter(
-      Boolean,
-    ) as HTMLElement[];
+    const nodeEls = Array.from(
+      stage.querySelectorAll<SVGElement>("[data-ceea-node]"),
+    );
+    const edgeEls = Array.from(
+      stage.querySelectorAll<SVGPathElement>("[data-ceea-edge]"),
+    );
+    const packetEls = Array.from(
+      stage.querySelectorAll<SVGCircleElement>("[data-ceea-packet]"),
+    );
+    const pathHighlight = stage.querySelectorAll<SVGPathElement>(
+      "[data-ceea-path]",
+    );
+    const supportPortal = stage.querySelector<HTMLElement>(
+      '[data-ceea-support="portal"]',
+    );
+    const supportAdmin = stage.querySelector<HTMLElement>(
+      '[data-ceea-support="admin"]',
+    );
+    const supportEntry = stage.querySelector<HTMLElement>(
+      '[data-ceea-support="entry"]',
+    );
+    const hub = stage.querySelector<SVGElement>("[data-ceea-hub]");
 
     const mobile = window.matchMedia("(max-width: 800px)").matches;
     const totalVh = mobile ? Math.round(CEEA_SCROLL_VH * 0.85) : CEEA_SCROLL_VH;
@@ -66,21 +90,21 @@ export function CeeaChapter({ content }: Props) {
     const REVEAL = 0.12;
     const READ = 0.8;
 
-    gsap.set(captions, { opacity: 0, y: 16, filter: "blur(4px)" });
+    gsap.set(captions, { opacity: 0, y: 14, filter: "blur(4px)" });
     gsap.set(captions[0], { opacity: 1, y: 0, filter: "blur(0px)" });
-    gsap.set(cards, {
-      opacity: 0.85,
-      scale: 0.82,
-      rotateX: 10,
-      rotateY: -6,
-      z: -40,
-      x: 0,
-      transformPerspective: 1600,
-      transformOrigin: "50% 60%",
-      force3D: true,
+    gsap.set(nodeEls, { opacity: 0, scale: 0.7, transformOrigin: "50% 50%" });
+    gsap.set(edgeEls, { opacity: 0, strokeDashoffset: 120 });
+    gsap.set(packetEls, { opacity: 0 });
+    gsap.set(pathHighlight, { opacity: 0 });
+    gsap.set([supportPortal, supportAdmin, supportEntry].filter(Boolean), {
+      opacity: 0,
+      scale: 0.88,
+      y: 18,
     });
-    gsap.set(links, { opacity: 0.45 });
-    if (flow) gsap.set(flow, { opacity: 0 });
+    if (hub) gsap.set(hub, { opacity: 0.35, scale: 0.9, transformOrigin: "50% 50%" });
+
+    const nodeById = (id: NodeId) =>
+      stage.querySelector<SVGElement>(`[data-ceea-node="${id}"]`);
 
     const tl = gsap.timeline({
       scrollTrigger: {
@@ -94,191 +118,199 @@ export function CeeaChapter({ content }: Props) {
       },
     });
 
-    // Scene 1 — constellation of three
+    // ——— Scene 1: ecosystem diagram builds (no screenshots) ———
+    if (hub) {
+      tl.to(hub, { opacity: 1, scale: 1, ease: "none", duration: slice * 0.2 }, 0);
+    }
     tl.to(
-      cards,
+      nodeEls,
       {
         opacity: 1,
-        scale: 0.86,
-        rotateX: 8,
-        rotateY: 0,
-        z: 0,
+        scale: 1,
         ease: "none",
-        duration: slice * 0.4,
-        stagger: 0.02,
+        duration: slice * 0.28,
+        stagger: 0.012,
       },
       0,
     );
-    tl.to(links, { opacity: 0.85, ease: "none", duration: slice * 0.35 }, slice * 0.1);
+    tl.to(
+      edgeEls,
+      {
+        opacity: 0.75,
+        strokeDashoffset: 0,
+        ease: "none",
+        duration: slice * 0.35,
+        stagger: 0.01,
+      },
+      slice * 0.05,
+    );
 
-    // Scene 2 — public hero (brand frame; no fake UI shot)
-    if (publicCard) {
+    // ——— Scene 2: information flow ———
+    tl.to(
+      edgeEls,
+      { opacity: 0.95, ease: "none", duration: slice * 0.2 },
+      slice,
+    );
+    packetEls.forEach((packet, i) => {
+      const edge = edgeEls[i % edgeEls.length];
+      if (!edge) return;
+      const len = edge.getTotalLength?.() ?? 200;
+      gsap.set(packet, {
+        opacity: 0,
+        attr: { cx: 0, cy: 0 },
+      });
+      const proxy = { t: 0 };
       tl.to(
-        publicCard,
+        packet,
+        { opacity: 1, ease: "none", duration: slice * 0.08 },
+        slice + slice * 0.1 + i * 0.02,
+      );
+      tl.to(
+        proxy,
         {
-          opacity: 1,
-          scale: 1.08,
-          rotateX: 4,
-          rotateY: -6,
-          z: 40,
+          t: 1,
           ease: "none",
-          duration: slice * 0.35,
+          duration: slice * 0.7,
+          onUpdate: () => {
+            const p = edge.getPointAtLength(proxy.t * len);
+            packet.setAttribute("cx", String(p.x));
+            packet.setAttribute("cy", String(p.y));
+          },
         },
-        slice + slice * REVEAL * 0.2,
+        slice + slice * 0.12 + i * 0.02,
+      );
+      tl.to(
+        packet,
+        { opacity: 0, ease: "none", duration: slice * 0.12 },
+        slice + slice * 0.82,
+      );
+    });
+
+    // ——— Scene 3: public entry — access node expands ———
+    const accessNode = nodeById("access");
+    tl.to(
+      nodeEls.filter((n) => n !== accessNode),
+      { opacity: 0.28, ease: "none", duration: slice * 0.25 },
+      slice * 2,
+    );
+    if (accessNode) {
+      tl.to(
+        accessNode,
+        { opacity: 1, scale: 1.25, ease: "none", duration: slice * 0.3 },
+        slice * 2 + slice * REVEAL * 0.2,
+      );
+    }
+    tl.to(edgeEls, { opacity: 0.25, ease: "none", duration: slice * 0.2 }, slice * 2);
+    if (supportEntry) {
+      tl.to(
+        supportEntry,
+        { opacity: 1, scale: 1, y: 0, ease: "none", duration: slice * 0.25 },
+        slice * 2 + slice * 0.12,
+      );
+    }
+
+    // ——— Scene 4: participant path ———
+    if (supportEntry) {
+      tl.to(
+        supportEntry,
+        { opacity: 0, scale: 0.92, y: 12, ease: "none", duration: slice * 0.2 },
+        slice * 3,
+      );
+    }
+    const portalPath = ["access", "courses", "materials", "certificates"] as const;
+    tl.to(nodeEls, { opacity: 0.22, scale: 0.92, ease: "none", duration: slice * 0.2 }, slice * 3);
+    portalPath.forEach((id, i) => {
+      const el = nodeById(id);
+      if (!el) return;
+      tl.to(
+        el,
+        { opacity: 1, scale: 1.18, ease: "none", duration: slice * 0.18 },
+        slice * 3 + slice * 0.15 + i * slice * 0.08,
+      );
+    });
+    tl.to(
+      pathHighlight,
+      { opacity: 0.9, ease: "none", duration: slice * 0.3 },
+      slice * 3 + slice * 0.2,
+    );
+    if (supportPortal) {
+      tl.to(
+        supportPortal,
+        { opacity: 1, scale: 1, y: 0, ease: "none", duration: slice * 0.25 },
+        slice * 3 + slice * 0.22,
+      );
+    }
+
+    // ——— Scene 5: administration ———
+    if (supportPortal) {
+      tl.to(
+        supportPortal,
+        { opacity: 0, scale: 0.92, y: 12, ease: "none", duration: slice * 0.2 },
+        slice * 4,
+      );
+    }
+    tl.to(pathHighlight, { opacity: 0, ease: "none", duration: slice * 0.15 }, slice * 4);
+    tl.to(nodeEls, { opacity: 0.25, scale: 0.92, ease: "none", duration: slice * 0.2 }, slice * 4);
+    const adminFocus = [
+      "administration",
+      "courses",
+      "participants",
+      "materials",
+      "certificates",
+      "access",
+    ] as const;
+    adminFocus.forEach((id, i) => {
+      const el = nodeById(id);
+      if (!el) return;
+      const scale = id === "administration" ? 1.28 : 1.08;
+      tl.to(
+        el,
+        { opacity: 1, scale, ease: "none", duration: slice * 0.2 },
+        slice * 4 + slice * 0.12 + i * 0.015,
+      );
+    });
+    tl.to(edgeEls, { opacity: 0.55, ease: "none", duration: slice * 0.25 }, slice * 4 + slice * 0.15);
+    if (supportAdmin) {
+      tl.to(
+        supportAdmin,
+        { opacity: 1, scale: 1, y: 0, ease: "none", duration: slice * 0.25 },
+        slice * 4 + slice * 0.18,
+      );
+    }
+
+    // ——— Scene 6: unite ———
+    if (supportAdmin) {
+      tl.to(
+        supportAdmin,
+        { opacity: 0.55, scale: 0.94, y: 8, ease: "none", duration: slice * 0.25 },
+        slice * 5,
+      );
+    }
+    if (supportPortal) {
+      tl.to(
+        supportPortal,
+        { opacity: 0.45, scale: 0.9, y: 10, ease: "none", duration: slice * 0.25 },
+        slice * 5 + 0.02,
+      );
+    }
+    if (supportEntry) {
+      tl.to(
+        supportEntry,
+        { opacity: 0.4, scale: 0.9, y: 10, ease: "none", duration: slice * 0.25 },
+        slice * 5 + 0.04,
       );
     }
     tl.to(
-      [portalCard, adminCard].filter(Boolean),
-      {
-        opacity: 0.22,
-        scale: 0.72,
-        rotateX: 14,
-        z: -140,
-        ease: "none",
-        duration: slice * 0.35,
-      },
-      slice + slice * REVEAL * 0.2,
+      nodeEls,
+      { opacity: 1, scale: 1, ease: "none", duration: slice * 0.4, stagger: 0.01 },
+      slice * 5 + slice * 0.1,
     );
-    tl.to(links, { opacity: 0.25, ease: "none", duration: slice * 0.2 }, slice);
-
-    // Scene 3 — public flow metaphor
-    if (flow) {
-      tl.to(flow, { opacity: 1, ease: "none", duration: slice * 0.25 }, slice * 2);
+    tl.to(edgeEls, { opacity: 0.85, ease: "none", duration: slice * 0.35 }, slice * 5 + slice * 0.15);
+    if (hub) {
+      tl.to(hub, { opacity: 1, scale: 1.05, ease: "none", duration: slice * 0.3 }, slice * 5 + slice * 0.2);
     }
-    tl.to(
-      publicCard,
-      {
-        scale: 1.02,
-        rotateX: 2,
-        rotateY: -2,
-        z: 20,
-        ease: "none",
-        duration: slice * 0.3,
-      },
-      slice * 2,
-    );
 
-    // Scene 4 — handoff to portal
-    if (flow) {
-      tl.to(flow, { opacity: 0.35, ease: "none", duration: slice * 0.2 }, slice * 3);
-    }
-    tl.to(
-      publicCard,
-      {
-        opacity: 0.35,
-        scale: 0.78,
-        rotateX: 10,
-        rotateY: -14,
-        z: -60,
-        x: -40,
-        ease: "none",
-        duration: slice * 0.45,
-      },
-      slice * 3,
-    );
-    tl.to(
-      portalCard,
-      {
-        opacity: 1,
-        scale: 1.05,
-        rotateX: 3,
-        rotateY: 4,
-        z: 50,
-        x: 0,
-        ease: "none",
-        duration: slice * 0.45,
-      },
-      slice * 3 + 0.02,
-    );
-    tl.to(links, { opacity: 0.7, ease: "none", duration: slice * 0.3 }, slice * 3);
-
-    // Scene 5 — portal hero
-    tl.to(
-      portalCard,
-      {
-        scale: 1.12,
-        rotateX: 2,
-        rotateY: 2,
-        z: 70,
-        ease: "none",
-        duration: slice * 0.35,
-      },
-      slice * 4,
-    );
-    tl.to(
-      [publicCard, adminCard],
-      { opacity: 0.18, scale: 0.7, z: -160, ease: "none", duration: slice * 0.3 },
-      slice * 4,
-    );
-    if (flow) tl.to(flow, { opacity: 0, ease: "none", duration: slice * 0.15 }, slice * 4);
-
-    // Scene 6 — handoff to admin
-    tl.to(
-      portalCard,
-      {
-        opacity: 0.35,
-        scale: 0.78,
-        rotateX: 8,
-        rotateY: -8,
-        z: -50,
-        x: -30,
-        ease: "none",
-        duration: slice * 0.45,
-      },
-      slice * 5,
-    );
-    tl.to(
-      adminCard,
-      {
-        opacity: 1,
-        scale: 1.06,
-        rotateX: 3,
-        rotateY: 5,
-        z: 55,
-        ease: "none",
-        duration: slice * 0.45,
-      },
-      slice * 5 + 0.02,
-    );
-
-    // Scene 7 — admin hero
-    tl.to(
-      adminCard,
-      {
-        scale: 1.14,
-        rotateX: 1,
-        rotateY: 2,
-        z: 80,
-        ease: "none",
-        duration: slice * 0.35,
-      },
-      slice * 6,
-    );
-    tl.to(
-      [publicCard, portalCard],
-      { opacity: 0.16, scale: 0.68, z: -170, ease: "none", duration: slice * 0.3 },
-      slice * 6,
-    );
-
-    // Scene 8 — reunite
-    tl.to(
-      cards,
-      {
-        opacity: 1,
-        scale: 0.88,
-        rotateX: 6,
-        rotateY: 0,
-        z: 0,
-        x: 0,
-        ease: "none",
-        duration: slice * 0.45,
-        stagger: 0.015,
-      },
-      slice * 7,
-    );
-    tl.to(links, { opacity: 0.9, ease: "none", duration: slice * 0.3 }, slice * 7);
-
-    // Captions: reveal / read / transition per scene
+    // Captions: reveal / read / transition
     scenes.forEach((_, i) => {
       const start = i * slice;
       const cap = captions[i];
@@ -286,7 +318,7 @@ export function CeeaChapter({ content }: Props) {
       if (i > 0) {
         tl.fromTo(
           cap,
-          { opacity: 0, y: 16, filter: "blur(4px)" },
+          { opacity: 0, y: 14, filter: "blur(4px)" },
           {
             opacity: 1,
             y: 0,
@@ -297,14 +329,17 @@ export function CeeaChapter({ content }: Props) {
           start,
         );
       }
-      // Hold readable through most of the slice
-      tl.to(cap, { opacity: 1, duration: slice * (READ - REVEAL), ease: "none" }, start + slice * REVEAL);
+      tl.to(
+        cap,
+        { opacity: 1, duration: slice * (READ - REVEAL), ease: "none" },
+        start + slice * REVEAL,
+      );
       if (i < scenes.length - 1) {
         tl.to(
           cap,
           {
             opacity: 0,
-            y: -10,
+            y: -8,
             filter: "blur(3px)",
             ease: "none",
             duration: slice * (1 - READ),
@@ -320,13 +355,30 @@ export function CeeaChapter({ content }: Props) {
     };
   }, [reduced, scenes, locale]);
 
-  const publicLabel = locale === "pl" ? "Strona publiczna" : "Public site";
-  const portalLabel = locale === "pl" ? "Portal uczestnika" : "Participant portal";
-  const adminLabel = locale === "pl" ? "Panel administratora" : "Admin panel";
-  const brandNote =
-    locale === "pl"
-      ? "Atmosfera marki — nie screenshot UI"
-      : "Brand atmosphere — not a UI screenshot";
+  const nodeList: { id: NodeId; cx: number; cy: number }[] = [
+    { id: "access", cx: 50, cy: 18 },
+    { id: "courses", cx: 22, cy: 38 },
+    { id: "participants", cx: 78, cy: 38 },
+    { id: "materials", cx: 22, cy: 68 },
+    { id: "certificates", cx: 78, cy: 68 },
+    { id: "administration", cx: 50, cy: 88 },
+  ];
+
+  const edges: [number, number, number, number, string?][] = [
+    [50, 18, 22, 38],
+    [50, 18, 78, 38],
+    [22, 38, 22, 68],
+    [78, 38, 78, 68],
+    [22, 38, 78, 38],
+    [22, 68, 78, 68],
+    [22, 68, 50, 88],
+    [78, 68, 50, 88],
+    [50, 18, 50, 88, "spine"],
+  ];
+
+  /** Participant journey highlight: access → courses → materials → certificates */
+  const participantPath =
+    "M50 18 L22 38 L22 68 L78 68";
 
   return (
     <section
@@ -341,6 +393,11 @@ export function CeeaChapter({ content }: Props) {
         {reduced ? (
           <div className="ceea-chapter-static">
             <h2 className="ceea-chapter-product">{chapter.product}</h2>
+            <ul className="ceea-chapter-node-legend" aria-label={chapter.product}>
+              {NODE_IDS.map((id) => (
+                <li key={id}>{nodes[id]}</li>
+              ))}
+            </ul>
             <ul className="ceea-chapter-static-list">
               {scenes.map((scene) => (
                 <li key={scene.id}>
@@ -368,18 +425,6 @@ export function CeeaChapter({ content }: Props) {
                 </li>
               ))}
             </ul>
-            <div className="ceea-chapter-static-shots">
-              <figure>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={SHOTS.portal} alt={portalLabel} />
-                <figcaption>{portalLabel}</figcaption>
-              </figure>
-              <figure>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={SHOTS.admin} alt={adminLabel} />
-                <figcaption>{adminLabel}</figcaption>
-              </figure>
-            </div>
             <Link className="ceea-chapter-cta" href={chapter.ecosystemLinkHref}>
               {chapter.ecosystemLinkLabel}
             </Link>
@@ -387,72 +432,109 @@ export function CeeaChapter({ content }: Props) {
         ) : (
           <div className="ceea-chapter-journey">
             <div className="ceea-chapter-stage" ref={stageRef}>
-              <div className="ceea-chapter-constellation" aria-hidden="true">
+              <div className="ceea-chapter-diagram" aria-hidden="true">
                 <svg
-                  className="ceea-chapter-links"
+                  className="ceea-chapter-svg"
                   viewBox="0 0 100 100"
-                  preserveAspectRatio="none"
-                  data-ceea-links
+                  preserveAspectRatio="xMidYMid meet"
                 >
-                  <path d="M28 42 C40 30, 60 30, 72 44" />
-                  <path d="M30 58 C48 72, 58 70, 70 56" />
-                  <path d="M50 28 C52 48, 52 58, 50 78" />
+                  <defs>
+                    <radialGradient id="ceea-hub-glow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stopColor="rgb(212 165 116 / 0.35)" />
+                      <stop offset="100%" stopColor="rgb(212 165 116 / 0)" />
+                    </radialGradient>
+                  </defs>
+
+                  <circle
+                    className="ceea-chapter-hub"
+                    data-ceea-hub
+                    cx="50"
+                    cy="53"
+                    r="28"
+                    fill="url(#ceea-hub-glow)"
+                  />
+
+                  {edges.map(([x1, y1, x2, y2, kind], i) => (
+                    <path
+                      key={`e-${i}`}
+                      className={
+                        kind === "spine"
+                          ? "ceea-chapter-edge ceea-chapter-edge--spine"
+                          : "ceea-chapter-edge"
+                      }
+                      data-ceea-edge={kind ?? "link"}
+                      d={`M${x1} ${y1} L${x2} ${y2}`}
+                      pathLength={120}
+                    />
+                  ))}
+
+                  <path
+                    className="ceea-chapter-path"
+                    data-ceea-path
+                    d={participantPath}
+                    fill="none"
+                  />
+
+                  {edges.slice(0, 6).map((_, i) => (
+                    <circle
+                      key={`p-${i}`}
+                      className="ceea-chapter-packet"
+                      data-ceea-packet
+                      r="1.1"
+                      cx="50"
+                      cy="50"
+                    />
+                  ))}
+
+                  {nodeList.map((n) => (
+                    <g key={n.id} transform={`translate(${n.cx} ${n.cy})`}>
+                      <g className="ceea-chapter-node" data-ceea-node={n.id}>
+                        <circle className="ceea-chapter-node-core" r="5.2" cx="0" cy="0" />
+                        <circle className="ceea-chapter-node-ring" r="7.2" cx="0" cy="0" />
+                        <text
+                          className="ceea-chapter-node-label"
+                          x="0"
+                          y="12.5"
+                          textAnchor="middle"
+                        >
+                          {nodes[n.id]}
+                        </text>
+                      </g>
+                    </g>
+                  ))}
                 </svg>
 
-                <article className="ceea-chapter-card ceea-chapter-card--public" data-ceea-card="public">
-                  <div className="ceea-chapter-device">
-                    <div className="ceea-chapter-chrome">
-                      <span />
-                      <span />
-                      <span />
-                      <em>ceea.org.pl</em>
-                    </div>
-                    <div className="ceea-chapter-public-face">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={SHOTS.atmosphere} alt="" />
-                      <div className="ceea-chapter-public-copy">
-                        <strong>CEEA</strong>
-                        <span>ceea.org.pl</span>
-                        <small>{brandNote}</small>
-                      </div>
-                    </div>
+                {/* Support frames — appear when a node expands into a product */}
+                <aside
+                  className="ceea-chapter-support ceea-chapter-support--entry"
+                  data-ceea-support="entry"
+                >
+                  <div className="ceea-chapter-support-frame">
+                    <span className="ceea-chapter-support-url">ceea.org.pl</span>
+                    <strong>CEEA</strong>
+                    <em>{nodes.access}</em>
                   </div>
-                  <p>{publicLabel}</p>
-                </article>
+                </aside>
 
-                <article className="ceea-chapter-card ceea-chapter-card--portal" data-ceea-card="portal">
-                  <div className="ceea-chapter-device">
-                    <div className="ceea-chapter-chrome">
-                      <span />
-                      <span />
-                      <span />
-                      <em>panel.ceea.org.pl</em>
-                    </div>
+                <aside
+                  className="ceea-chapter-support ceea-chapter-support--portal"
+                  data-ceea-support="portal"
+                >
+                  <div className="ceea-chapter-support-frame">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={SHOTS.portal} alt={portalLabel} />
+                    <img src={SHOTS.portal} alt="" />
                   </div>
-                  <p>{portalLabel}</p>
-                </article>
+                </aside>
 
-                <article className="ceea-chapter-card ceea-chapter-card--admin" data-ceea-card="admin">
-                  <div className="ceea-chapter-device">
-                    <div className="ceea-chapter-chrome">
-                      <span />
-                      <span />
-                      <span />
-                      <em>admin</em>
-                    </div>
+                <aside
+                  className="ceea-chapter-support ceea-chapter-support--admin"
+                  data-ceea-support="admin"
+                >
+                  <div className="ceea-chapter-support-frame">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={SHOTS.admin} alt={adminLabel} />
+                    <img src={SHOTS.admin} alt="" />
                   </div>
-                  <p>{adminLabel}</p>
-                </article>
-
-                <div className="ceea-chapter-flow" data-ceea-flow>
-                  <span>{locale === "pl" ? "Kurs" : "Course"}</span>
-                  <span>{locale === "pl" ? "Zapis" : "Register"}</span>
-                  <span>{locale === "pl" ? "Portal" : "Portal"}</span>
-                </div>
+                </aside>
               </div>
             </div>
 

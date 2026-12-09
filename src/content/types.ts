@@ -119,22 +119,29 @@ export type Content = {
       detail: string;
     }>;
   };
-  /** Homepage CEEA keynote chapter — ecosystem journey, not a project stack. */
+  /** Homepage CEEA chapter — system architecture journey (diagram-first). */
   ceeaChapter: {
     eyebrow: string;
     product: string;
     ecosystemLinkLabel: string;
     ecosystemLinkHref: string;
+    /** Domain nodes shown on the ecosystem diagram. */
+    nodes: {
+      courses: string;
+      participants: string;
+      materials: string;
+      certificates: string;
+      administration: string;
+      access: string;
+    };
     scenes: Array<{
       id:
         | "ecosystem"
-        | "public"
-        | "public-flow"
-        | "to-portal"
+        | "flow"
+        | "entry"
         | "portal"
-        | "to-admin"
         | "admin"
-        | "reunite";
+        | "unite";
       step: string;
       label: string;
       headline: string;
