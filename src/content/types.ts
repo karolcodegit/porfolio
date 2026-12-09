@@ -110,9 +110,11 @@ export type Content = {
   };
   about: {
     anchor: string;
-    /** One message per scroll beat — verified facts only. */
+    /** Process story beats — how Karol approaches problems (not biography). */
     scenes: Array<{
-      id: string;
+      id: "problem" | "understanding" | "system" | "automation" | "ai" | "result";
+      step: string;
+      label: string;
       headline: string;
       detail: string;
     }>;

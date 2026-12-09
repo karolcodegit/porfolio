@@ -13,6 +13,7 @@ import {
   TEXT_EXIT,
   TEXT_HIDDEN,
 } from "../scroll/readableReveal";
+import { AboutProcessVisual } from "./AboutProcessVisual";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -21,8 +22,8 @@ type Props = {
 };
 
 /**
- * About — one message per scroll beat (keynote pacing).
- * Copy stays factual: systems, automation, AI; no invented biography.
+ * About — process story (how Karol approaches problems).
+ * Six visual beats: Problem → Understanding → System → Automation → AI → Result.
  */
 export function About({ content }: Props) {
   const ref = useRef<HTMLElement>(null);
@@ -43,7 +44,7 @@ export function About({ content }: Props) {
     if (!nodes.length) return;
 
     nodes.forEach((node, index) => {
-      gsap.set(node, index === 0 ? TEXT_CLEAR : TEXT_HIDDEN);
+      gsap.set(node, index === 0 ? { ...TEXT_CLEAR, pointerEvents: "auto" } : { ...TEXT_HIDDEN, pointerEvents: "none" });
     });
 
     const mobile = window.matchMedia("(max-width: 800px)").matches;
@@ -69,13 +70,60 @@ export function About({ content }: Props) {
       const readingAt = enter + slice * READING_END;
       const leave = enter + slice;
       const isLast = index === last;
+      const visual = node.querySelector<HTMLElement>(".about-visual");
+      const motionRoots = node.querySelectorAll<SVGElement>("[data-about-motion]");
 
       tl.to(
         node,
-        { ...TEXT_CLEAR, ease: "none", duration: revealAt - enter },
+        { ...TEXT_CLEAR, pointerEvents: "auto", ease: "none", duration: revealAt - enter },
         enter,
       );
-      tl.set(node, { ...TEXT_CLEAR }, revealAt);
+      if (visual) {
+        tl.fromTo(
+          visual,
+          { opacity: 0.35, y: 18 },
+          { opacity: 1, y: 0, ease: "none", duration: revealAt - enter },
+          enter,
+        );
+      }
+
+      // Scene-local micro-motion while held
+      motionRoots.forEach((el) => {
+        const kind = el.getAttribute("data-about-motion");
+        if (kind === "token" || kind === "spark") {
+          tl.to(
+            el,
+            {
+              opacity: 0.35,
+              duration: (readingAt - revealAt) * 0.5,
+              yoyo: true,
+              repeat: 1,
+              ease: "sine.inOut",
+            },
+            revealAt,
+          );
+        }
+        if (kind === "manual") {
+          tl.to(
+            el,
+            { opacity: 0.15, duration: readingAt - revealAt, ease: "none" },
+            revealAt,
+          );
+        }
+        if (kind === "jitter" || kind === "noise") {
+          tl.to(
+            el,
+            {
+              x: "+=3",
+              duration: (readingAt - revealAt) * 0.35,
+              yoyo: true,
+              repeat: 2,
+              ease: "sine.inOut",
+            },
+            revealAt,
+          );
+        }
+      });
 
       if (isLast) {
         tl.to(
@@ -91,7 +139,7 @@ export function About({ content }: Props) {
         );
         tl.to(
           node,
-          { ...TEXT_EXIT, ease: "none", duration: leave - readingAt },
+          { ...TEXT_EXIT, pointerEvents: "none", ease: "none", duration: leave - readingAt },
           readingAt,
         );
       }
@@ -104,11 +152,11 @@ export function About({ content }: Props) {
       tl.scrollTrigger?.kill();
       tl.kill();
     };
-  }, [reduced, scenes]);
+  }, [reduced, scenes, content.locale]);
 
   return (
     <section
-      className={`scene scene-about${reduced ? " is-static" : ""}`}
+      className={`scene scene-about scene-about--process${reduced ? " is-static" : ""}`}
       id="about"
       ref={ref}
     >
@@ -118,11 +166,21 @@ export function About({ content }: Props) {
           {scenes.map((scene) => (
             <article
               key={scene.id}
-              className="about-beat"
+              className={`about-beat about-beat--${scene.id}`}
               data-about-beat
+              data-scene={scene.id}
             >
-              <h2 className="about-headline">{scene.headline}</h2>
-              <p className="about-body">{scene.detail}</p>
+              <div className="about-visual">
+                <AboutProcessVisual id={scene.id} />
+              </div>
+              <div className="about-copy">
+                <p className="about-step">
+                  <span className="about-step-num">{scene.step}</span>
+                  <span className="about-step-label">{scene.label}</span>
+                </p>
+                <h2 className="about-headline">{scene.headline}</h2>
+                <p className="about-body">{scene.detail}</p>
+              </div>
             </article>
           ))}
         </div>

@@ -31,28 +31,52 @@ export const en: Content = {
     anchor: "About",
     scenes: [
       {
-        id: "belief",
-        headline: "I believe technology should make things simpler.",
+        id: "problem",
+        step: "01",
+        label: "Problem",
+        headline: "Friction shows up first.",
         detail:
-          "I don’t build technology for its own sake. I build systems that help people focus on what matters.",
+          "I start where the process jams — before there is an idea for a tool.",
       },
       {
-        id: "who",
-        headline: "An engineer of systems, automation and AI.",
+        id: "understanding",
+        step: "02",
+        label: "Understanding",
+        headline: "Cause first, symptom later.",
         detail:
-          "I design digital solutions — from idea to working product. Systems, automation and tools that actually take work off people’s plates.",
+          "Before I add a feature, I ask where the friction comes from. I map the path, not a guess.",
       },
       {
-        id: "how",
-        headline: "The human problem first — then the technology.",
+        id: "system",
+        step: "03",
+        label: "System",
+        headline: "I build structure that carries the work.",
         detail:
-          "Before I add a feature, I ask where the friction comes from. I’d rather ship a failed experiment than a perfect slide.",
+          "Not another workaround — a clear layout of inputs, core, and outputs.",
       },
       {
-        id: "care",
-        headline: "When a system works well, you stop thinking about it.",
+        id: "automation",
+        step: "04",
+        label: "Automation",
+        headline: "Repeatable work should disappear.",
         detail:
-          "I’m improving CEEA systems, exploring where AI actually saves time, and building small tools — without a marketing roadmap.",
+          "Automation nobody needs to notice — manual loops leave the path.",
+      },
+      {
+        id: "ai",
+        step: "05",
+        label: "AI",
+        headline: "AI only where it actually saves time.",
+        detail:
+          "I test it in real processes. Experiment over a marketing roadmap.",
+      },
+      {
+        id: "result",
+        step: "06",
+        label: "Result",
+        headline: "When it works well, you stop thinking about it.",
+        detail:
+          "The outcome of the process: the CEEA ecosystem, Bug Reporter, and small tools that take work off the plate.",
       },
     ],
   },

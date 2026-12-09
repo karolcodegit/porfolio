@@ -503,13 +503,12 @@ textarea {
 
 .hero-supporting {
   margin: 1rem 0 0;
-  font-size: clamp(1.7rem, 2.6vw, 2.4rem);
+  font-size: clamp(1.4rem, 0.3vw, 2.4rem);
   font-weight: 500;
   color: rgb(154 163 178 / 0.74);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   line-height: 1.3;
-  max-width: 32rem;
   pointer-events: none;
 }
 
@@ -530,7 +529,7 @@ textarea {
   display: block;
 }
 
-/* ——— About ——— */
+/* ——— About — process story ——— */
 
 .scene-about {
   position: relative;
@@ -541,26 +540,26 @@ textarea {
   height: 100svh;
   display: grid;
   align-content: center;
-  justify-items: start;
-  gap: 1.25rem;
-  padding: 2.5rem max(20px, calc((100% - 900px) / 2));
+  gap: 1rem;
+  padding: 5.5rem clamp(1.25rem, 4vw, 3rem) 2.5rem;
   box-sizing: border-box;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 18% 30%, rgb(30 58 95 / 0.35) 0%, transparent 55%),
-    radial-gradient(ellipse at 88% 70%, rgb(15 118 110 / 0.18) 0%, transparent 45%),
+    radial-gradient(ellipse at 72% 42%, rgb(30 58 95 / 0.28) 0%, transparent 52%),
+    radial-gradient(ellipse at 18% 70%, rgb(15 118 110 / 0.12) 0%, transparent 48%),
     var(--bg);
 }
 
 .about-stage {
   position: relative;
-  width: min(100%, 36rem);
-  min-height: min(42vh, 22rem);
-  text-align: left;
+  width: min(100%, 68rem);
+  margin-inline: auto;
+  min-height: min(62vh, 34rem);
 }
 
 .about-kicker {
-  margin: 0;
+  margin: 0 auto;
+  width: min(100%, 68rem);
   font-size: 0.72rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -571,6 +570,10 @@ textarea {
   position: absolute;
   inset: 0;
   margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
   opacity: 0;
   pointer-events: none;
 }
@@ -579,22 +582,151 @@ textarea {
   opacity: 1;
 }
 
+.about-visual {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 480 / 320;
+  border-radius: 1rem;
+  background:
+    linear-gradient(160deg, rgb(20 28 42 / 0.7), rgb(12 17 27 / 0.35)),
+    radial-gradient(ellipse at 40% 30%, rgb(30 58 95 / 0.25), transparent 60%);
+  border: 1px solid rgb(243 239 231 / 0.06);
+  overflow: hidden;
+}
+
+.about-diagram {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.about-diagram-node {
+  fill: rgb(154 163 178 / 0.55);
+}
+
+.about-diagram-node--chaos {
+  fill: rgb(212 165 116 / 0.45);
+}
+
+.about-diagram-node--hot {
+  fill: rgb(212 165 116 / 0.85);
+}
+
+.about-diagram-node--ai,
+.about-diagram-node--core {
+  fill: rgb(94 180 170 / 0.9);
+}
+
+.about-diagram-line {
+  stroke: rgb(154 163 178 / 0.55);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.about-diagram-line--soft,
+.about-diagram-line--faint {
+  stroke: rgb(154 163 178 / 0.28);
+  stroke-width: 1.25;
+}
+
+.about-diagram-panel {
+  fill: rgb(30 58 95 / 0.22);
+  stroke: rgb(154 163 178 / 0.35);
+  stroke-width: 1.25;
+}
+
+.about-diagram-panel--core {
+  fill: rgb(15 118 110 / 0.18);
+  stroke: rgb(94 180 170 / 0.45);
+}
+
+.about-diagram-track {
+  stroke: rgb(94 180 170 / 0.55);
+  stroke-width: 2;
+  stroke-dasharray: 6 8;
+  fill: none;
+}
+
+.about-diagram-token {
+  fill: rgb(243 239 231 / 0.85);
+}
+
+.about-diagram-token--b {
+  fill: rgb(212 165 116 / 0.8);
+}
+
+.about-diagram-token--c {
+  fill: rgb(94 180 170 / 0.85);
+}
+
+.about-diagram-manual rect {
+  fill: rgb(154 163 178 / 0.18);
+  stroke: rgb(154 163 178 / 0.35);
+  stroke-width: 1;
+}
+
+.about-diagram-spark {
+  fill: none;
+  stroke: rgb(94 180 170 / 0.55);
+  stroke-width: 1.5;
+}
+
+.about-diagram-orbit {
+  fill: none;
+  stroke: rgb(154 163 178 / 0.28);
+  stroke-width: 1.25;
+  stroke-dasharray: 4 10;
+}
+
+.about-diagram-orbit--inner {
+  stroke: rgb(94 180 170 / 0.35);
+}
+
+.about-diagram-caption {
+  fill: rgb(154 163 178 / 0.7);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-family: var(--body), sans-serif;
+}
+
+.about-copy {
+  max-width: 28rem;
+}
+
+.about-step {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin: 0 0 0.85rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.about-step-num {
+  color: rgb(94 180 170 / 0.9);
+  font-variant-numeric: tabular-nums;
+}
+
 .about-headline {
   margin: 0;
   font-family: var(--display);
-  font-size: clamp(1.85rem, 4.2vw, 3.1rem);
-  font-weight: 750;
-  letter-spacing: -0.04em;
-  line-height: 1.12;
-  max-width: 16ch;
+  font-size: clamp(1.55rem, 3.2vw, 2.45rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  max-width: 18ch;
 }
 
 .about-body {
-  margin: 1.15rem 0 0;
-  font-size: clamp(1.02rem, 1.4vw, 1.15rem);
-  line-height: 1.6;
-  color: rgb(243 239 231 / 0.72);
-  max-width: 38ch;
+  margin: 0.95rem 0 0;
+  font-size: clamp(0.98rem, 1.25vw, 1.1rem);
+  line-height: 1.55;
+  color: rgb(243 239 231 / 0.7);
+  max-width: 36ch;
   text-wrap: pretty;
 }
 
@@ -602,11 +734,12 @@ textarea {
   height: auto;
   min-height: 100svh;
   overflow: visible;
+  padding-block: 5rem 4rem;
 }
 
 .scene-about.is-static .about-stage {
   display: grid;
-  gap: 3.5rem;
+  gap: 4rem;
   min-height: 0;
 }
 
@@ -615,6 +748,27 @@ textarea {
   inset: auto;
   opacity: 1;
   pointer-events: auto;
+}
+
+@media (width <= 800px) {
+  .about-beat {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    align-content: center;
+  }
+
+  .about-visual {
+    max-width: 22rem;
+    margin-inline: auto;
+  }
+
+  .about-copy {
+    max-width: none;
+  }
+
+  .about-headline {
+    max-width: 22ch;
+  }
 }
 
 /* ——— Thoughts ——— */

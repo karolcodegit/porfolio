@@ -31,28 +31,52 @@ export const pl: Content = {
     anchor: "O mnie",
     scenes: [
       {
-        id: "belief",
-        headline: "Wierzę, że technologia powinna upraszczać.",
+        id: "problem",
+        step: "01",
+        label: "Problem",
+        headline: "Najpierw widać tarcie.",
         detail:
-          "Nie buduję technologii dla technologii. Buduję systemy, które pomagają ludziom skupić się na tym, co ważne.",
+          "Zaczynam od miejsca, w którym proces się zacina — zanim pojawi się pomysł na narzędzie.",
       },
       {
-        id: "who",
-        headline: "Inżynier systemów, automatyzacji i AI.",
+        id: "understanding",
+        step: "02",
+        label: "Zrozumienie",
+        headline: "Szukam przyczyny, nie objawu.",
         detail:
-          "Projektuję rozwiązania cyfrowe — od pomysłu do działającego produktu. Systemy, automatyzacje i narzędzia, które realnie odciążają pracę.",
+          "Zanim dodam funkcję, pytam, skąd bierze się tarcie. Mapuję ścieżkę, nie domysł.",
       },
       {
-        id: "how",
-        headline: "Najpierw problem człowieka — potem technologia.",
+        id: "system",
+        step: "03",
+        label: "System",
+        headline: "Buduję strukturę, która niesie pracę.",
         detail:
-          "Zanim dodam funkcję, pytam, skąd bierze się tarcie. Wolę nieudany eksperyment niż idealny slajd.",
+          "Zamiast kolejnego obejścia — czytelny układ wejść, rdzenia i wyjść.",
       },
       {
-        id: "care",
-        headline: "Kiedy system działa dobrze, przestajesz o nim myśleć.",
+        id: "automation",
+        step: "04",
+        label: "Automatyzacja",
+        headline: "Powtarzalna praca ma zniknąć.",
         detail:
-          "Pracuję nad ekosystemem CEEA, sprawdzam, gdzie AI faktycznie oszczędza czas, i buduję małe narzędzia — bez marketingowej roadmapy.",
+          "Automatyzacja, której nikt nie musi zauważać — ręczne pętle schodzą z drogi.",
+      },
+      {
+        id: "ai",
+        step: "05",
+        label: "AI",
+        headline: "AI tylko tam, gdzie realnie oszczędza czas.",
+        detail:
+          "Sprawdzam zastosowania w praktyce. Eksperyment zamiast marketingowej roadmapy.",
+      },
+      {
+        id: "result",
+        step: "06",
+        label: "Wynik",
+        headline: "Kiedy działa dobrze, przestajesz o nim myśleć.",
+        detail:
+          "Skutek procesu: ekosystem CEEA, Bug Reporter i małe narzędzia, które odciążają pracę.",
       },
     ],
   },
