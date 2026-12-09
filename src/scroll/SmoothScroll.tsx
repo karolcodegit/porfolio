@@ -51,7 +51,7 @@ export function SmoothScrollProvider({ children }: Props) {
     document.documentElement.classList.add("has-smooth-scroll");
 
     const lenis = new Lenis({
-      duration: 1.45,
+      duration: 0.8,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
       touchMultiplier: 1.25,
@@ -71,7 +71,28 @@ export function SmoothScrollProvider({ children }: Props) {
       const el = document.querySelector(id);
       if (!el) return;
       event.preventDefault();
-      lenis.scrollTo(el as HTMLElement, { offset: 0, duration: 1.35 });
+      window.history.pushState(null, "", id);
+      ScrollTrigger.refresh();
+
+      requestAnimationFrame(() => {
+        const target = el as HTMLElement;
+        const targetY = () => window.scrollY + target.getBoundingClientRect().top;
+        lenis.scrollTo(targetY(), {
+          duration: 0.8,
+          force: true,
+          onComplete: () => {
+            // Pinned chapters can add spacing while ScrollTrigger refreshes.
+            // Correct any remaining offset once the first scroll settles.
+            const remaining = target.getBoundingClientRect().top;
+            if (Math.abs(remaining) > 48) {
+              lenis.scrollTo(window.scrollY + remaining, {
+                duration: 0.3,
+                force: true,
+              });
+            }
+          },
+        });
+      });
     };
     document.addEventListener("click", onAnchorClick);
 

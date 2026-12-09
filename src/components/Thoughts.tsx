@@ -42,8 +42,8 @@ export function Thoughts({ content }: Props) {
     );
     if (!nodes.length) return;
 
-    nodes.forEach((node) => {
-      gsap.set(node, { ...TEXT_HIDDEN });
+    nodes.forEach((node, index) => {
+      gsap.set(node, index === 0 ? TEXT_CLEAR : TEXT_HIDDEN);
     });
 
     const mobile = window.matchMedia("(max-width: 800px)").matches;

@@ -44,29 +44,32 @@ export function PortraitScene({ alt, progressRef, reducedOverride }: Props) {
     const apply = (p: number) => {
       const face = smoothstep(0, 0.14, p);
 
-      /* Wider open so eyes/face stay composed, not clipped */
-      const maskW = lerp(28, 130, face);
-      const maskH = lerp(22, 110, face);
-      const maskY = lerp(34, 42, face);
-      const brightness = lerp(0.7, 1.02, face);
-      const contrast = lerp(1.15, 1.05, face);
-      const saturate = lerp(0.12, 0.45, face);
-      const blur = lerp(0.8, 0, face);
-      const scale = lerp(1.06, 1, face);
+      // Start with the full portrait. A small easing on scroll keeps the
+      // portrait present without making visitors scroll to discover it.
+      const maskW = lerp(130, 122, face);
+      const maskH = lerp(110, 108, face);
+      const maskY = 42;
+      const brightness = 1;
+      const contrast = 1;
+      const saturate = 0.9;
+      const blur = 0;
+      const scale = lerp(1, 0.98, face);
 
       plane.style.setProperty("--mask-w", `${maskW}%`);
       plane.style.setProperty("--mask-h", `${maskH}%`);
       plane.style.setProperty("--mask-y", `${maskY}%`);
       plane.style.filter = `brightness(${brightness}) contrast(${contrast}) saturate(${saturate}) blur(${blur}px)`;
-      plane.style.opacity = "1";
-      plane.style.transform = `translate3d(0, ${lerp(3, 0, face)}%, 0) scale(${scale})`;
+      plane.style.opacity = String(
+        1 - smoothstep(0.62, 1, progressRef.current) * 0.22,
+      );
+      plane.style.transform = `translate3d(0, ${lerp(0, -1.5, face)}%, 0) scale(${scale})`;
 
       if (glow) {
-        glow.style.opacity = String(lerp(0.04, 0.35, face));
-        glow.style.transform = `scale(${lerp(0.55, 1.05, face)})`;
+        glow.style.opacity = String(lerp(0.2, 0.3, face));
+        glow.style.transform = `scale(${lerp(0.9, 1.05, face)})`;
       }
       if (silhouette) {
-        silhouette.style.opacity = String(lerp(0.75, 0, face * 1.2));
+        silhouette.style.opacity = "0";
       }
     };
 

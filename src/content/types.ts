@@ -17,11 +17,24 @@ export type RoomSceneKind =
 export type RoomScene = {
   id: string;
   kind: RoomSceneKind;
+  eyebrow?: string;
   /** One message for this scroll beat. */
   title: string;
+  /** One short, factual line that explains this scene. */
+  detail: string;
+  /** Verified capabilities shown as a concise feature list. */
+  capabilities?: string[];
+  /** Real project areas shown as a neutral schematic, never a fake UI. */
+  visualLabels?: string[];
   /** Real screenshot only when it exists — easy swap via content. */
   visualSrc?: string;
   visualAlt?: string;
+  /** A composed visual object built from verified project imagery. */
+  visualMode?:
+    | "ceea-object"
+    | "ceea-website"
+    | "ceea-participant"
+    | "ceea-admin";
   /** Show device mockup / neutral placeholder frame. */
   heroFrame?: boolean;
 };

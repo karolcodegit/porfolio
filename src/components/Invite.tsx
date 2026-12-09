@@ -27,14 +27,14 @@ export function Invite({ content }: Props) {
     const triggers: ScrollTrigger[] = [];
 
     if (statement) {
-      gsap.set(statement, { opacity: 0 });
       triggers.push(
         ScrollTrigger.create({
           trigger: statement,
           start: "top 85%",
           once: true,
           onEnter: () => {
-            gsap.to(statement, {
+            gsap.fromTo(statement, { y: 10 }, {
+              y: 0,
               opacity: 1,
               duration: 0.7,
               ease: "power2.out",
@@ -45,14 +45,14 @@ export function Invite({ content }: Props) {
     }
 
     if (panel) {
-      gsap.set(panel, { opacity: 0 });
       triggers.push(
         ScrollTrigger.create({
           trigger: panel,
           start: "top 88%",
           once: true,
           onEnter: () => {
-            gsap.to(panel, {
+            gsap.fromTo(panel, { y: 8 }, {
+              y: 0,
               opacity: 1,
               duration: 0.65,
               ease: "power2.out",
@@ -83,7 +83,6 @@ export function Invite({ content }: Props) {
       <h2
         className="invite-statement"
         ref={reduced ? undefined : statementRef}
-        style={reduced ? undefined : { opacity: 0 }}
       >
         {t.statement}
       </h2>
@@ -91,7 +90,6 @@ export function Invite({ content }: Props) {
       <div
         className="invite-board"
         ref={panelRef}
-        style={reduced ? undefined : { opacity: 0 }}
       >
         <aside className="invite-aside">
           <p className="invite-lead">{t.lead}</p>

@@ -11,7 +11,6 @@ import {
   REVEAL_END,
   TEXT_CLEAR,
   TEXT_EXIT,
-  TEXT_HIDDEN,
 } from "../scroll/readableReveal";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -22,8 +21,8 @@ type Props = {
 
 /**
  * Selected Projects — Apple keynote chapters (3–5 beats each).
- * One message per scroll. Real screenshots via scene.visualSrc;
- * otherwise neutral atmospheric placeholders (no fabricated UI).
+ * One message per scroll. Product objects represent verified capabilities;
+ * actual screen captures can still be supplied through scene.visualSrc.
  */
 export function Rooms({ content }: Props) {
   const ref = useRef<HTMLElement>(null);
@@ -44,20 +43,63 @@ export function Rooms({ content }: Props) {
       const device = scene.querySelector<HTMLElement>("[data-device]");
       const focus = scene.dataset.focus ?? "mid";
 
-      gsap.set(stage, { ...TEXT_HIDDEN });
+      if (scene.classList.contains("room-scene--ceea")) {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: scene,
+            start: "top 72%",
+            once: true,
+          },
+        });
+
+        if (device) {
+          tl.fromTo(
+            device,
+            { autoAlpha: 0, y: 20, scale: 0.97, rotateX: 1, rotateY: -2 },
+            {
+              autoAlpha: 1,
+              y: 0,
+              scale: 1,
+              rotateX: 0,
+              rotateY: 0,
+              duration: 0.8,
+              ease: "power2.out",
+            },
+            0,
+          );
+        }
+
+        if (stage) {
+          tl.fromTo(
+            stage,
+            { autoAlpha: 0, y: 14, filter: "blur(4px)" },
+            {
+              autoAlpha: 1,
+              y: 0,
+              filter: "blur(0px)",
+              duration: 0.65,
+              ease: "power2.out",
+            },
+            0.12,
+          );
+        }
+
+        return tl;
+      }
+
+      gsap.set(stage, { ...TEXT_CLEAR });
 
       if (visual && device) {
-        const enter = focusPose(focus, "enter");
         const hold = focusPose(focus, "hold");
         const exit = focusPose(focus, "exit");
 
-        gsap.set(visual, { opacity: 0 });
+        gsap.set(visual, { opacity: 1 });
         gsap.set(device, {
-          opacity: 0,
-          y: enter.y,
-          scale: enter.scale,
-          rotateX: enter.rotateX,
-          rotateY: enter.rotateY,
+          opacity: 1,
+          y: hold.y,
+          scale: hold.scale,
+          rotateX: hold.rotateX,
+          rotateY: hold.rotateY,
           transformPerspective: 1400,
           transformOrigin: "50% 60%",
         });
@@ -227,6 +269,10 @@ export function Rooms({ content }: Props) {
               key={scene.id}
               room={room}
               scene={scene}
+              locale={content.locale}
+              screenCaption={
+                content.locale === "pl" ? "Obszary projektu" : "Project areas"
+              }
               mirror={i % 2 === 1}
               reduced={reduced}
             />
@@ -300,21 +346,26 @@ function focusPose(
 function ChapterScene({
   room,
   scene,
+  locale,
   mirror,
   reduced,
+  screenCaption,
 }: {
   room: Room;
   scene: RoomScene;
+  locale: Content["locale"];
   mirror: boolean;
   reduced: boolean;
+  screenCaption: string;
 }) {
-  const showDevice = Boolean(scene.heroFrame || scene.visualSrc);
+  const isProductObject = Boolean(scene.visualMode?.startsWith("ceea-"));
+  const showDevice = Boolean(scene.heroFrame || scene.visualSrc || isProductObject);
   const isReveal = scene.kind === "reveal" || scene.kind === "identity";
   const focus = focusFromKind(scene.kind);
 
   return (
     <article
-      className={`room-scene room-scene--${room.kind} room-scene--${scene.kind}${isReveal ? " is-heroic" : ""}${mirror ? " is-mirror" : ""}${reduced ? " is-static" : ""}${showDevice ? " has-device" : ""}`}
+      className={`room-scene room-scene--${room.kind} room-scene--${scene.kind}${isReveal ? " is-heroic" : ""}${mirror ? " is-mirror" : ""}${reduced ? " is-static" : ""}${showDevice ? " has-device" : ""}${scene.visualMode === "ceea-object" ? " has-ceea-object" : ""}${isProductObject ? ` has-product-object has-product-object--${scene.visualMode}` : ""}`}
       data-scene
       data-scene-kind={scene.kind}
       data-focus={focus}
@@ -323,7 +374,9 @@ function ChapterScene({
 
       {showDevice ? (
         <div className="room-device-stage" data-visual>
-          <div className="room-device" data-device>
+          {isProductObject ? (
+            <ProductObject mode={scene.visualMode!} labels={scene.visualLabels ?? []} locale={locale} />
+          ) : <div className="room-device" data-device>
             <div className="room-device-lid">
               <div className="room-device-bezel">
                 <div className="room-device-camera" aria-hidden="true" />
@@ -334,7 +387,12 @@ function ChapterScene({
                       alt={scene.visualAlt ?? room.product}
                     />
                   ) : (
-                    <DeviceScreen kind={room.kind} focus={focus} />
+                    <DeviceScreen
+                      kind={room.kind}
+                      focus={focus}
+                      caption={screenCaption}
+                      labels={scene.visualLabels ?? []}
+                    />
                   )}
                 </div>
               </div>
@@ -343,18 +401,96 @@ function ChapterScene({
               <span className="room-device-hinge" />
               <span className="room-device-deck" />
             </div>
-          </div>
+          </div>}
         </div>
       ) : null}
 
       <div className="room-stage" data-stage>
+        {scene.eyebrow ? <p className="room-eyebrow">{scene.eyebrow}</p> : null}
         {scene.kind === "identity" ? (
           <h2 className="room-title room-title--identity">{scene.title}</h2>
         ) : (
           <h2 className="room-title">{scene.title}</h2>
         )}
+        <p className="room-detail">{scene.detail}</p>
+        {scene.capabilities?.length ? (
+          <ul className="room-capabilities">
+            {scene.capabilities.map((capability) => <li key={capability}>{capability}</li>)}
+          </ul>
+        ) : null}
       </div>
     </article>
+  );
+}
+
+/** A living, abstract model of the CEEA learning and operations ecosystem. */
+function CeeaLearningObject({ labels, locale }: { labels: string[]; locale: Content["locale"] }) {
+  return (
+    <div
+      className="ceea-object"
+      data-device
+      role="img"
+      aria-label={labels.join(", ")}
+    >
+      <div className="ceea-field" aria-hidden="true">
+        <div className="ceea-field__stars" />
+        <svg className="ceea-links" viewBox="0 0 900 600" fill="none">
+          <path d="M146 282 C248 62 428 72 467 288 S689 520 771 283" />
+          <path d="M147 282 C245 503 431 516 467 288 S680 68 771 283" />
+          <path d="M146 282 C320 223 636 225 771 283" />
+          <circle cx="146" cy="282" r="4" /><circle cx="467" cy="288" r="4" /><circle cx="771" cy="283" r="4" />
+        </svg>
+        <div className="ceea-core"><span>CEEA</span><i>EDUCATION NETWORK</i></div>
+        <div className="ceea-node ceea-node--public"><small>01 / PUBLIC EXPERIENCE</small><strong>{locale === "pl" ? "Odkrywaj wiedzę" : "Discover learning"}<i className="node-gateway" /></strong></div>
+        <div className="ceea-node ceea-node--participant"><small>02 / PARTICIPANT SPACE</small><strong>{locale === "pl" ? "Ucz się · Zdobywaj" : "Learn · Progress"}<i className="node-learning"><b /><b /><b /></i></strong></div>
+        <div className="ceea-node ceea-node--admin"><small>03 / ADMINISTRATION SYSTEM</small><strong>{locale === "pl" ? "Zarządzaj systemem" : "Manage the system"}<i className="node-analytics"><b /><b /><b /><b /><b /><b /></i></strong></div>
+        <div className="ceea-node ceea-node--ai"><small>AI WORKFLOWS</small><strong>{locale === "pl" ? "Analizuj → Porządkuj" : "Analyze → Organize"}<i className="node-workflow"><b /><b /><b /><b /></i></strong></div>
+        <div className="ceea-node ceea-node--cert"><small>CERTIFICATION</small><strong>{locale === "pl" ? "Wiedza potwierdzona" : "Knowledge recognized"}<i className="node-seal">✓</i></strong></div>
+        <div className="ceea-particle ceea-particle--one" /><div className="ceea-particle ceea-particle--two" /><div className="ceea-particle ceea-particle--three" />
+        <span className="ceea-data-label">{locale === "pl" ? "SIEĆ EDUKACJI MEDYCZNEJ" : "MEDICAL EDUCATION NETWORK"}</span>
+      </div>
+    </div>
+  );
+}
+
+/** Distinct abstract environments for each verified CEEA product area. */
+function ProductObject({
+  mode,
+  labels,
+  locale,
+}: {
+  mode: NonNullable<RoomScene["visualMode"]>;
+  labels: string[];
+  locale: Content["locale"];
+}) {
+  if (mode === "ceea-object") return <CeeaLearningObject labels={labels} locale={locale} />;
+
+  return (
+    <div className={`product-object product-object--${mode}`} data-device role="img" aria-label={labels.join(", ")}>
+      <div className="product-object__glow" aria-hidden="true" />
+      {mode === "ceea-website" ? (
+        <div className="product-object__stage product-object__stage--web" aria-hidden="true">
+          <div className="web-portal"><span className="web-portal__mark">CEEA</span><span className="web-portal__ring" /><strong>{locale === "pl" ? "Odkrywaj wiedzę." : "Discover learning."}</strong><small>{locale === "pl" ? "KURSY · WARSZTATY · EDUKACJA MEDYCZNA" : "COURSES · WORKSHOPS · MEDICAL EDUCATION"}</small><i className="web-portal__signal" /></div>
+          <div className="web-portal__orbit" />
+          <div className="product-object__orbit product-object__orbit--web" />
+          <span className="object-caption">PUBLIC EXPERIENCE · CEEA.ORG.PL</span>
+        </div>
+      ) : null}
+      {mode === "ceea-participant" ? (
+        <div className="product-object__stage product-object__stage--participant" aria-hidden="true">
+          <div className="learning-space"><div className="learning-space__credential"><small>CEEA · LEARNING RECORD</small><strong>{locale === "pl" ? "Twoja ścieżka" : "Your learning path"}</strong><span><i /></span><b>72%</b></div><div className="learning-space__tiles"><i /><i /><i /></div><div className="learning-space__orbit" /></div>
+          <div className="product-object__orbit product-object__orbit--participant" />
+          <span className="object-caption">PARTICIPANT SPACE · LEARN / ACCESS / CERTIFY</span>
+        </div>
+      ) : null}
+      {mode === "ceea-admin" ? (
+        <div className="product-object__stage product-object__stage--admin" aria-hidden="true">
+          <div className="admin-system"><div className="admin-system__header"><i /><i /><i /><span>OPERATIONS / LIVE</span></div><div className="admin-system__body"><div className="admin-system__rail"><i /><i /><i /><i /><i /></div><div className="admin-system__metrics"><b><i /></b><b><i /></b><b><i /></b><div className="admin-system__chart"><svg viewBox="0 0 400 120"><path d="M0 94 C35 80 46 92 76 63 S124 79 150 56 194 74 223 34 266 56 298 42 345 54 400 12" /></svg></div><div className="admin-system__workflow"><i /><i /><i /><i /></div></div></div></div>
+          <div className="product-object__orbit product-object__orbit--admin" />
+          <span className="object-caption">ADMINISTRATION SYSTEM · WORKFLOWS / ANALYTICS</span>
+        </div>
+      ) : null}
+    </div>
   );
 }
 
@@ -365,9 +501,13 @@ function ChapterScene({
 function DeviceScreen({
   kind,
   focus,
+  caption,
+  labels,
 }: {
   kind: Room["kind"];
   focus: FocusLevel;
+  caption: string;
+  labels: string[];
 }) {
   return (
     <div
@@ -376,6 +516,16 @@ function DeviceScreen({
     >
       <span className="room-screen-glow" />
       <span className="room-screen-focus" />
+      <div className="room-screen-content">
+        <span className="room-screen-caption">{caption}</span>
+        <div className="room-screen-labels">
+          {labels.map((label) => (
+            <span className="room-screen-label" key={label}>
+              {label}
+            </span>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }

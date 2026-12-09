@@ -42,7 +42,7 @@ export function Nav({ content }: Props) {
           aria-label={t.homeAria}
           onClick={close}
         >
-          KZ
+          <img src="/brand/kz-horizontal.svg" alt="" aria-hidden="true" />
         </a>
 
         <div className="nav-rail">

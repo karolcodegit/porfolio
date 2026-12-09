@@ -24,15 +24,14 @@ export function Now({ content }: Props) {
     const board = boardRef.current;
     if (!board) return;
 
-    gsap.set(board, { opacity: 0 });
     const st = ScrollTrigger.create({
       trigger: board,
       start: "top 85%",
       once: true,
       onEnter: () => {
-        gsap.to(board, {
-          opacity: 1,
-          duration: 0.65,
+        gsap.fromTo(board, { y: 8 }, {
+          y: 0,
+          duration: 0.5,
           ease: "power2.out",
         });
       },
@@ -48,7 +47,6 @@ export function Now({ content }: Props) {
       <div
         className="now-board"
         ref={boardRef}
-        style={reduced ? undefined : { opacity: 0 }}
       >
         <header className="now-header">
           <p className="now-kicker">{t.anchor}</p>

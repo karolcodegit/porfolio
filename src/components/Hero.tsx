@@ -65,17 +65,12 @@ export function Hero({ content }: Props) {
       if (q !== last) {
         last = q;
 
-        const nameIn = smoothstep(0.06, 0.16, p);
-        const nameOut = 1 - smoothstep(0.72, 0.9, p);
-        name.style.opacity = String(nameIn * nameOut);
-
-        const hIn = smoothstep(0.12, 0.22, p);
-        const hOut = 1 - smoothstep(0.7, 0.88, p);
-        headline.style.opacity = String(hIn * hOut);
-
-        const sIn = smoothstep(0.18, 0.28, p);
-        const sOut = 1 - smoothstep(0.68, 0.86, p);
-        supporting.style.opacity = String(sIn * sOut);
+        // Keep identity visible on first paint; only fade it after the
+        // visitor has had time to read the opening screen.
+        const contentOpacity = 1 - smoothstep(0.5, 0.96, p);
+        name.style.opacity = String(contentOpacity);
+        headline.style.opacity = String(contentOpacity);
+        supporting.style.opacity = String(contentOpacity);
 
         if (cue) {
           cue.style.opacity = String(0.55 * (1 - smoothstep(0.08, 0.22, p)));
@@ -92,21 +87,18 @@ export function Hero({ content }: Props) {
       <p
         className="hero-name"
         ref={reduced ? undefined : nameRef}
-        style={reduced ? undefined : { opacity: 0 }}
       >
         {t.name}
       </p>
       <h1
         className="hero-greeting"
         ref={reduced ? undefined : headlineRef}
-        style={reduced ? undefined : { opacity: 0 }}
       >
         {t.headline}
       </h1>
       <p
         className={`hero-supporting${reduced ? " is-static" : ""}`}
         ref={reduced ? undefined : supportingRef}
-        style={reduced ? undefined : { opacity: 0 }}
       >
         {t.supporting}
       </p>

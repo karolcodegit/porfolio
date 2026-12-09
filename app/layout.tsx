@@ -55,7 +55,9 @@ export const metadata: Metadata = {
     images: [portrait],
   },
   icons: {
-    icon: portrait,
+    icon: "/brand/kz-favicon.svg",
+    shortcut: "/brand/kz-favicon.ico",
+    apple: "/brand/kz-favicon-180.png",
   },
 };
 

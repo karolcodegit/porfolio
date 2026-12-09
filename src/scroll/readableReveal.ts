@@ -35,13 +35,12 @@ export const TEXT_EXIT = {
  * still leaves content on screen long enough to read twice.
  */
 export const PIN = {
-  thoughtDesktopVh: 230,
-  thoughtMobileVh: 200,
-  thesisVh: 240,
+  thoughtDesktopVh: 85,
+  thoughtMobileVh: 70,
   /** Legacy whole-room pin (unused by multi-scene rooms). */
   roomVh: 380,
   /** One narrative beat per project scene — long reading hold. */
-  roomSceneVh: 190,
-  /** Higher scrub = slower catch-up / calmer transitions. */
-  scrub: 1.15,
+  roomSceneVh: 100,
+  /** Smooth without making the page feel detached from the scroll input. */
+  scrub: 0.6,
 } as const;
