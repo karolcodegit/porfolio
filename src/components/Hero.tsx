@@ -14,14 +14,14 @@ type Props = {
 };
 
 /**
- * One cinematic frame — Person → Statement → Name → Nav.
- * Statement lives inside the portrait slot so it shares the figure’s axis + motion.
- * PortraitScene = photo now / GLB later.
+ * Cinematic poster refine — Person → Statement → KAROL → ZNOJKIEWICZ.
+ * Portrait bridges given name (above) and family name (below).
  */
 export function Hero({ content }: Props) {
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
-  const nameLayerRef = useRef<HTMLDivElement>(null);
+  const givenRef = useRef<HTMLParagraphElement>(null);
+  const familyRef = useRef<HTMLParagraphElement>(null);
   const statementRef = useRef<HTMLDivElement>(null);
   const portraitWrapRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef(0);
@@ -31,11 +31,14 @@ export function Hero({ content }: Props) {
   const reduced = useReducedMotion();
   const t = content.hero;
   const [headlineLine1, headlineLine2] = t.headline.split("\n");
+  const [givenName, ...familyParts] = t.name.trim().split(/\s+/);
+  const familyName = familyParts.join(" ") || givenName;
 
   useEffect(() => {
     const section = sectionRef.current;
     const stage = stageRef.current;
-    const nameLayer = nameLayerRef.current;
+    const given = givenRef.current;
+    const family = familyRef.current;
     const portrait = portraitWrapRef.current;
     if (!section || !stage || reduced) return;
 
@@ -46,14 +49,18 @@ export function Hero({ content }: Props) {
       const mx = pointerRef.current.x;
       const my = pointerRef.current.y;
 
-      // Figure + nested statement move as one body; name drifts deeper behind
       if (portrait) {
         portrait.style.transform = `translate3d(${mx * -6}px, calc(${p * -3.5}vh + ${my * -3}px), 0) scale(${1 - leave * 0.02})`;
         portrait.style.opacity = String(1 - leave * 0.35);
       }
-      if (nameLayer) {
-        nameLayer.style.transform = `translate3d(calc(${p * -1.8}vw + ${mx * 11}px), calc(${p * -5.5}vh + ${my * 6}px), 0)`;
-        nameLayer.style.opacity = String(1 - leave * 0.55);
+      // Given drifts slower (nearer head); family deeper behind shoulders
+      if (given) {
+        given.style.transform = `translate3d(calc(-50% + ${mx * 8}px + ${p * -1.2}vw), ${my * 4}px, 0)`;
+        given.style.opacity = String(0.55 * (1 - leave * 0.6));
+      }
+      if (family) {
+        family.style.transform = `translate3d(calc(-50% + ${mx * 12}px + ${p * -2}vw), ${my * 6}px, 0)`;
+        family.style.opacity = String(0.38 * (1 - leave * 0.65));
       }
       stage.style.filter = `blur(${leave * 2.5}px)`;
       stage.style.opacity = String(1 - leave * 0.4);
@@ -93,28 +100,34 @@ export function Hero({ content }: Props) {
         portrait.style.transform = "";
         portrait.style.opacity = "";
       }
-      if (nameLayer) {
-        nameLayer.style.transform = "";
-        nameLayer.style.opacity = "";
+      if (given) {
+        given.style.transform = "";
+        given.style.opacity = "";
+      }
+      if (family) {
+        family.style.transform = "";
+        family.style.opacity = "";
       }
     };
   }, [reduced, content.locale]);
 
-  // Reveal: Person → Statement (on the body) → Name depth
+  // Reveal: Person → Statement → KAROL → ZNOJKIEWICZ
   useEffect(() => {
     if (reduced) return;
-    const nameLayer = nameLayerRef.current;
+    const given = givenRef.current;
+    const family = familyRef.current;
     const headline = headlineRef.current;
     const supporting = supportingRef.current;
-    if (!nameLayer || !headline || !supporting) return;
+    if (!given || !family || !headline || !supporting) return;
 
-    gsap.set(nameLayer, { opacity: 0 });
-    gsap.set([headline, supporting], { opacity: 0, y: 14, filter: "blur(4px)" });
+    gsap.set([given, family], { opacity: 0 });
+    gsap.set([headline, supporting], { opacity: 0, y: 16, filter: "blur(4px)" });
 
     const tl = gsap.timeline({ defaults: { ease: "power2.out" } });
-    tl.to(nameLayer, { opacity: 1, duration: 1.35 }, 0.8)
-      .to(headline, { opacity: 1, y: 0, filter: "blur(0px)", duration: 1 }, 1.5)
-      .to(supporting, { opacity: 0.72, y: 0, filter: "blur(0px)", duration: 0.85 }, 1.8);
+    tl.to(headline, { opacity: 1, y: 0, filter: "blur(0px)", duration: 1 }, 1.4)
+      .to(supporting, { opacity: 0.75, y: 0, filter: "blur(0px)", duration: 0.85 }, 1.7)
+      .to(given, { opacity: 0.55, duration: 1.15 }, 1.95)
+      .to(family, { opacity: 0.38, duration: 1.2 }, 2.2);
 
     return () => {
       tl.kill();
@@ -128,13 +141,17 @@ export function Hero({ content }: Props) {
       ref={sectionRef}
     >
       <div className="hero-stage" ref={stageRef}>
-        {/* Name depth — behind the figure */}
-        <div className="hero-type-back" ref={nameLayerRef} aria-hidden="true">
-          <p className="hero-name hero-name--back hero-name--far">{t.name}</p>
-          <p className="hero-name hero-name--back hero-name--near">{t.name}</p>
+        {/* Split name — portrait bridges KAROL (above) → figure → ZNOJKIEWICZ (below) */}
+        <div className="hero-name-layer" aria-hidden="true">
+          <p className="hero-name hero-name--given" ref={givenRef}>
+            {givenName}
+          </p>
+          <p className="hero-name hero-name--family" ref={familyRef}>
+            {familyName}
+          </p>
         </div>
 
-        {/* Person + statement = one body on the optical axis */}
+        {/* Person + statement share the optical axis */}
         <div className="hero-portrait-slot" ref={portraitWrapRef}>
           <PortraitScene
             alt={t.portraitAlt}
