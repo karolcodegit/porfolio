@@ -41,11 +41,11 @@ export function Atmosphere() {
 
     // Slow volumes — cool depth + one warm fill near the figure axis
     const volumes: Volume[] = [
-      { x: 0.52, y: 0.32, r: 0.48, vx: 0.000004, vy: 0.000003, color: "30,58,95", depth: 0.25, a: 0.22 },
-      { x: 0.22, y: 0.58, r: 0.4, vx: -0.000003, vy: 0.000002, color: "17,28,48", depth: 0.55, a: 0.2 },
-      { x: 0.78, y: 0.55, r: 0.36, vx: -0.0000025, vy: -0.000002, color: "15,118,110", depth: 0.45, a: 0.1 },
-      { x: 0.48, y: 0.72, r: 0.42, vx: 0.000002, vy: -0.000003, color: "12,17,27", depth: 0.7, a: 0.28 },
-      { x: 0.6, y: 0.28, r: 0.22, vx: 0.000003, vy: 0.000002, color: "212,165,116", depth: 0.2, a: 0.06 },
+      { x: 0.52, y: 0.32, r: 0.48, vx: 0.000004, vy: 0.000003, color: "30,58,95", depth: 0.25, a: 0.14 },
+      { x: 0.22, y: 0.58, r: 0.4, vx: -0.000003, vy: 0.000002, color: "17,28,48", depth: 0.55, a: 0.12 },
+      { x: 0.78, y: 0.55, r: 0.36, vx: -0.0000025, vy: -0.000002, color: "15,118,110", depth: 0.45, a: 0.06 },
+      { x: 0.48, y: 0.72, r: 0.42, vx: 0.000002, vy: -0.000003, color: "12,17,27", depth: 0.7, a: 0.18 },
+      { x: 0.6, y: 0.28, r: 0.22, vx: 0.000003, vy: 0.000002, color: "212,165,116", depth: 0.2, a: 0.035 },
     ];
 
     const resize = () => {
@@ -73,8 +73,8 @@ export function Atmosphere() {
         h * 0.4,
         Math.max(w, h) * 0.85,
       );
-      far.addColorStop(0, "rgba(30,58,95,0.2)");
-      far.addColorStop(0.55, "rgba(14,20,32,0.5)");
+      far.addColorStop(0, "rgba(30,58,95,0.12)");
+      far.addColorStop(0.55, "rgba(14,20,32,0.42)");
       far.addColorStop(1, "rgba(8,12,18,1)");
       ctx.fillStyle = far;
       ctx.fillRect(0, 0, w, h);
@@ -118,8 +118,8 @@ export function Atmosphere() {
       ctx.translate(w * 0.58 + px * 0.2, -h * 0.08 + parallax * 0.22);
       ctx.rotate(0.14);
       const shaft = ctx.createLinearGradient(0, 0, w * 0.2, h * 1.2);
-      shaft.addColorStop(0, "rgba(160,195,235,0.035)");
-      shaft.addColorStop(0.4, "rgba(30,58,95,0.06)");
+      shaft.addColorStop(0, "rgba(160,195,235,0.02)");
+      shaft.addColorStop(0.4, "rgba(30,58,95,0.035)");
       shaft.addColorStop(1, "rgba(12,17,27,0)");
       ctx.fillStyle = shaft;
       ctx.fillRect(-w * 0.06, 0, w * 0.22, h * 1.25);
@@ -129,7 +129,7 @@ export function Atmosphere() {
       ctx.translate(w * 0.34 + px * 0.1, -h * 0.12 + parallax * 0.12);
       ctx.rotate(-0.08);
       const shaft2 = ctx.createLinearGradient(0, 0, w * 0.12, h);
-      shaft2.addColorStop(0, "rgba(15,118,110,0.025)");
+      shaft2.addColorStop(0, "rgba(15,118,110,0.015)");
       shaft2.addColorStop(1, "rgba(12,17,27,0)");
       ctx.fillStyle = shaft2;
       ctx.fillRect(0, 0, w * 0.14, h * 1.1);

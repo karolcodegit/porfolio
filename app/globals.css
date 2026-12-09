@@ -98,7 +98,7 @@ textarea {
 .atmosphere-grain {
   position: absolute;
   inset: 0;
-  opacity: 0.055;
+  opacity: 0.035;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
   background-size: 180px 180px;
@@ -108,8 +108,8 @@ textarea {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 75% 70% at 50% 40%, transparent 35%, rgb(12 17 27 / 0.55) 100%),
-    linear-gradient(to bottom, rgb(12 17 27 / 0.25), transparent 22%, transparent 70%, rgb(12 17 27 / 0.55));
+    radial-gradient(ellipse 80% 75% at 50% 42%, transparent 42%, rgb(12 17 27 / 0.4) 100%),
+    linear-gradient(to bottom, rgb(12 17 27 / 0.18), transparent 24%, transparent 72%, rgb(12 17 27 / 0.42));
 }
 
 /* Keep nav fixed (do not demote to relative — that pushes the hero down). */
@@ -236,7 +236,7 @@ textarea {
   text-transform: uppercase;
 }
 
-/* ——— Identity hero — Person → Name → Atmosphere → Statement ——— */
+/* ——— Editorial identity hero — Person → Statement → Name ——— */
 
 .hero {
   position: relative;
@@ -244,7 +244,7 @@ textarea {
 }
 
 .hero--sequence {
-  height: 175svh;
+  height: 160svh;
 }
 
 .hero--reduced {
@@ -273,58 +273,54 @@ textarea {
 
 .hero--reduced .hero-type-back {
   filter: none;
-  opacity: 1;
+  opacity: 0.34;
 }
 
-.hero--reduced .hero-signature {
+.hero--reduced .hero-statement {
   opacity: 1;
 }
 
 /*
- * Name as visual mass — behind the figure (z1 < portrait z3).
- * Shared left axis with signature: --page-inset-left.
- * Karol's sizing preserved (font-size / 9ch / wrap / margin-top).
+ * Name — quiet support behind the figure (~45% smaller than prior billboard).
+ * Explicit scale-down of Karol’s previous .hero-name--back sizing.
  */
 .hero-type-back {
   position: absolute;
   z-index: 1;
   left: var(--page-inset-left);
-  top: 12%;
-  max-width: min(90vw, 68rem);
+  top: 42%;
+  max-width: min(70vw, 40rem);
   pointer-events: none;
-  filter: blur(0.35px);
-  opacity: 1;
+  filter: none;
+  opacity: 0.34;
 }
 
 .hero-name--back {
-  margin-top: 7vh;
+  margin-top: 0;
   font-family: var(--display);
-  font-weight: 800;
-  font-size: clamp(4.8rem, 8vw, 11.5rem);
-  letter-spacing: -0.055em;
-  line-height: 0.84;
+  font-weight: 600;
+  font-size: clamp(2.35rem, 3.7vw, 5.1rem);
+  letter-spacing: -0.035em;
+  line-height: 0.92;
   text-transform: uppercase;
-  color: rgb(243 239 231 / 0.72);
-  text-shadow:
-    0 1px 0 rgb(12 17 27 / 0.35),
-    0 18px 60px rgb(12 17 27 / 0.45);
+  color: rgb(243 239 231 / 0.28);
+  text-shadow: none;
   white-space: normal;
-  max-width: 9ch;
+  max-width: 11ch;
   text-wrap: balance;
 }
 
 /*
- * Person — gravity well of the composition (not a right column).
- * Optical center ~52% from left; 78vh figure; face clear.
+ * Person — keep current scale; soft fog integration; face clear.
  * Same slot for future GLB `/models/karol-head.glb`.
  */
 .hero-portrait-slot {
   position: absolute;
   z-index: 3;
-  left: 52%;
+  left: 54%;
   top: 50%;
-  translate: -42% -48%;
-  width: min(58vw, 46rem);
+  translate: -40% -46%;
+  width: min(56vw, 44rem);
   height: 80vh;
   pointer-events: none;
   display: grid;
@@ -334,28 +330,28 @@ textarea {
 
 .hero-figure-haze {
   position: absolute;
-  left: 2%;
-  right: 2%;
+  left: 4%;
+  right: 4%;
   bottom: 0;
-  height: 40%;
+  height: 38%;
   z-index: 5;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 80% 95% at 50% 100%, rgb(12 17 27 / 0.78), transparent 70%),
-    linear-gradient(to top, rgb(12 17 27 / 0.9) 0%, rgb(12 17 27 / 0.3) 50%, transparent 100%);
+    radial-gradient(ellipse 75% 90% at 50% 100%, rgb(12 17 27 / 0.7), transparent 72%),
+    linear-gradient(to top, rgb(12 17 27 / 0.85) 0%, rgb(12 17 27 / 0.25) 55%, transparent 100%);
 }
 
 .hero-contact-shadow {
   position: absolute;
-  left: 16%;
-  right: 12%;
-  bottom: 1%;
-  height: 18%;
+  left: 20%;
+  right: 16%;
+  bottom: 2%;
+  height: 14%;
   z-index: 1;
   pointer-events: none;
-  background: radial-gradient(ellipse 70% 55% at 50% 35%, rgb(0 0 0 / 0.7), transparent 72%);
-  filter: blur(24px);
-  opacity: 0.9;
+  background: radial-gradient(ellipse 65% 50% at 50% 40%, rgb(0 0 0 / 0.5), transparent 72%);
+  filter: blur(20px);
+  opacity: 0.75;
 }
 
 .portrait-scene {
@@ -369,24 +365,11 @@ textarea {
 
 .portrait-scene.is-static .portrait-plane {
   opacity: 1;
-  filter: brightness(1.02) saturate(0.94) contrast(1.03);
+  filter: brightness(1.02) saturate(0.94) contrast(1.02);
 }
 
 .portrait-glow {
-  position: absolute;
-  width: 68%;
-  height: 58%;
-  left: 50%;
-  top: 34%;
-  translate: -50% -50%;
-  border-radius: 50%;
-  /* Soft environmental fill only — no decorative website glow */
-  background: radial-gradient(circle at 50% 40%, rgb(30 58 95 / 0.22), transparent 68%);
-  filter: blur(48px);
-  z-index: 1;
-  opacity: 0;
-  will-change: transform, opacity;
-  pointer-events: none;
+  display: none;
 }
 
 .portrait-plane {
@@ -430,10 +413,7 @@ textarea {
   background: transparent;
   transform: scale(1.68);
   transform-origin: center 18%;
-  /* Depth presence — cool edge light from atmosphere, not fake rim stickers */
-  filter:
-    drop-shadow(0 36px 80px rgb(0 0 0 / 0.62))
-    drop-shadow(-18px 0 40px rgb(30 58 95 / 0.28));
+  filter: drop-shadow(0 28px 60px rgb(0 0 0 / 0.45));
   -webkit-mask-image: linear-gradient(
     to bottom,
     #000 0%,
@@ -462,18 +442,18 @@ textarea {
   mask-image: none;
 }
 
-/* Signature — same left axis as name, lower third, quiet */
-.hero-signature {
+/* Statement — primary message, high-left, clear of the face */
+.hero-statement {
   position: absolute;
   z-index: 5;
   left: var(--page-inset-left);
-  bottom: clamp(4.5rem, 10vh, 6.5rem);
-  width: min(34vw, 26rem);
+  top: clamp(5.5rem, 13vh, 7.25rem);
+  width: min(36vw, 26rem);
   pointer-events: none;
 }
 
-.hero-signature.is-static .hero-greeting,
-.hero-signature.is-static .hero-supporting {
+.hero-statement.is-static .hero-greeting,
+.hero-statement.is-static .hero-supporting {
   opacity: 1;
   filter: none;
   transform: none;
@@ -484,11 +464,11 @@ textarea {
   font-family: var(--display);
   font-weight: 600;
   font-size: clamp(1.1rem, 1.7vw, 1.45rem);
-  color: rgb(243 239 231 / 0.86);
+  color: rgb(243 239 231 / 0.92);
   letter-spacing: -0.025em;
   line-height: 1.22;
   pointer-events: none;
-  text-shadow: 0 10px 32px rgb(12 17 27 / 0.7);
+  text-shadow: 0 8px 28px rgb(12 17 27 / 0.5);
 }
 
 .hero-greeting-line {
@@ -497,14 +477,14 @@ textarea {
 }
 
 .hero-supporting {
-  margin: 0.6rem 0 0;
-  font-size: clamp(0.82rem, 1.05vw, 0.95rem);
+  margin: 0.75rem 0 0;
+  font-size: clamp(0.72rem, 0.9vw, 0.82rem);
   font-weight: 500;
-  color: rgb(154 163 178 / 0.72);
-  letter-spacing: 0.14em;
+  color: rgb(154 163 178 / 0.65);
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   line-height: 1.4;
-  max-width: 22rem;
+  max-width: 20rem;
   pointer-events: none;
 }
 
@@ -523,45 +503,6 @@ textarea {
   width: 100% !important;
   height: 100% !important;
   display: block;
-}
-
-/* Scroll cue — bottom-right so it never overlaps the left signature */
-.scroll-cue {
-  position: absolute;
-  z-index: 7;
-  left: auto;
-  right: var(--page-inset-right);
-  bottom: 1.75rem;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.75rem;
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--muted);
-  opacity: 0;
-}
-
-.scroll-cue i {
-  width: 1px;
-  height: 2.5rem;
-  background: linear-gradient(to bottom, var(--accent), transparent);
-  display: block;
-  margin-inline-end: 0.55rem;
-}
-
-@keyframes cue-pulse {
-  0%,
-  100% {
-    opacity: 0.35;
-    transform: scaleY(0.85);
-  }
-  50% {
-    opacity: 1;
-    transform: scaleY(1);
-  }
 }
 
 /* ——— About ——— */
@@ -1799,9 +1740,9 @@ textarea {
 @media (width <= 1180px) and (width > 800px) {
   .hero-portrait-slot {
     left: 54%;
-    width: min(62vw, 40rem);
-    height: 82vh;
-    translate: -46% -48%;
+    width: min(58vw, 40rem);
+    height: 80vh;
+    translate: -42% -46%;
   }
 
   .portrait-plane img {
@@ -1810,18 +1751,22 @@ textarea {
     transform: scale(1.52);
   }
 
-  .hero-signature {
-    width: min(38vw, 22rem);
-    bottom: clamp(4rem, 10vh, 6rem);
+  .hero-statement {
+    width: min(40vw, 24rem);
+    top: clamp(5.5rem, 16vh, 7.5rem);
   }
 
   .hero-greeting {
-    font-size: clamp(1rem, 1.6vw, 1.3rem);
+    font-size: clamp(1.1rem, 1.7vw, 1.4rem);
   }
 
   .hero-supporting {
-    font-size: clamp(0.78rem, 1vw, 0.9rem);
+    font-size: clamp(0.7rem, 0.9vw, 0.8rem);
     max-width: 18rem;
+  }
+
+  .hero-name--back {
+    font-size: clamp(2.3rem, 3.8vw, 5rem);
   }
 }
 
@@ -1888,49 +1833,50 @@ textarea {
     text-align: left;
   }
 
-  /* Mobile — figure overlaps name (depth); signature clear of cue */
+  /* Mobile — statement high-left; quiet name; figure keeps scale */
   .hero--sequence {
-    height: 168svh;
+    height: 155svh;
   }
 
   .hero-type-back {
     left: var(--page-inset-left);
     right: var(--page-inset-right);
-    top: clamp(5rem, 10vh, 6rem);
+    top: clamp(38%, 42vh, 46%);
     max-width: none;
+    opacity: 0.36;
   }
 
   .hero-name--back {
-    /* Mobile only: scale down so 9ch still fits — desktop Karol sizing untouched */
-    font-size: clamp(2.9rem, 14vw, 4rem);
-    color: rgb(243 239 231 / 0.78);
+    font-size: clamp(2rem, 9.5vw, 3rem);
+    color: rgb(243 239 231 / 0.34);
+    margin-top: 0;
   }
 
   .hero-portrait-slot {
     left: 50%;
-    top: 48%;
-    translate: -50% -46%;
-    width: min(115vw, 30rem);
-    height: 78vh;
+    top: 52%;
+    translate: -50% -44%;
+    width: min(110vw, 28rem);
+    height: 74vh;
   }
 
   .portrait-plane img,
   .portrait-glb-slot {
-    height: 70vh;
-    max-height: 70vh;
-    transform: scale(1.58);
+    height: 68vh;
+    max-height: 68vh;
+    transform: scale(1.55);
     transform-origin: center 16%;
   }
 
-  .hero-signature {
+  .hero-statement {
     left: var(--page-inset-left);
-    right: auto;
-    bottom: clamp(4.5rem, 10vh, 5.75rem);
-    width: min(62vw, 14.5rem);
+    right: var(--page-inset-right);
+    top: clamp(5.75rem, 12vh, 7rem);
+    width: min(88vw, 20rem);
   }
 
   .hero-greeting {
-    font-size: clamp(1rem, 4vw, 1.15rem);
+    font-size: clamp(1.05rem, 4.2vw, 1.2rem);
   }
 
   .hero-greeting-line {
@@ -1938,24 +1884,9 @@ textarea {
   }
 
   .hero-supporting {
-    margin-top: 0.45rem;
-    font-size: clamp(0.7rem, 2.6vw, 0.8rem);
-    letter-spacing: 0.1em;
-  }
-
-  .scroll-cue {
-    left: auto;
-    right: var(--page-inset-right);
-    bottom: 1.1rem;
-  }
-
-  /* Label-only conflict: keep the line, hide “Dalej” text on narrow screens */
-  .scroll-cue span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
+    margin-top: 0.55rem;
+    font-size: clamp(0.68rem, 2.4vw, 0.76rem);
+    letter-spacing: 0.12em;
   }
 
   .room-screen-labels {
@@ -2010,9 +1941,6 @@ textarea {
     scroll-behavior: auto !important;
   }
 
-  .scroll-cue i {
-    animation: none;
-  }
 }
 
 /* ——— CEEA Ecosystem showcase ——— */

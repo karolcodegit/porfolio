@@ -51,18 +51,17 @@ export function PortraitScene({ alt, progressRef, reducedOverride }: Props) {
 
       const leave = smoothstep(0.4, 0.95, p);
       const opacity = e * (1 - leave * 0.35);
-      const blur = (1 - e) * 18 + leave * 3;
-      const brightness = 0.22 + e * 0.78 - leave * 0.08;
-      const scale = 1.06 - e * 0.06 - leave * 0.015;
-      const y = (1 - e) * 28 + leave * -8;
+      const blur = (1 - e) * 12 + leave * 2;
+      const brightness = 0.28 + e * 0.74 - leave * 0.06;
+      const scale = 1.04 - e * 0.04 - leave * 0.012;
+      const y = (1 - e) * 20 + leave * -6;
 
       plane.style.opacity = String(opacity);
-      plane.style.filter = `brightness(${brightness}) contrast(${0.94 + e * 0.08}) saturate(0.95) blur(${blur}px)`;
+      plane.style.filter = `brightness(${brightness}) contrast(${0.96 + e * 0.05}) saturate(0.94) blur(${blur}px)`;
       plane.style.transform = `translate3d(0, ${y}px, 0) scale(${scale})`;
 
       if (glow) {
-        glow.style.opacity = String(0.05 + e * 0.42 - leave * 0.18);
-        glow.style.transform = `scale(${0.86 + e * 0.22})`;
+        glow.style.opacity = "0";
       }
     };
 
