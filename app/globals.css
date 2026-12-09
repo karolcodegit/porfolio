@@ -481,16 +481,16 @@ textarea {
   mask-image: none;
 }
 
-/* Single quiet outline line across the chest — connects type ↔ figure */
+/* Single quiet outline across mid torso — kept above the signature rail */
 .hero-type-front {
   position: absolute;
   z-index: 4;
   left: clamp(1rem, 5vw, 4.5rem);
-  top: 66%;
+  top: 48%;
   width: min(48vw, 36rem);
   pointer-events: none;
   mix-blend-mode: soft-light;
-  opacity: 0.55;
+  opacity: 0.4;
 }
 
 .hero-outline {
