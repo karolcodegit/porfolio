@@ -35,5 +35,5 @@ export const SCENE = {
   useGlb: false,
   glbReady: false,
   glbPath: "/models/karol-head.glb",
-  portraitSrc: "/karol-portrait-hoodie.png",
+  portraitSrc: "/karol-portrait-hoodie-soft.png",
 } as const;

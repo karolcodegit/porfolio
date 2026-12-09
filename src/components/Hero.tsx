@@ -82,13 +82,18 @@ export function Hero({ content }: Props) {
     };
   }, [reduced, content.locale]);
 
+  const [headlineLine1, headlineLine2] = t.headline.split("\n");
+
   const identity = (
     <div className="hero-identity">
       <p className="hero-name" ref={reduced ? undefined : nameRef}>
         {t.name}
       </p>
       <h1 className="hero-greeting" ref={reduced ? undefined : headlineRef}>
-        {t.headline}
+        <span className="hero-greeting-line">{headlineLine1}</span>
+        {headlineLine2 ? (
+          <span className="hero-greeting-line">{headlineLine2}</span>
+        ) : null}
       </h1>
       <p
         className={`hero-supporting${reduced ? " is-static" : ""}`}

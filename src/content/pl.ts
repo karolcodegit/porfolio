@@ -21,7 +21,7 @@ export const pl: Content = {
   },
   hero: {
     name: "Karol Znojkiewicz",
-    headline: "Buduję rzeczy, które robią różnicę.",
+    headline: "Buduję rzeczy,\nktóre robią różnicę.",
     supporting: "Systemy. Automatyzacja. Technologia.",
     scroll: "Dalej",
     scrollAria: "Przewiń dalej",
