@@ -236,7 +236,7 @@ textarea {
   text-transform: uppercase;
 }
 
-/* ——— Editorial identity hero — Person → Statement → Name ——— */
+/* ——— One cinematic frame — Person → Statement → Name ——— */
 
 .hero {
   position: relative;
@@ -244,7 +244,7 @@ textarea {
 }
 
 .hero--sequence {
-  height: 160svh;
+  height: 170svh;
 }
 
 .hero--reduced {
@@ -272,56 +272,88 @@ textarea {
 }
 
 .hero--reduced .hero-type-back {
-  filter: none;
-  opacity: 0.34;
+  opacity: 1;
 }
 
 .hero--reduced .hero-statement {
   opacity: 1;
 }
 
+.hero--reduced .hero-name--far,
+.hero--reduced .hero-name--near {
+  opacity: 1;
+}
+
 /*
- * Name — quiet support behind the figure (~45% smaller than prior billboard).
- * Explicit scale-down of Karol’s previous .hero-name--back sizing.
+ * Name depth (z1) — behind the figure, biased left of the optical axis.
+ * Dual copies: --far soft under/through the body; --near sharper left wing.
+ * Bigger than elegance pass; still below the old billboard (~11.5rem).
  */
 .hero-type-back {
   position: absolute;
   z-index: 1;
-  left: var(--page-inset-left);
-  top: 42%;
-  max-width: min(70vw, 40rem);
+  left: 50%;
+  top: 22%;
+  translate: -72% 0;
+  width: min(86vw, 56rem);
   pointer-events: none;
-  filter: none;
-  opacity: 0.34;
+  opacity: 1;
 }
 
 .hero-name--back {
-  margin-top: 0;
+  margin: 0;
   font-family: var(--display);
-  font-weight: 600;
-  font-size: clamp(2.35rem, 3.7vw, 5.1rem);
-  letter-spacing: -0.035em;
-  line-height: 0.92;
+  font-weight: 750;
+  font-size: clamp(3.6rem, 6.6vw, 8.8rem);
+  letter-spacing: -0.052em;
+  line-height: 0.84;
   text-transform: uppercase;
-  color: rgb(243 239 231 / 0.28);
-  text-shadow: none;
   white-space: normal;
-  max-width: 11ch;
+  max-width: 9ch;
   text-wrap: balance;
 }
 
+.hero-name--far {
+  color: rgb(243 239 231 / 0.24);
+  filter: blur(1.8px);
+  opacity: 0.88;
+}
+
+.hero-name--near {
+  position: absolute;
+  inset: 0;
+  color: rgb(243 239 231 / 0.52);
+  filter: none;
+  -webkit-mask-image: linear-gradient(
+    100deg,
+    #000 0%,
+    #000 36%,
+    rgb(0 0 0 / 0.45) 48%,
+    rgb(0 0 0 / 0.12) 58%,
+    transparent 68%
+  );
+  mask-image: linear-gradient(
+    100deg,
+    #000 0%,
+    #000 36%,
+    rgb(0 0 0 / 0.45) 48%,
+    rgb(0 0 0 / 0.12) 58%,
+    transparent 68%
+  );
+}
+
 /*
- * Person — keep current scale; soft fog integration; face clear.
+ * Person (z3) — optical center of the frame (~50% × 48%).
  * Same slot for future GLB `/models/karol-head.glb`.
  */
 .hero-portrait-slot {
   position: absolute;
   z-index: 3;
-  left: 54%;
+  left: 50%;
   top: 50%;
-  translate: -40% -46%;
-  width: min(56vw, 44rem);
-  height: 80vh;
+  translate: -50% -48%;
+  width: min(58vw, 46rem);
+  height: 82vh;
   pointer-events: none;
   display: grid;
   place-items: center;
@@ -330,28 +362,28 @@ textarea {
 
 .hero-figure-haze {
   position: absolute;
-  left: 4%;
-  right: 4%;
+  left: 6%;
+  right: 6%;
   bottom: 0;
-  height: 38%;
-  z-index: 5;
+  height: 36%;
+  z-index: 4;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 75% 90% at 50% 100%, rgb(12 17 27 / 0.7), transparent 72%),
-    linear-gradient(to top, rgb(12 17 27 / 0.85) 0%, rgb(12 17 27 / 0.25) 55%, transparent 100%);
+    radial-gradient(ellipse 78% 95% at 48% 100%, rgb(12 17 27 / 0.72), transparent 72%),
+    linear-gradient(to top, rgb(12 17 27 / 0.88) 0%, rgb(12 17 27 / 0.22) 48%, transparent 100%);
 }
 
 .hero-contact-shadow {
   position: absolute;
-  left: 20%;
-  right: 16%;
-  bottom: 2%;
-  height: 14%;
+  left: 18%;
+  right: 14%;
+  bottom: 1%;
+  height: 16%;
   z-index: 1;
   pointer-events: none;
-  background: radial-gradient(ellipse 65% 50% at 50% 40%, rgb(0 0 0 / 0.5), transparent 72%);
-  filter: blur(20px);
-  opacity: 0.75;
+  background: radial-gradient(ellipse 65% 50% at 50% 40%, rgb(0 0 0 / 0.55), transparent 72%);
+  filter: blur(22px);
+  opacity: 0.8;
 }
 
 .portrait-scene {
@@ -405,8 +437,8 @@ textarea {
 .portrait-glb-slot {
   display: block;
   width: auto;
-  height: 80vh;
-  max-height: 80vh;
+  height: 82vh;
+  max-height: 82vh;
   max-width: none;
   object-fit: contain;
   object-position: center 12%;
@@ -442,13 +474,16 @@ textarea {
   mask-image: none;
 }
 
-/* Statement — primary message, high-left, clear of the face */
+/*
+ * Statement — nested in the portrait slot (moves with the figure).
+ * Anchored at left shoulder / chest fog; never covers eyes/face.
+ */
 .hero-statement {
   position: absolute;
-  z-index: 5;
-  left: var(--page-inset-left);
-  top: clamp(5.5rem, 13vh, 7.25rem);
-  width: min(36vw, 26rem);
+  z-index: 3;
+  left: 8%;
+  top: 60%;
+  width: min(46%, 21rem);
   pointer-events: none;
 }
 
@@ -463,12 +498,12 @@ textarea {
   margin: 0;
   font-family: var(--display);
   font-weight: 600;
-  font-size: clamp(1.1rem, 1.7vw, 1.45rem);
-  color: rgb(243 239 231 / 0.92);
-  letter-spacing: -0.025em;
-  line-height: 1.22;
+  font-size: clamp(1.15rem, 1.85vw, 1.55rem);
+  color: rgb(243 239 231 / 0.94);
+  letter-spacing: -0.028em;
+  line-height: 1.2;
   pointer-events: none;
-  text-shadow: 0 8px 28px rgb(12 17 27 / 0.5);
+  text-shadow: 0 10px 36px rgb(12 17 27 / 0.75);
 }
 
 .hero-greeting-line {
@@ -477,11 +512,11 @@ textarea {
 }
 
 .hero-supporting {
-  margin: 0.75rem 0 0;
-  font-size: clamp(0.72rem, 0.9vw, 0.82rem);
+  margin: 0.7rem 0 0;
+  font-size: clamp(0.7rem, 0.88vw, 0.8rem);
   font-weight: 500;
-  color: rgb(154 163 178 / 0.65);
-  letter-spacing: 0.16em;
+  color: rgb(154 163 178 / 0.7);
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   line-height: 1.4;
   max-width: 20rem;
@@ -1736,37 +1771,64 @@ textarea {
   }
 }
 
-/* Short / mid laptops — keep person as gravity well */
-@media (width <= 1180px) and (width > 800px) {
+/* Short desktop frames — keep statement on torso, clear of eyes */
+@media (width >= 801px) and (height <= 760px) {
+  .hero-type-back {
+    top: 20%;
+  }
+
   .hero-portrait-slot {
-    left: 54%;
-    width: min(58vw, 40rem);
-    height: 80vh;
-    translate: -42% -46%;
+    height: 88vh;
+    translate: -50% -50%;
   }
 
   .portrait-plane img {
-    height: 72vh;
-    max-height: 72vh;
-    transform: scale(1.52);
+    height: 86vh;
+    max-height: 86vh;
   }
 
   .hero-statement {
-    width: min(40vw, 24rem);
-    top: clamp(5.5rem, 16vh, 7.5rem);
+    top: 62%;
+    left: 8%;
+  }
+}
+
+/* Mid desktops — keep shared optical axis */
+@media (width <= 1180px) and (width > 800px) {
+  .hero-portrait-slot {
+    width: min(62vw, 42rem);
+    height: 80vh;
   }
 
-  .hero-greeting {
-    font-size: clamp(1.1rem, 1.7vw, 1.4rem);
+  .portrait-plane img {
+    height: 74vh;
+    max-height: 74vh;
+    transform: scale(1.58);
   }
 
-  .hero-supporting {
-    font-size: clamp(0.7rem, 0.9vw, 0.8rem);
-    max-width: 18rem;
+  .hero-type-back {
+    top: 20%;
+    translate: -74% 0;
+    width: min(88vw, 48rem);
   }
 
   .hero-name--back {
-    font-size: clamp(2.3rem, 3.8vw, 5rem);
+    font-size: clamp(3.2rem, 6vw, 7.2rem);
+  }
+
+  .hero-statement {
+    left: 6%;
+    top: 58%;
+    width: min(50%, 19rem);
+  }
+
+  .hero-greeting {
+    font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+  }
+
+  .hero-supporting {
+    font-size: clamp(0.68rem, 0.85vw, 0.78rem);
+    max-width: 18rem;
   }
 }
 
@@ -1833,50 +1895,71 @@ textarea {
     text-align: left;
   }
 
-  /* Mobile — statement high-left; quiet name; figure keeps scale */
+  /* Mobile — same frame: figure axis, name behind, statement on torso fog */
   .hero--sequence {
-    height: 155svh;
+    height: 165svh;
   }
 
   .hero-type-back {
-    left: var(--page-inset-left);
-    right: var(--page-inset-right);
-    top: clamp(38%, 42vh, 46%);
-    max-width: none;
-    opacity: 0.36;
+    left: 50%;
+    top: 22%;
+    translate: -50% 0;
+    width: min(96vw, 24rem);
   }
 
   .hero-name--back {
-    font-size: clamp(2rem, 9.5vw, 3rem);
-    color: rgb(243 239 231 / 0.34);
-    margin-top: 0;
+    font-size: clamp(2.8rem, 13vw, 4.2rem);
+    max-width: 9ch;
+  }
+
+  .hero-name--far {
+    color: rgb(243 239 231 / 0.3);
+  }
+
+  .hero-name--near {
+    color: rgb(243 239 231 / 0.5);
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      #000 0%,
+      #000 38%,
+      rgb(0 0 0 / 0.3) 55%,
+      transparent 70%
+    );
+    mask-image: linear-gradient(
+      90deg,
+      #000 0%,
+      #000 38%,
+      rgb(0 0 0 / 0.3) 55%,
+      transparent 70%
+    );
   }
 
   .hero-portrait-slot {
     left: 50%;
-    top: 52%;
-    translate: -50% -44%;
-    width: min(110vw, 28rem);
-    height: 74vh;
+    top: 48%;
+    translate: -50% -46%;
+    width: min(112vw, 30rem);
+    height: 76vh;
   }
 
   .portrait-plane img,
   .portrait-glb-slot {
-    height: 68vh;
-    max-height: 68vh;
-    transform: scale(1.55);
+    height: 70vh;
+    max-height: 70vh;
+    transform: scale(1.58);
     transform-origin: center 16%;
   }
 
   .hero-statement {
-    left: var(--page-inset-left);
-    right: var(--page-inset-right);
-    top: clamp(5.75rem, 12vh, 7rem);
-    width: min(88vw, 20rem);
+    left: 6%;
+    right: auto;
+    top: 70%;
+    bottom: auto;
+    width: min(78%, 18rem);
   }
 
   .hero-greeting {
-    font-size: clamp(1.05rem, 4.2vw, 1.2rem);
+    font-size: clamp(1.08rem, 4.4vw, 1.25rem);
   }
 
   .hero-greeting-line {

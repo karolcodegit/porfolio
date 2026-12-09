@@ -14,8 +14,8 @@ type Props = {
 };
 
 /**
- * Editorial identity hero — air and hierarchy, not billboard scale.
- * Hierarchy: Person → Statement → Name → Nav.
+ * One cinematic frame — Person → Statement → Name → Nav.
+ * Statement lives inside the portrait slot so it shares the figure’s axis + motion.
  * PortraitScene = photo now / GLB later.
  */
 export function Hero({ content }: Props) {
@@ -36,7 +36,6 @@ export function Hero({ content }: Props) {
     const section = sectionRef.current;
     const stage = stageRef.current;
     const nameLayer = nameLayerRef.current;
-    const statement = statementRef.current;
     const portrait = portraitWrapRef.current;
     if (!section || !stage || reduced) return;
 
@@ -47,19 +46,17 @@ export function Hero({ content }: Props) {
       const mx = pointerRef.current.x;
       const my = pointerRef.current.y;
 
+      // Figure + nested statement move as one body; name drifts deeper behind
       if (portrait) {
-        portrait.style.transform = `translate3d(${mx * -5}px, calc(${p * -4}vh + ${my * -3}px), 0) scale(${1 - leave * 0.025})`;
+        portrait.style.transform = `translate3d(${mx * -6}px, calc(${p * -3.5}vh + ${my * -3}px), 0) scale(${1 - leave * 0.02})`;
+        portrait.style.opacity = String(1 - leave * 0.35);
       }
       if (nameLayer) {
-        nameLayer.style.transform = `translate3d(calc(${p * -1.2}vw + ${mx * 8}px), calc(${p * -4}vh + ${my * 5}px), 0)`;
-        nameLayer.style.opacity = String(0.34 * (1 - leave * 0.7));
+        nameLayer.style.transform = `translate3d(calc(${p * -1.8}vw + ${mx * 11}px), calc(${p * -5.5}vh + ${my * 6}px), 0)`;
+        nameLayer.style.opacity = String(1 - leave * 0.55);
       }
-      if (statement) {
-        statement.style.transform = `translate3d(${mx * -2}px, calc(${p * -1.2}vh + ${my * -2}px), 0)`;
-        statement.style.opacity = String(1 - leave * 0.95);
-      }
-      stage.style.filter = `blur(${leave * 3}px)`;
-      stage.style.opacity = String(1 - leave * 0.45);
+      stage.style.filter = `blur(${leave * 2.5}px)`;
+      stage.style.opacity = String(1 - leave * 0.4);
     };
 
     const st = ScrollTrigger.create({
@@ -92,19 +89,18 @@ export function Hero({ content }: Props) {
       window.removeEventListener("pointermove", onPointer);
       stage.style.filter = "";
       stage.style.opacity = "";
-      if (portrait) portrait.style.transform = "";
+      if (portrait) {
+        portrait.style.transform = "";
+        portrait.style.opacity = "";
+      }
       if (nameLayer) {
         nameLayer.style.transform = "";
         nameLayer.style.opacity = "";
       }
-      if (statement) {
-        statement.style.transform = "";
-        statement.style.opacity = "";
-      }
     };
   }, [reduced, content.locale]);
 
-  // Reveal: Person (PortraitScene) → Statement → Name (quiet)
+  // Reveal: Person → Statement (on the body) → Name depth
   useEffect(() => {
     if (reduced) return;
     const nameLayer = nameLayerRef.current;
@@ -112,14 +108,13 @@ export function Hero({ content }: Props) {
     const supporting = supportingRef.current;
     if (!nameLayer || !headline || !supporting) return;
 
-    gsap.set(nameLayer, { opacity: 0, y: 4 });
-    gsap.set([headline, supporting], { opacity: 0, y: 8, filter: "blur(3px)" });
+    gsap.set(nameLayer, { opacity: 0 });
+    gsap.set([headline, supporting], { opacity: 0, y: 14, filter: "blur(4px)" });
 
     const tl = gsap.timeline({ defaults: { ease: "power2.out" } });
-    // Person emerges in PortraitScene; then Statement → Name
-    tl.to(headline, { opacity: 1, y: 0, filter: "blur(0px)", duration: 1 }, 1.35)
-      .to(supporting, { opacity: 0.65, y: 0, filter: "blur(0px)", duration: 0.8 }, 1.65)
-      .to(nameLayer, { opacity: 0.34, y: 0, duration: 1.15 }, 1.95);
+    tl.to(nameLayer, { opacity: 1, duration: 1.35 }, 0.8)
+      .to(headline, { opacity: 1, y: 0, filter: "blur(0px)", duration: 1 }, 1.5)
+      .to(supporting, { opacity: 0.72, y: 0, filter: "blur(0px)", duration: 0.85 }, 1.8);
 
     return () => {
       tl.kill();
@@ -133,42 +128,41 @@ export function Hero({ content }: Props) {
       ref={sectionRef}
     >
       <div className="hero-stage" ref={stageRef}>
-        {/* Name — quiet support behind the figure */}
+        {/* Name depth — behind the figure */}
         <div className="hero-type-back" ref={nameLayerRef} aria-hidden="true">
-          <p className="hero-name hero-name--back">{t.name}</p>
+          <p className="hero-name hero-name--back hero-name--far">{t.name}</p>
+          <p className="hero-name hero-name--back hero-name--near">{t.name}</p>
         </div>
 
-        {/* Person */}
+        {/* Person + statement = one body on the optical axis */}
         <div className="hero-portrait-slot" ref={portraitWrapRef}>
           <PortraitScene
             alt={t.portraitAlt}
             progressRef={progressRef}
             reducedOverride={reduced || undefined}
           />
+          <div
+            className={`hero-statement${reduced ? " is-static" : ""}`}
+            ref={statementRef}
+          >
+            <h1
+              className="hero-greeting"
+              ref={reduced ? undefined : headlineRef}
+            >
+              <span className="hero-greeting-line">{headlineLine1}</span>
+              {headlineLine2 ? (
+                <span className="hero-greeting-line">{headlineLine2}</span>
+              ) : null}
+            </h1>
+            <p
+              className={`hero-supporting${reduced ? " is-static" : ""}`}
+              ref={reduced ? undefined : supportingRef}
+            >
+              {t.supporting}
+            </p>
+          </div>
           <span className="hero-figure-haze" aria-hidden="true" />
           <span className="hero-contact-shadow" aria-hidden="true" />
-        </div>
-
-        {/* Statement — primary message, clear of the face */}
-        <div
-          className={`hero-statement${reduced ? " is-static" : ""}`}
-          ref={statementRef}
-        >
-          <h1
-            className="hero-greeting"
-            ref={reduced ? undefined : headlineRef}
-          >
-            <span className="hero-greeting-line">{headlineLine1}</span>
-            {headlineLine2 ? (
-              <span className="hero-greeting-line">{headlineLine2}</span>
-            ) : null}
-          </h1>
-          <p
-            className={`hero-supporting${reduced ? " is-static" : ""}`}
-            ref={reduced ? undefined : supportingRef}
-          >
-            {t.supporting}
-          </p>
         </div>
       </div>
     </section>
