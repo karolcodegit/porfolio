@@ -298,10 +298,10 @@ textarea {
 }
 
 .hero-name--back {
-  margin: 0;
+  margin-top: 7vh;
   font-family: var(--display);
   font-weight: 800;
-  font-size: clamp(4.8rem, 13vw, 11.5rem);
+  font-size: clamp(4.8rem, 8vw, 11.5rem);
   letter-spacing: -0.055em;
   line-height: 0.84;
   text-transform: uppercase;
@@ -514,13 +514,15 @@ textarea {
   display: none; /* only surname crosses the torso — less noise */
 }
 
-/* Priority 3+4 — quiet signature in the lower third */
+/* Priority 3+4 — signature in the lower third, left grid (page inset) */
 .hero-signature {
   position: absolute;
   z-index: 6;
   left: var(--page-inset-left);
-  bottom: clamp(3.25rem, 8vh, 5.5rem);
-  width: min(38vw, 26rem);
+  bottom: clamp(4.75rem, 11vh, 7rem);
+  /* Stay in the left rail — clear of the portrait */
+  width: min(36vw, 28rem);
+  max-width: calc(100% - min(54vw, 48rem) - 2rem);
   pointer-events: none;
 }
 
@@ -535,10 +537,11 @@ textarea {
   margin: 0;
   font-family: var(--display);
   font-weight: 600;
-  font-size: clamp(0.95rem, 1.45vw, 1.28rem);
-  color: rgb(243 239 231 / 0.88);
+  /* ~+25% vs previous quiet size */
+  font-size: clamp(1.15rem, 1.85vw, 1.6rem);
+  color: rgb(243 239 231 / 0.9);
   letter-spacing: -0.025em;
-  line-height: 1.2;
+  line-height: 1.22;
   pointer-events: none;
   text-shadow: 0 8px 28px rgb(12 17 27 / 0.65);
 }
@@ -549,14 +552,14 @@ textarea {
 }
 
 .hero-supporting {
-  margin: 0.55rem 0 0;
-  font-size: clamp(0.72rem, 0.95vw, 0.84rem);
+  margin: 0.65rem 0 0;
+  font-size: clamp(0.88rem, 1.15vw, 1.05rem);
   font-weight: 500;
-  color: rgb(154 163 178 / 0.78);
+  color: rgb(154 163 178 / 0.8);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   line-height: 1.4;
-  max-width: 22rem;
+  max-width: 24rem;
   pointer-events: none;
 }
 
@@ -577,14 +580,16 @@ textarea {
   display: block;
 }
 
+/* Scroll cue — bottom-right so it never overlaps the left signature */
 .scroll-cue {
   position: absolute;
   z-index: 7;
-  left: var(--page-inset-left);
+  left: auto;
+  right: var(--page-inset-right);
   bottom: 1.75rem;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: flex-end;
   gap: 0.75rem;
   font-size: 0.68rem;
   font-weight: 600;
@@ -599,6 +604,7 @@ textarea {
   height: 2.5rem;
   background: linear-gradient(to bottom, var(--accent), transparent);
   display: block;
+  margin-inline-end: 0.55rem;
 }
 
 @keyframes cue-pulse {
@@ -1844,24 +1850,21 @@ textarea {
   }
 }
 
-/* Short / mid laptops — name dominant, signature quiet in lower third */
+/* Short / mid laptops — signature left rail, clear of portrait */
 @media (width <= 1180px) and (width > 800px) {
-  .hero-name--back {
-    font-size: clamp(4rem, 11vw, 8rem);
-  }
-
   .hero-signature {
-    width: min(42vw, 22rem);
-    bottom: clamp(2.75rem, 7vh, 4.5rem);
+    width: min(40vw, 24rem);
+    max-width: calc(100% - min(58vw, 42rem) - 1.5rem);
+    bottom: clamp(4rem, 10vh, 6rem);
   }
 
   .hero-greeting {
-    font-size: clamp(0.88rem, 1.35vw, 1.12rem);
+    font-size: clamp(1.05rem, 1.7vw, 1.35rem);
   }
 
   .hero-supporting {
-    font-size: 0.7rem;
-    max-width: 16rem;
+    font-size: clamp(0.8rem, 1.05vw, 0.92rem);
+    max-width: 18rem;
   }
 
   .hero-portrait-slot {
@@ -1992,13 +1995,14 @@ textarea {
 
   .hero-signature {
     left: var(--page-inset-left);
-    right: var(--page-inset-right);
-    bottom: clamp(2.75rem, 7vh, 4rem);
-    width: auto;
+    right: auto;
+    bottom: clamp(4.25rem, 10vh, 5.5rem);
+    width: min(72vw, 18rem);
+    max-width: none;
   }
 
   .hero-greeting {
-    font-size: clamp(0.82rem, 3.4vw, 0.98rem);
+    font-size: clamp(1.05rem, 4.2vw, 1.2rem);
   }
 
   .hero-greeting-line {
@@ -2006,8 +2010,8 @@ textarea {
   }
 
   .hero-supporting {
-    margin-top: 0.4rem;
-    font-size: 0.68rem;
+    margin-top: 0.5rem;
+    font-size: clamp(0.78rem, 3vw, 0.88rem);
     letter-spacing: 0.1em;
   }
 
@@ -2017,7 +2021,8 @@ textarea {
   }
 
   .scroll-cue {
-    left: var(--page-inset-left);
+    left: auto;
+    right: var(--page-inset-right);
     bottom: 1.1rem;
   }
 
