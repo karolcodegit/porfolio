@@ -452,22 +452,22 @@ textarea {
     drop-shadow(0 32px 70px rgb(0 0 0 / 0.58))
     drop-shadow(-14px 0 32px rgb(125 180 220 / 0.24))
     drop-shadow(16px 0 36px rgb(212 165 116 / 0.18));
-  /* Fade hoodie into fog — applied on the img so scaled overflow still softens */
+  /* Fade hoodie hem into fog — softens the torso crop into atmosphere */
   -webkit-mask-image: linear-gradient(
     to bottom,
     #000 0%,
-    #000 58%,
-    rgb(0 0 0 / 0.7) 74%,
-    rgb(0 0 0 / 0.2) 88%,
-    transparent 97%
+    #000 52%,
+    rgb(0 0 0 / 0.85) 68%,
+    rgb(0 0 0 / 0.35) 82%,
+    transparent 94%
   );
   mask-image: linear-gradient(
     to bottom,
     #000 0%,
-    #000 58%,
-    rgb(0 0 0 / 0.7) 74%,
-    rgb(0 0 0 / 0.2) 88%,
-    transparent 97%
+    #000 52%,
+    rgb(0 0 0 / 0.85) 68%,
+    rgb(0 0 0 / 0.35) 82%,
+    transparent 94%
   );
 }
 
