@@ -18,9 +18,11 @@ type Props = {
 };
 
 /**
- * Portrait slot — modular hero face / figure.
- * Photo cutout by default (`SCENE.useGlb: false`).
- * Future R3F head: drop `/public/models/karol-head.glb`, set useGlb + glbReady.
+ * Single hero figure container — photo cutout today, GLB later.
+ * Layout contract (do not change without updating `.hero-portrait-slot` CSS):
+ *   - fills the portrait slot; face/center ~30% from top of the figure box
+ *   - height driven by slot vh (not intrinsic image size)
+ * Swap: drop `/public/models/karol-head.glb`, set `SCENE.useGlb` + `glbReady`.
  */
 export function PortraitScene({ alt, progressRef, reducedOverride }: Props) {
   const reducedHook = useReducedMotion();

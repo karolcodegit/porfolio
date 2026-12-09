@@ -22,7 +22,7 @@ export const en: Content = {
   hero: {
     name: "Karol Znojkiewicz",
     headline: "I build things\nthat make a difference.",
-    supporting: "Systems. Automation. Technology.",
+    supporting: "Systems. Automation. AI.",
     scroll: "Scroll",
     scrollAria: "Scroll to continue",
     portraitAlt: "Portrait of Karol Znojkiewicz",

@@ -22,7 +22,7 @@ export const pl: Content = {
   hero: {
     name: "Karol Znojkiewicz",
     headline: "Buduję rzeczy,\nktóre robią różnicę.",
-    supporting: "Systemy. Automatyzacja. Technologia.",
+    supporting: "Systemy. Automatyzacja. AI.",
     scroll: "Dalej",
     scrollAria: "Przewiń dalej",
     portraitAlt: "Portret Karola Znojkiewicza",

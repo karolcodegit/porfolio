@@ -14,20 +14,18 @@ type Props = {
 };
 
 /**
- * One cinematic composition: oversized figure + type layers that
- * sit behind and in front of the silhouette (Vision Pro / SOTY energy).
- * PortraitScene keeps the modular GLB swap (`/models/karol-head.glb`).
+ * Cinematic poster hero — hierarchy: Name → Figure → Signature → Details.
+ * PortraitScene is the single figure container (photo or future GLB).
  */
 export function Hero({ content }: Props) {
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
-  const backRef = useRef<HTMLDivElement>(null);
+  const nameLayerRef = useRef<HTMLDivElement>(null);
   const frontRef = useRef<HTMLDivElement>(null);
-  const identityRef = useRef<HTMLDivElement>(null);
+  const signatureRef = useRef<HTMLDivElement>(null);
   const portraitWrapRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef(0);
   const pointerRef = useRef({ x: 0, y: 0 });
-  const nameRef = useRef<HTMLParagraphElement>(null);
   const headlineRef = useRef<HTMLHeadingElement>(null);
   const supportingRef = useRef<HTMLParagraphElement>(null);
   const cueRef = useRef<HTMLAnchorElement>(null);
@@ -38,9 +36,9 @@ export function Hero({ content }: Props) {
   useEffect(() => {
     const section = sectionRef.current;
     const stage = stageRef.current;
-    const back = backRef.current;
+    const nameLayer = nameLayerRef.current;
     const front = frontRef.current;
-    const identity = identityRef.current;
+    const signature = signatureRef.current;
     const portrait = portraitWrapRef.current;
     if (!section || !stage || reduced) return;
 
@@ -51,24 +49,24 @@ export function Hero({ content }: Props) {
       const mx = pointerRef.current.x;
       const my = pointerRef.current.y;
 
+      // Figure drifts opposite type — slight float
       if (portrait) {
-        portrait.style.transform = `translate3d(${mx * -10}px, calc(${p * -5}vh + ${my * -6}px), 0) scale(${1 - leave * 0.035})`;
+        portrait.style.transform = `translate3d(${mx * -8}px, calc(${p * -4.5}vh + ${my * -5}px), 0) scale(${1 - leave * 0.03})`;
       }
-      if (back) {
-        back.style.transform = `translate3d(calc(${p * -2.4}vw + ${mx * 18}px), calc(${p * -9}vh + ${my * 10}px), 0)`;
-        back.style.opacity = String(1 - leave * 0.82);
-        back.style.filter = `blur(${2.5 + leave * 6}px)`;
+      if (nameLayer) {
+        nameLayer.style.transform = `translate3d(calc(${p * -1.8}vw + ${mx * 14}px), calc(${p * -7}vh + ${my * 8}px), 0)`;
+        nameLayer.style.opacity = String(1 - leave * 0.78);
       }
       if (front) {
-        front.style.transform = `translate3d(calc(${p * 1.6}vw + ${mx * -14}px), calc(${p * -3.5}vh + ${my * -8}px), 0)`;
-        front.style.opacity = String(0.55 - leave * 0.5);
+        front.style.transform = `translate3d(calc(${p * 1.2}vw + ${mx * -10}px), calc(${p * -2.8}vh + ${my * -6}px), 0)`;
+        front.style.opacity = String(0.55 - leave * 0.4);
       }
-      if (identity) {
-        identity.style.transform = `translate3d(${mx * -6}px, calc(${p * -2.5}vh + ${my * -4}px), 0)`;
-        identity.style.opacity = String(1 - leave * 0.92);
+      if (signature) {
+        signature.style.transform = `translate3d(${mx * -4}px, calc(${p * -1.8}vh + ${my * -3}px), 0)`;
+        signature.style.opacity = String(1 - leave * 0.95);
       }
-      stage.style.filter = `blur(${leave * 5}px)`;
-      stage.style.opacity = String(1 - leave * 0.55);
+      stage.style.filter = `blur(${leave * 4}px)`;
+      stage.style.opacity = String(1 - leave * 0.5);
     };
 
     const st = ScrollTrigger.create({
@@ -102,49 +100,48 @@ export function Hero({ content }: Props) {
       stage.style.filter = "";
       stage.style.opacity = "";
       if (portrait) portrait.style.transform = "";
-      if (back) {
-        back.style.transform = "";
-        back.style.opacity = "";
-        back.style.filter = "";
+      if (nameLayer) {
+        nameLayer.style.transform = "";
+        nameLayer.style.opacity = "";
       }
       if (front) {
         front.style.transform = "";
         front.style.opacity = "";
       }
-      if (identity) {
-        identity.style.transform = "";
-        identity.style.opacity = "";
+      if (signature) {
+        signature.style.transform = "";
+        signature.style.opacity = "";
       }
     };
   }, [reduced, content.locale]);
 
+  // Staged reveal: 1) name  2) figure (PortraitScene)  3) signature
   useEffect(() => {
     if (reduced) return;
-    const name = nameRef.current;
+    const nameLayer = nameLayerRef.current;
+    const front = frontRef.current;
     const headline = headlineRef.current;
     const supporting = supportingRef.current;
     const cue = cueRef.current;
-    const back = backRef.current;
-    const front = frontRef.current;
-    if (!name || !headline || !supporting) return;
+    if (!nameLayer || !headline || !supporting) return;
 
-    const nodes = [name, headline, supporting, cue].filter(Boolean) as HTMLElement[];
-    gsap.set(nodes, { opacity: 0, y: 16, filter: "blur(8px)" });
-    if (back) gsap.set(back, { opacity: 0, filter: "blur(18px)" });
+    gsap.set(nameLayer, { opacity: 0, filter: "blur(10px)", y: 12 });
+    gsap.set([headline, supporting], { opacity: 0, y: 10, filter: "blur(6px)" });
     if (front) gsap.set(front, { opacity: 0 });
+    if (cue) gsap.set(cue, { opacity: 0, y: 8, filter: "blur(6px)" });
 
     const tl = gsap.timeline({ defaults: { ease: "power2.out" } });
-    if (back) {
-      tl.to(back, { opacity: 1, filter: "blur(2.5px)", duration: 1.6 }, 0.35);
-    }
-    tl.to(name, { opacity: 0.78, y: 0, filter: "blur(0px)", duration: 1.05 }, 0.85)
-      .to(headline, { opacity: 1, y: 0, filter: "blur(0px)", duration: 1.15 }, 1.05)
-      .to(supporting, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.95 }, 1.45);
+    // 1 — name (poster title)
+    tl.to(nameLayer, { opacity: 1, filter: "blur(0.4px)", y: 0, duration: 1.35 }, 0.25);
+    // 2 — figure emerges via PortraitScene (~0.4–2.8s); soft outline follows
     if (front) {
-      tl.to(front, { opacity: 0.55, duration: 1.2 }, 1.55);
+      tl.to(front, { opacity: 0.55, duration: 1.1 }, 1.55);
     }
+    // 3 — signature after name + figure have landed
+    tl.to(headline, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.95 }, 2.45)
+      .to(supporting, { opacity: 0.78, y: 0, filter: "blur(0px)", duration: 0.85 }, 2.7);
     if (cue) {
-      tl.to(cue, { opacity: 0.65, y: 0, filter: "blur(0px)", duration: 0.85 }, 1.9);
+      tl.to(cue, { opacity: 0.55, y: 0, filter: "blur(0px)", duration: 0.75 }, 3.0);
     }
 
     return () => {
@@ -159,10 +156,12 @@ export function Hero({ content }: Props) {
       ref={sectionRef}
     >
       <div className="hero-stage" ref={stageRef}>
-        <div className="hero-type-back" ref={backRef} aria-hidden="true">
+        {/* Priority 1 — giant name (poster title), figure overlaps this layer */}
+        <div className="hero-type-back" ref={nameLayerRef} aria-hidden="true">
           <p className="hero-name hero-name--back">{t.name}</p>
         </div>
 
+        {/* Priority 2 — single figure container (photo today, GLB later) */}
         <div className="hero-portrait-slot" ref={portraitWrapRef}>
           <PortraitScene
             alt={t.portraitAlt}
@@ -170,18 +169,23 @@ export function Hero({ content }: Props) {
             reducedOverride={reduced || undefined}
           />
           <span className="hero-rim" aria-hidden="true" />
+          <span className="hero-figure-haze" aria-hidden="true" />
+          <span className="hero-contact-shadow" aria-hidden="true" />
         </div>
 
-        <div
-          className={`hero-identity${reduced ? " is-static" : ""}`}
-          ref={identityRef}
-        >
-          <p
-            className="hero-name hero-name--front"
-            ref={reduced ? undefined : nameRef}
-          >
-            {t.name}
+        {/* Soft outline name fragment across shoulders — connects type ↔ figure */}
+        <div className="hero-type-front" ref={frontRef} aria-hidden="true">
+          <p className="hero-outline">
+            <span>{t.name.split(" ")[0]}</span>
+            <span>{t.name.split(" ").slice(1).join(" ")}</span>
           </p>
+        </div>
+
+        {/* Priority 3+4 — quiet signature in the lower third */}
+        <div
+          className={`hero-signature${reduced ? " is-static" : ""}`}
+          ref={signatureRef}
+        >
           <h1
             className="hero-greeting"
             ref={reduced ? undefined : headlineRef}
@@ -196,13 +200,6 @@ export function Hero({ content }: Props) {
             ref={reduced ? undefined : supportingRef}
           >
             {t.supporting}
-          </p>
-        </div>
-
-        <div className="hero-type-front" ref={frontRef} aria-hidden="true">
-          <p className="hero-outline">
-            <span>{headlineLine1}</span>
-            {headlineLine2 ? <span>{headlineLine2}</span> : null}
           </p>
         </div>
 
