@@ -14,8 +14,8 @@ type Props = {
 };
 
 /**
- * Cinematic poster refine — Person → Statement → KAROL → ZNOJKIEWICZ.
- * Portrait bridges given name (above) and family name (below).
+ * Asymmetric poster — Person (right) → Statement (left) → KAROL → ZNOJKIEWICZ.
+ * Diagonal bridge: KAROL up-left → figure → ZNOJKIEWICZ down-right.
  */
 export function Hero({ content }: Props) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -39,6 +39,7 @@ export function Hero({ content }: Props) {
     const stage = stageRef.current;
     const given = givenRef.current;
     const family = familyRef.current;
+    const statement = statementRef.current;
     const portrait = portraitWrapRef.current;
     if (!section || !stage || reduced) return;
 
@@ -50,17 +51,20 @@ export function Hero({ content }: Props) {
       const my = pointerRef.current.y;
 
       if (portrait) {
-        portrait.style.transform = `translate3d(${mx * -6}px, calc(${p * -3.5}vh + ${my * -3}px), 0) scale(${1 - leave * 0.02})`;
+        portrait.style.transform = `translate3d(${mx * -5}px, calc(${p * -3.5}vh + ${my * -3}px), 0) scale(${1 - leave * 0.02})`;
         portrait.style.opacity = String(1 - leave * 0.35);
       }
-      // Given drifts slower (nearer head); family deeper behind shoulders
       if (given) {
-        given.style.transform = `translate3d(calc(-50% + ${mx * 8}px + ${p * -1.2}vw), ${my * 4}px, 0)`;
+        given.style.transform = `translate3d(calc(${mx * 7}px + ${p * -1.1}vw), ${my * 3}px, 0)`;
         given.style.opacity = String(0.55 * (1 - leave * 0.6));
       }
       if (family) {
-        family.style.transform = `translate3d(calc(-50% + ${mx * 12}px + ${p * -2}vw), ${my * 6}px, 0)`;
-        family.style.opacity = String(0.38 * (1 - leave * 0.65));
+        family.style.transform = `translate3d(calc(${mx * 10}px + ${p * -1.8}vw), ${my * 5}px, 0)`;
+        family.style.opacity = String(0.36 * (1 - leave * 0.65));
+      }
+      if (statement) {
+        statement.style.transform = `translate3d(${mx * -2}px, calc(${p * -1.4}vh + ${my * -2}px), 0)`;
+        statement.style.opacity = String(1 - leave * 0.9);
       }
       stage.style.filter = `blur(${leave * 2.5}px)`;
       stage.style.opacity = String(1 - leave * 0.4);
@@ -108,6 +112,10 @@ export function Hero({ content }: Props) {
         family.style.transform = "";
         family.style.opacity = "";
       }
+      if (statement) {
+        statement.style.transform = "";
+        statement.style.opacity = "";
+      }
     };
   }, [reduced, content.locale]);
 
@@ -121,13 +129,13 @@ export function Hero({ content }: Props) {
     if (!given || !family || !headline || !supporting) return;
 
     gsap.set([given, family], { opacity: 0 });
-    gsap.set([headline, supporting], { opacity: 0, y: 16, filter: "blur(4px)" });
+    gsap.set([headline, supporting], { opacity: 0, y: 18, filter: "blur(4px)" });
 
     const tl = gsap.timeline({ defaults: { ease: "power2.out" } });
-    tl.to(headline, { opacity: 1, y: 0, filter: "blur(0px)", duration: 1 }, 1.4)
-      .to(supporting, { opacity: 0.75, y: 0, filter: "blur(0px)", duration: 0.85 }, 1.7)
-      .to(given, { opacity: 0.55, duration: 1.15 }, 1.95)
-      .to(family, { opacity: 0.38, duration: 1.2 }, 2.2);
+    tl.to(headline, { opacity: 1, y: 0, filter: "blur(0px)", duration: 1 }, 1.35)
+      .to(supporting, { opacity: 0.78, y: 0, filter: "blur(0px)", duration: 0.85 }, 1.65)
+      .to(given, { opacity: 0.55, duration: 1.15 }, 1.9)
+      .to(family, { opacity: 0.36, duration: 1.2 }, 2.15);
 
     return () => {
       tl.kill();
@@ -141,7 +149,7 @@ export function Hero({ content }: Props) {
       ref={sectionRef}
     >
       <div className="hero-stage" ref={stageRef}>
-        {/* Split name — portrait bridges KAROL (above) → figure → ZNOJKIEWICZ (below) */}
+        {/* Diagonal name bridge — KAROL up-left, ZNOJKIEWICZ down-right */}
         <div className="hero-name-layer" aria-hidden="true">
           <p className="hero-name hero-name--given" ref={givenRef}>
             {givenName}
@@ -151,35 +159,37 @@ export function Hero({ content }: Props) {
           </p>
         </div>
 
-        {/* Person + statement share the optical axis */}
+        {/* Person — right of center */}
         <div className="hero-portrait-slot" ref={portraitWrapRef}>
           <PortraitScene
             alt={t.portraitAlt}
             progressRef={progressRef}
             reducedOverride={reduced || undefined}
           />
-          <div
-            className={`hero-statement${reduced ? " is-static" : ""}`}
-            ref={statementRef}
-          >
-            <h1
-              className="hero-greeting"
-              ref={reduced ? undefined : headlineRef}
-            >
-              <span className="hero-greeting-line">{headlineLine1}</span>
-              {headlineLine2 ? (
-                <span className="hero-greeting-line">{headlineLine2}</span>
-              ) : null}
-            </h1>
-            <p
-              className={`hero-supporting${reduced ? " is-static" : ""}`}
-              ref={reduced ? undefined : supportingRef}
-            >
-              {t.supporting}
-            </p>
-          </div>
           <span className="hero-figure-haze" aria-hidden="true" />
           <span className="hero-contact-shadow" aria-hidden="true" />
+        </div>
+
+        {/* Statement — left typography column, clear of the face */}
+        <div
+          className={`hero-statement${reduced ? " is-static" : ""}`}
+          ref={statementRef}
+        >
+          <h1
+            className="hero-greeting"
+            ref={reduced ? undefined : headlineRef}
+          >
+            <span className="hero-greeting-line">{headlineLine1}</span>
+            {headlineLine2 ? (
+              <span className="hero-greeting-line">{headlineLine2}</span>
+            ) : null}
+          </h1>
+          <p
+            className={`hero-supporting${reduced ? " is-static" : ""}`}
+            ref={reduced ? undefined : supportingRef}
+          >
+            {t.supporting}
+          </p>
         </div>
       </div>
     </section>

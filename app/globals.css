@@ -281,12 +281,12 @@ textarea {
 }
 
 .hero--reduced .hero-name--family {
-  opacity: 0.38;
+  opacity: 0.36;
 }
 
 /*
- * Split name (z1) — KAROL above / behind head, ZNOJKIEWICZ below / behind shoulders.
- * Portrait is the visual bridge between the two.
+ * Split name (z1) — diagonal through the figure:
+ * KAROL up-left of the head, ZNOJKIEWICZ down-right behind shoulders.
  */
 .hero-name-layer {
   position: absolute;
@@ -298,47 +298,48 @@ textarea {
 .hero-name--given,
 .hero-name--family {
   position: absolute;
-  left: 50%;
   margin: 0;
   font-family: var(--display);
   font-weight: 750;
   text-transform: uppercase;
   white-space: nowrap;
-  text-align: center;
   pointer-events: none;
 }
 
 .hero-name--given {
-  top: 11%;
-  transform: translateX(-50%);
-  font-size: clamp(3.8rem, 7.2vw, 9.2rem);
+  left: var(--page-inset-left);
+  top: 12%;
+  font-size: clamp(3.6rem, 6.8vw, 8.6rem);
   letter-spacing: -0.055em;
   line-height: 0.85;
+  text-align: left;
   color: rgb(243 239 231 / 0.5);
   text-shadow: 0 12px 40px rgb(12 17 27 / 0.35);
 }
 
 .hero-name--family {
-  top: 78%;
-  transform: translateX(-50%);
-  font-size: clamp(2.6rem, 5vw, 6.2rem);
+  left: auto;
+  right: clamp(1.5rem, 6vw, 5rem);
+  top: 80%;
+  font-size: clamp(2.4rem, 4.6vw, 5.8rem);
   letter-spacing: -0.04em;
   line-height: 0.9;
+  text-align: right;
   color: rgb(243 239 231 / 0.34);
   filter: blur(0.55px);
 }
 
 /*
- * Person (z3) — optical center of the frame (~50% × 48%).
+ * Person (z3) — slightly right of center; left side reserved for type.
  * Same slot for future GLB `/models/karol-head.glb`.
  */
 .hero-portrait-slot {
   position: absolute;
   z-index: 3;
-  left: 50%;
+  left: 64%;
   top: 50%;
-  translate: -50% -48%;
-  width: min(58vw, 46rem);
+  translate: -38% -48%;
+  width: min(54vw, 42rem);
   height: 82vh;
   pointer-events: none;
   display: grid;
@@ -461,16 +462,18 @@ textarea {
 }
 
 /*
- * Statement — nested in the portrait slot; ~1.9× prior size.
- * Second after the person; locked to shoulder / figure axis; clear of eyes.
+ * Statement — left typography column (~1.9× prior bridge size).
+ * Lives in space freed by shifting the figure right; never on the face.
  */
 .hero-statement {
   position: absolute;
-  z-index: 3;
-  left: 2%;
-  top: 62%;
-  width: min(58%, 28rem);
+  z-index: 5;
+  left: var(--page-inset-left);
+  top: 38%;
+  width: min(40vw, 34rem);
+  max-width: calc(46% - 3rem);
   pointer-events: none;
+  overflow: visible;
 }
 
 .hero-statement.is-static .hero-greeting,
@@ -484,28 +487,29 @@ textarea {
   margin: 0;
   font-family: var(--display);
   font-weight: 600;
-  font-size: clamp(2.1rem, 3.5vw, 2.95rem);
+  font-size: clamp(3.9rem, 6.8vw, 5.9rem);
   color: rgb(243 239 231 / 0.96);
-  letter-spacing: -0.032em;
-  line-height: 1.12;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
   pointer-events: none;
-  text-shadow: 0 12px 40px rgb(12 17 27 / 0.8);
+  text-shadow: 0 14px 44px rgb(12 17 27 / 0.82);
 }
 
 .hero-greeting-line {
   display: block;
-  white-space: nowrap;
+  white-space: normal;
+  max-width: 100%;
 }
 
 .hero-supporting {
-  margin: 0.85rem 0 0;
-  font-size: clamp(1.05rem, 1.45vw, 1.35rem);
+  margin: 1rem 0 0;
+  font-size: clamp(1.7rem, 2.6vw, 2.4rem);
   font-weight: 500;
-  color: rgb(154 163 178 / 0.72);
+  color: rgb(154 163 178 / 0.74);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  line-height: 1.35;
-  max-width: 28rem;
+  line-height: 1.3;
+  max-width: 32rem;
   pointer-events: none;
 }
 
@@ -1757,21 +1761,22 @@ textarea {
   }
 }
 
-/* Short desktop frames — keep statement on torso, clear of eyes + KAROL */
+/* Short desktop frames — keep left type clear of the right-shifted figure */
 @media (width >= 801px) and (height <= 760px) {
   .hero-name--given {
-    top: 8%;
-    font-size: clamp(3.2rem, 6.4vw, 7.5rem);
+    top: 9%;
+    font-size: clamp(3rem, 6vw, 7rem);
   }
 
   .hero-name--family {
-    top: 80%;
-    font-size: clamp(2.2rem, 4.4vw, 5.2rem);
+    top: 78%;
+    font-size: clamp(2.1rem, 4.2vw, 5rem);
   }
 
   .hero-portrait-slot {
+    left: 66%;
     height: 88vh;
-    translate: -50% -50%;
+    translate: -36% -50%;
   }
 
   .portrait-plane img {
@@ -1779,18 +1784,32 @@ textarea {
     max-height: 86vh;
   }
 
+  .hero-name--family {
+    top: 82%;
+  }
+
   .hero-statement {
-    top: 60%;
-    left: 2%;
-    width: min(58%, 26rem);
+    top: 36%;
+    width: min(34vw, 30rem);
+    max-width: calc(42% - 2rem);
+  }
+
+  .hero-greeting {
+    font-size: clamp(3.5rem, 6vw, 5.4rem);
+  }
+
+  .hero-supporting {
+    font-size: clamp(1.55rem, 2.3vw, 2.15rem);
   }
 }
 
-/* Mid desktops — keep shared optical axis */
+/* Mid desktops — asymmetric axis */
 @media (width <= 1180px) and (width > 800px) {
   .hero-portrait-slot {
-    width: min(62vw, 42rem);
+    left: 66%;
+    width: min(56vw, 38rem);
     height: 80vh;
+    translate: -36% -48%;
   }
 
   .portrait-plane img {
@@ -1800,27 +1819,27 @@ textarea {
   }
 
   .hero-name--given {
-    top: 10%;
-    font-size: clamp(3.4rem, 6.8vw, 7.8rem);
+    top: 11%;
+    font-size: clamp(3.2rem, 6.2vw, 7rem);
   }
 
   .hero-name--family {
-    top: 79%;
-    font-size: clamp(2.3rem, 4.6vw, 5.4rem);
+    top: 77%;
+    font-size: clamp(2.1rem, 4.2vw, 5rem);
   }
 
   .hero-statement {
-    left: 2%;
-    top: 60%;
-    width: min(60%, 26rem);
+    top: 40%;
+    width: min(40vw, 28rem);
+    max-width: calc(48% - 1.5rem);
   }
 
   .hero-greeting {
-    font-size: clamp(1.9rem, 3.2vw, 2.55rem);
+    font-size: clamp(3rem, 5.4vw, 4.4rem);
   }
 
   .hero-supporting {
-    font-size: clamp(0.95rem, 1.3vw, 1.2rem);
+    font-size: clamp(1.35rem, 2vw, 1.85rem);
     max-width: 24rem;
   }
 }
@@ -1888,56 +1907,60 @@ textarea {
     text-align: left;
   }
 
-  /* Mobile — KAROL above head, statement on chest, family behind shoulders */
+  /* Mobile — figure right-biased; type left; statement below face */
   .hero--sequence {
     height: 165svh;
   }
 
   .hero-name--given {
-    top: 14%;
-    font-size: clamp(3rem, 14vw, 4.4rem);
+    left: var(--page-inset-left);
+    top: 12%;
+    font-size: clamp(2.6rem, 12vw, 3.6rem);
   }
 
   .hero-name--family {
-    top: 78%;
-    font-size: clamp(1.85rem, 9vw, 2.8rem);
+    left: auto;
+    right: var(--page-inset-right);
+    top: 86%;
+    font-size: clamp(1.55rem, 7.2vw, 2.2rem);
   }
 
   .hero-portrait-slot {
-    left: 50%;
-    top: 48%;
-    translate: -50% -46%;
-    width: min(112vw, 30rem);
-    height: 76vh;
+    left: 58%;
+    top: 46%;
+    translate: -42% -46%;
+    width: min(108vw, 28rem);
+    height: 72vh;
   }
 
   .portrait-plane img,
   .portrait-glb-slot {
-    height: 70vh;
-    max-height: 70vh;
-    transform: scale(1.58);
+    height: 66vh;
+    max-height: 66vh;
+    transform: scale(1.55);
     transform-origin: center 16%;
   }
 
   .hero-statement {
-    left: 4%;
+    left: var(--page-inset-left);
     right: auto;
-    top: 64%;
+    top: 54%;
     bottom: auto;
-    width: min(92%, 22rem);
+    width: min(78vw, 20rem);
+    max-width: none;
   }
 
   .hero-greeting {
-    font-size: clamp(1.85rem, 7.2vw, 2.25rem);
+    font-size: clamp(2.2rem, 8.4vw, 2.75rem);
   }
 
   .hero-greeting-line {
-    white-space: nowrap;
+    white-space: normal;
   }
 
   .hero-supporting {
-    margin-top: 0.65rem;
-    font-size: clamp(0.95rem, 3.4vw, 1.1rem);
+    margin-top: 0.7rem;
+    font-size: clamp(1.15rem, 4vw, 1.35rem);
     letter-spacing: 0.12em;
   }
 
