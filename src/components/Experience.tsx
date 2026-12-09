@@ -1,7 +1,7 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { About } from "@/components/About";
-import { Atmosphere } from "@/components/Atmosphere";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
 import { Invite } from "@/components/Invite";
@@ -12,6 +12,15 @@ import { Thoughts } from "@/components/Thoughts";
 import type { Locale } from "@/content";
 import { useLocale } from "@/hooks/useLocale";
 import { SmoothScrollProvider } from "@/scroll/SmoothScroll";
+
+/** Canvas atmosphere is client-only — never SSR an empty <canvas> into the hydrate tree. */
+const Atmosphere = dynamic(
+  () => import("@/components/Atmosphere").then((m) => m.Atmosphere),
+  {
+    ssr: false,
+    loading: () => <div className="atmosphere" aria-hidden="true" />,
+  },
+);
 
 type Props = {
   locale: Locale;
