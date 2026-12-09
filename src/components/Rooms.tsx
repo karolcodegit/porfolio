@@ -264,8 +264,10 @@ export function Rooms({ content }: Props) {
   }, [reduced, content.locale]);
 
   return (
-    <section className="scene scene-rooms" id="projects" ref={ref}>
-      {t.items.map((room) => (
+    <section className="scene scene-rooms" id="projects-more" ref={ref}>
+      {t.items
+        .filter((room) => room.kind !== "ceea")
+        .map((room) => (
         <div
           key={room.id}
           className={`room-project room-project--${room.kind}`}
@@ -289,6 +291,7 @@ export function Rooms({ content }: Props) {
     </section>
   );
 }
+
 
 type FocusLevel = "wide" | "mid" | "close" | "macro";
 

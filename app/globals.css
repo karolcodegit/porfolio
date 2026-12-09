@@ -2483,3 +2483,411 @@ textarea {
     padding-bottom: 1.5rem;
   }
 }
+
+/* ——— CEEA homepage keynote chapter ——— */
+
+.scene-ceea-chapter {
+  position: relative;
+  isolation: isolate;
+}
+
+.ceea-chapter-pin {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  padding: clamp(4.5rem, 10vh, 6.5rem) clamp(1.1rem, 3vw, 2.4rem) 2rem;
+  background:
+    radial-gradient(ellipse 70% 55% at 28% 40%, rgb(120 28 36 / 0.22), transparent 60%),
+    radial-gradient(ellipse 55% 50% at 78% 60%, rgb(28 56 88 / 0.28), transparent 55%),
+    linear-gradient(165deg, #0a0e16 0%, #121925 48%, #0c111b 100%);
+}
+
+.ceea-chapter-kicker {
+  position: absolute;
+  top: clamp(4.6rem, 9vh, 5.8rem);
+  left: clamp(1.1rem, 3vw, 2.4rem);
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgb(243 239 231 / 0.48);
+}
+
+.ceea-chapter-journey {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(16rem, 0.85fr);
+  gap: clamp(1.2rem, 3vw, 2.8rem);
+  align-items: center;
+  width: min(1120px, 100%);
+  margin-inline: auto;
+}
+
+.ceea-chapter-stage {
+  position: relative;
+  height: min(68svh, 34rem);
+  min-height: min(68svh, 34rem);
+  perspective: 1600px;
+}
+
+.ceea-chapter-constellation {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.ceea-chapter-links {
+  position: absolute;
+  inset: 8% 6%;
+  width: auto;
+  height: auto;
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+.ceea-chapter-links path {
+  fill: none;
+  stroke: rgb(212 165 116 / 0.45);
+  stroke-width: 0.35;
+  stroke-dasharray: 1.2 1.1;
+}
+
+.ceea-chapter-card {
+  position: absolute;
+  width: min(58%, 22rem);
+  margin: 0;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+.ceea-chapter-card p {
+  margin: 0.45rem 0 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(243 239 231 / 0.55);
+}
+
+.ceea-chapter-card--public {
+  left: 4%;
+  top: 10%;
+  z-index: 2;
+}
+
+.ceea-chapter-card--portal {
+  right: 2%;
+  top: 18%;
+  z-index: 3;
+}
+
+.ceea-chapter-card--admin {
+  left: 18%;
+  bottom: 4%;
+  z-index: 4;
+  width: min(64%, 24rem);
+}
+
+.ceea-chapter-device {
+  border-radius: 0.85rem;
+  overflow: hidden;
+  border: 1px solid rgb(243 239 231 / 0.12);
+  background: rgb(8 10 16 / 0.92);
+  box-shadow:
+    0 18px 50px rgb(0 0 0 / 0.45),
+    0 0 0 1px rgb(255 255 255 / 0.03) inset;
+}
+
+.ceea-chapter-chrome {
+  display: flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.42rem 0.55rem;
+  background: rgb(18 22 32 / 0.95);
+  border-bottom: 1px solid rgb(243 239 231 / 0.08);
+}
+
+.ceea-chapter-chrome span {
+  width: 0.38rem;
+  height: 0.38rem;
+  border-radius: 50%;
+  background: rgb(243 239 231 / 0.22);
+}
+
+.ceea-chapter-chrome span:nth-child(1) { background: #c45c4a; }
+.ceea-chapter-chrome span:nth-child(2) { background: #c4a04a; }
+.ceea-chapter-chrome span:nth-child(3) { background: #5a9e6e; }
+
+.ceea-chapter-chrome em {
+  margin-left: 0.45rem;
+  font-style: normal;
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  color: rgb(243 239 231 / 0.4);
+}
+
+.ceea-chapter-device img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.ceea-chapter-public-face {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #101820;
+}
+
+.ceea-chapter-public-face img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.55;
+  filter: saturate(0.85) contrast(1.05);
+}
+
+.ceea-chapter-public-copy {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 0.2rem;
+  place-content: end start;
+  height: 100%;
+  padding: 1rem 1.1rem;
+  background: linear-gradient(180deg, transparent 20%, rgb(8 10 16 / 0.82) 100%);
+}
+
+.ceea-chapter-public-copy strong {
+  font-family: var(--display);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  letter-spacing: -0.04em;
+  color: #f3efe7;
+}
+
+.ceea-chapter-public-copy span {
+  font-size: 0.85rem;
+  color: rgb(212 165 116 / 0.9);
+}
+
+.ceea-chapter-public-copy small {
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  color: rgb(243 239 231 / 0.45);
+}
+
+.ceea-chapter-flow {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  display: flex;
+  gap: 0.45rem;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.ceea-chapter-flow span {
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgb(212 165 116 / 0.35);
+  background: rgb(12 16 24 / 0.72);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(243 239 231 / 0.78);
+}
+
+.ceea-chapter-captions {
+  position: relative;
+  min-height: 14rem;
+}
+
+.ceea-chapter-caption {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  max-width: 28rem;
+}
+
+.ceea-chapter-caption:first-child {
+  position: relative;
+}
+
+.ceea-chapter-step {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  margin: 0 0 0.65rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(243 239 231 / 0.48);
+}
+
+.ceea-chapter-step-num {
+  color: rgb(212 165 116 / 0.85);
+}
+
+.ceea-chapter-headline {
+  margin: 0 0 0.7rem;
+  font-family: var(--display);
+  font-size: clamp(1.55rem, 3.2vw, 2.35rem);
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  max-width: 16ch;
+  color: #f3efe7;
+}
+
+.ceea-chapter-body {
+  margin: 0 0 1rem;
+  max-width: 34ch;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: rgb(243 239 231 / 0.68);
+}
+
+.ceea-chapter-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgb(243 239 231 / 0.22);
+  background: rgb(243 239 231 / 0.06);
+  color: #f3efe7;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.ceea-chapter-cta:hover {
+  background: rgb(243 239 231 / 0.12);
+  border-color: rgb(212 165 116 / 0.55);
+}
+
+.ceea-chapter-static {
+  width: min(720px, 100%);
+  margin-inline: auto;
+  display: grid;
+  gap: 1.4rem;
+}
+
+.ceea-chapter-product {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  letter-spacing: -0.03em;
+}
+
+.ceea-chapter-static-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.1rem;
+}
+
+.ceea-chapter-static-list li {
+  display: grid;
+  gap: 0.35rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgb(243 239 231 / 0.1);
+}
+
+.ceea-chapter-static-list strong {
+  font-family: var(--display);
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+
+.ceea-chapter-static-list span:nth-of-type(1) {
+  color: rgb(243 239 231 / 0.88);
+}
+
+.ceea-chapter-static-list span:nth-of-type(2) {
+  color: rgb(243 239 231 / 0.62);
+  line-height: 1.5;
+}
+
+.ceea-chapter-static-shots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.ceea-chapter-static-shots figure {
+  margin: 0;
+}
+
+.ceea-chapter-static-shots img {
+  width: 100%;
+  border-radius: 0.6rem;
+  border: 1px solid rgb(243 239 231 / 0.12);
+}
+
+.ceea-chapter-static-shots figcaption {
+  margin-top: 0.35rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgb(243 239 231 / 0.5);
+}
+
+@media (width <= 800px) {
+  .ceea-chapter-journey {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .ceea-chapter-stage {
+    min-height: min(48svh, 22rem);
+  }
+
+  .ceea-chapter-card--public {
+    width: 52%;
+    left: 2%;
+    top: 6%;
+  }
+
+  .ceea-chapter-card--portal {
+    width: 54%;
+    right: 2%;
+    top: 14%;
+  }
+
+  .ceea-chapter-card--admin {
+    width: 62%;
+    left: 16%;
+    bottom: 2%;
+  }
+
+  .ceea-chapter-captions {
+    min-height: 12rem;
+  }
+
+  .ceea-chapter-headline {
+    max-width: 18ch;
+  }
+
+  .ceea-chapter-flow {
+    top: 42%;
+    gap: 0.3rem;
+  }
+
+  .ceea-chapter-flow span {
+    padding: 0.28rem 0.5rem;
+    font-size: 0.58rem;
+  }
+
+  .ceea-chapter-static-shots {
+    grid-template-columns: 1fr;
+  }
+}
+

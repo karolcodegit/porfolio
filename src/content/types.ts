@@ -119,6 +119,31 @@ export type Content = {
       detail: string;
     }>;
   };
+  /** Homepage CEEA keynote chapter — ecosystem journey, not a project stack. */
+  ceeaChapter: {
+    eyebrow: string;
+    product: string;
+    ecosystemLinkLabel: string;
+    ecosystemLinkHref: string;
+    scenes: Array<{
+      id:
+        | "ecosystem"
+        | "public"
+        | "public-flow"
+        | "to-portal"
+        | "portal"
+        | "to-admin"
+        | "admin"
+        | "reunite";
+      step: string;
+      label: string;
+      headline: string;
+      detail: string;
+      ctaLabel?: string;
+      ctaHref?: string;
+      ctaExternal?: boolean;
+    }>;
+  };
   rooms: {
     anchor: string;
     items: Room[];

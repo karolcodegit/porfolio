@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { About } from "@/components/About";
+import { CeeaChapter } from "@/components/CeeaChapter";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
 import { Invite } from "@/components/Invite";
@@ -41,6 +42,7 @@ export function Experience({ locale }: Props) {
         <main>
           <Hero content={content} />
           <About content={content} />
+          <CeeaChapter content={content} />
           <Rooms content={content} />
           <Thoughts content={content} />
           <Now content={content} />
