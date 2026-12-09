@@ -29,10 +29,31 @@ export const en: Content = {
   },
   about: {
     anchor: "About",
-    headline: "I believe technology should make things simpler.",
-    paragraphs: [
-      "I design systems, automation and new technology — from ideas to working products.",
-      "The point is to make work easier, so people can focus on what matters.",
+    scenes: [
+      {
+        id: "belief",
+        headline: "I believe technology should make things simpler.",
+        detail:
+          "I don’t build technology for its own sake. I build systems that help people focus on what matters.",
+      },
+      {
+        id: "who",
+        headline: "An engineer of systems, automation and AI.",
+        detail:
+          "I design digital solutions — from idea to working product. Systems, automation and tools that actually take work off people’s plates.",
+      },
+      {
+        id: "how",
+        headline: "The human problem first — then the technology.",
+        detail:
+          "Before I add a feature, I ask where the friction comes from. I’d rather ship a failed experiment than a perfect slide.",
+      },
+      {
+        id: "care",
+        headline: "When a system works well, you stop thinking about it.",
+        detail:
+          "I’m improving CEEA systems, exploring where AI actually saves time, and building small tools — without a marketing roadmap.",
+      },
     ],
   },
   rooms: {
@@ -51,6 +72,8 @@ export const en: Content = {
             detail: "The website brings people to courses, the participant panel supports attendance, and the admin panel runs the operations.",
             visualLabels: ["Main website", "Participant panel", "Admin panel"],
             visualMode: "ceea-object",
+            ctaLabel: "See the ecosystem in 3D",
+            ctaHref: "/en/ceea-ecosystem",
           },
           {
             id: "ceea-web",
@@ -59,7 +82,8 @@ export const en: Content = {
             detail: "The public site helps visitors find a course and learn how to take part.",
             capabilities: ["Course catalogue and dates", "Programmes and course information", "Registration, books, FAQ and contact"],
             visualLabels: ["Main website"],
-            visualMode: "ceea-website",
+            visualSrc: "/projects/ceea/course-neurology.webp",
+            visualAlt: "CEEA public website — course and registration",
           },
           {
             id: "ceea-participant",
@@ -68,7 +92,8 @@ export const en: Content = {
             detail: "After signing in, participants see the courses confirmed by the organiser.",
             capabilities: ["List of assigned courses", "PDF, video and presentation materials", "Open or download files", "Certificate after course completion"],
             visualLabels: ["Participant panel"],
-            visualMode: "ceea-participant",
+            visualSrc: "/projects/ceea/participant-portal.webp",
+            visualAlt: "CEEA participant panel",
           },
           {
             id: "ceea-admin",
@@ -77,7 +102,10 @@ export const en: Content = {
             detail: "The CEEA team manages courses, materials and participants from a single workspace.",
             capabilities: ["Create and edit courses; active and archived statuses", "Materials and participant lists", "Payments, invoices, books and staff", "Email, sponsors, FAQs, administrators, media and resources"],
             visualLabels: ["Admin panel"],
-            visualMode: "ceea-admin",
+            visualSrc: "/projects/ceea/admin-panel.webp",
+            visualAlt: "CEEA admin panel",
+            ctaLabel: "See the ecosystem in 3D",
+            ctaHref: "/en/ceea-ecosystem",
           },
         ],
       },

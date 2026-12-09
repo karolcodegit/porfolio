@@ -29,10 +29,31 @@ export const pl: Content = {
   },
   about: {
     anchor: "O mnie",
-    headline: "Wierzę, że technologia powinna upraszczać.",
-    paragraphs: [
-      "Projektuję systemy, automatyzacje i nowe rozwiązania technologiczne — od pomysłu do działającego produktu.",
-      "Chodzi o to, żeby praca była prostsza, a ludzie mogli skupić się na tym, co ważne.",
+    scenes: [
+      {
+        id: "belief",
+        headline: "Wierzę, że technologia powinna upraszczać.",
+        detail:
+          "Nie buduję technologii dla technologii. Buduję systemy, które pomagają ludziom skupić się na tym, co ważne.",
+      },
+      {
+        id: "who",
+        headline: "Inżynier systemów, automatyzacji i AI.",
+        detail:
+          "Projektuję rozwiązania cyfrowe — od pomysłu do działającego produktu. Systemy, automatyzacje i narzędzia, które realnie odciążają pracę.",
+      },
+      {
+        id: "how",
+        headline: "Najpierw problem człowieka — potem technologia.",
+        detail:
+          "Zanim dodam funkcję, pytam, skąd bierze się tarcie. Wolę nieudany eksperyment niż idealny slajd.",
+      },
+      {
+        id: "care",
+        headline: "Kiedy system działa dobrze, przestajesz o nim myśleć.",
+        detail:
+          "Pracuję nad ekosystemem CEEA, sprawdzam, gdzie AI faktycznie oszczędza czas, i buduję małe narzędzia — bez marketingowej roadmapy.",
+      },
     ],
   },
   rooms: {
@@ -51,6 +72,8 @@ export const pl: Content = {
             detail: "Strona główna przyciąga na kurs, panel kursanta wspiera udział, a panel administratora obsługuje zaplecze.",
             visualLabels: ["Strona główna", "Panel kursanta", "Panel administratora"],
             visualMode: "ceea-object",
+            ctaLabel: "Zobacz ekosystem w 3D",
+            ctaHref: "/ceea-ecosystem",
           },
           {
             id: "ceea-web",
@@ -59,7 +82,8 @@ export const pl: Content = {
             detail: "Publiczny serwis pomaga znaleźć szkolenie i sprawdzić, jak wziąć w nim udział.",
             capabilities: ["Oferta i terminy kursów", "Program i informacje o szkoleniu", "Zapisy, książki, FAQ i kontakt"],
             visualLabels: ["Strona główna"],
-            visualMode: "ceea-website",
+            visualSrc: "/projects/ceea/course-neurology.webp",
+            visualAlt: "Publiczna strona CEEA — kurs i zapis",
           },
           {
             id: "ceea-participant",
@@ -68,7 +92,8 @@ export const pl: Content = {
             detail: "Po zalogowaniu uczestnik widzi kursy potwierdzone przez organizatora.",
             capabilities: ["Lista przypisanych kursów", "Materiały: PDF, wideo i prezentacje", "Otwieranie lub pobieranie plików", "Certyfikat po ukończeniu kursu"],
             visualLabels: ["Panel kursanta"],
-            visualMode: "ceea-participant",
+            visualSrc: "/projects/ceea/participant-portal.webp",
+            visualAlt: "Panel kursanta CEEA",
           },
           {
             id: "ceea-admin",
@@ -77,7 +102,10 @@ export const pl: Content = {
             detail: "Zespół CEEA zarządza kursem, materiałami i uczestnikami z jednego zaplecza.",
             capabilities: ["Tworzenie i edycja kursów; statusy aktywne i archiwalne", "Materiały i listy uczestników", "Płatności, faktury, książki i pracownicy", "Maile, sponsorzy, FAQ, administratorzy, media i zasoby"],
             visualLabels: ["Panel administratora"],
-            visualMode: "ceea-admin",
+            visualSrc: "/projects/ceea/admin-panel.webp",
+            visualAlt: "Panel administratora CEEA",
+            ctaLabel: "Zobacz ekosystem w 3D",
+            ctaHref: "/ceea-ecosystem",
           },
         ],
       },

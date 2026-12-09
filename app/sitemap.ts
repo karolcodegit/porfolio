@@ -23,5 +23,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     },
+    {
+      url: "https://karolznojkiewicz.pl/ceea-ecosystem",
+      lastModified,
+      alternates: {
+        languages: {
+          pl: "https://karolznojkiewicz.pl/ceea-ecosystem",
+          en: "https://karolznojkiewicz.pl/en/ceea-ecosystem",
+        },
+      },
+    },
+    {
+      url: "https://karolznojkiewicz.pl/en/ceea-ecosystem",
+      lastModified,
+      alternates: {
+        languages: {
+          pl: "https://karolznojkiewicz.pl/ceea-ecosystem",
+          en: "https://karolznojkiewicz.pl/en/ceea-ecosystem",
+        },
+      },
+    },
   ];
 }

@@ -10,8 +10,16 @@ export type {
   RoomScene,
   RoomSceneKind,
   NowNote,
+  CeeaEcosystemBeat,
+  CeeaEcosystemContent,
 } from "./types";
 export { en, pl };
+export {
+  ceeaEcosystemEn,
+  ceeaEcosystemPl,
+  getCeeaEcosystemContent,
+} from "./ceea-ecosystem";
+
 
 export function getContent(locale: Locale): Content {
   return locale === "en" ? en : pl;

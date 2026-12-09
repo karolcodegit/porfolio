@@ -37,6 +37,9 @@ export type RoomScene = {
     | "ceea-admin";
   /** Show device mockup / neutral placeholder frame. */
   heroFrame?: boolean;
+  /** Optional in-scene CTA (e.g. 3D showcase). */
+  ctaLabel?: string;
+  ctaHref?: string;
 };
 
 export type Room = {
@@ -49,6 +52,34 @@ export type Room = {
 export type NowNote = {
   id: string;
   text: string;
+};
+
+export type CeeaEcosystemBeat = {
+  id: string;
+  /** 0–1 scroll progress where this beat peaks. */
+  at: number;
+  label: string;
+  title: string;
+  body: string;
+};
+
+export type CeeaEcosystemContent = {
+  locale: Locale;
+  seo: {
+    title: string;
+    description: string;
+  };
+  skipToSite: string;
+  backToSite: string;
+  langLabel: string;
+  langAria: string;
+  scrollHint: string;
+  reducedMotionTitle: string;
+  reducedMotionBody: string;
+  /** Screen-reader / text alternative for the 3D experience. */
+  textAlternative: string;
+  canvasAria: string;
+  beats: CeeaEcosystemBeat[];
 };
 
 export type Content = {
@@ -79,8 +110,12 @@ export type Content = {
   };
   about: {
     anchor: string;
-    headline: string;
-    paragraphs: string[];
+    /** One message per scroll beat — verified facts only. */
+    scenes: Array<{
+      id: string;
+      headline: string;
+      detail: string;
+    }>;
   };
   rooms: {
     anchor: string;
