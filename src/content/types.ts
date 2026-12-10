@@ -119,49 +119,39 @@ export type Content = {
       detail: string;
     }>;
   };
-  /** Homepage CEEA chapter — system architecture journey (diagram-first). */
+  /** Homepage CEEA case study — purpose and outcomes before individual features. */
   ceeaChapter: {
     eyebrow: string;
     product: string;
+    headline: string;
+    summary: string;
+    statusLabel: string;
+    status: string;
+    audienceLabel: string;
+    audience: string;
+    roleLabel: string;
+    role: string;
+    publicLinkLabel: string;
+    publicLinkHref: string;
     ecosystemLinkLabel: string;
     ecosystemLinkHref: string;
-    /** Domain nodes shown on the ecosystem diagram. */
-    nodes: {
-      courses: string;
-      participants: string;
-      materials: string;
-      certificates: string;
+    visuals: {
+      publicSite: string;
+      publicSiteDetail: string;
+      participantPortal: string;
+      participantPortalDetail: string;
       administration: string;
-      access: string;
+      administrationDetail: string;
+      journeySteps: string[];
+      participantAreas: string[];
+      adminAreas: string[];
     };
-    openProjectLabel: string;
-    /** Labels for the participant progress rail (scenes 3–8). */
-    journeySteps: string[];
-    /** Abstract course-card titles (no invented real course names). */
-    courseCards: string[];
-    finalLinksLabel: string;
     scenes: Array<{
-      id:
-        | "ecosystem"
-        | "flow"
-        | "discover"
-        | "register"
-        | "access"
-        | "portal"
-        | "materials"
-        | "certificate"
-        | "admin"
-        | "unite";
-      step: string;
+      id: "journey" | "participant" | "admin";
       label: string;
       headline: string;
       detail: string;
-      ctaLabel?: string;
-      ctaHref?: string;
-      ctaExternal?: boolean;
-      /** Optional secondary product CTA shown in-scene. */
-      ctaLabel2?: string;
-      ctaHref2?: string;
+      capabilities: string[];
     }>;
   };
   rooms: {
