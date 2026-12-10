@@ -2494,13 +2494,21 @@ textarea {
 .ceea-chapter-pin {
   position: relative;
   min-height: 100svh;
+  height: 100svh;
   display: grid;
-  align-content: center;
-  padding: clamp(4.5rem, 10vh, 6.5rem) clamp(1.1rem, 3vw, 2.4rem) 2rem;
+  align-content: stretch;
+  align-items: stretch;
+  padding: clamp(4.5rem, 10vh, 6.5rem) clamp(1.1rem, 3vw, 2.4rem) 1.25rem;
   background:
-    radial-gradient(ellipse 65% 50% at 32% 42%, rgb(120 28 36 / 0.18), transparent 58%),
-    radial-gradient(ellipse 50% 45% at 78% 58%, rgb(28 56 88 / 0.24), transparent 55%),
+    radial-gradient(ellipse 55% 42% at 30% 40%, rgb(120 28 36 / 0.14), transparent 58%),
+    radial-gradient(ellipse 45% 40% at 78% 58%, rgb(28 56 88 / 0.18), transparent 55%),
     linear-gradient(165deg, #0a0e16 0%, #121925 48%, #0c111b 100%);
+  overflow: hidden;
+}
+
+.ceea-chapter-pin > .ceea-chapter-journey--premium {
+  min-height: 0;
+  height: 100%;
 }
 
 .ceea-chapter-kicker {
@@ -4301,6 +4309,618 @@ textarea {
 
   .ceea-chapter-journey--story .ceea-chapter-headline {
     font-size: clamp(1.3rem, 2.6vw, 1.7rem);
+  }
+}
+
+
+/* CEEA premium case study 2026 */
+.ceea-chapter-journey--premium {
+  --ceea-media-h: 74svh;
+  --ceea-copy-w: min(28rem, 34vw);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--ceea-copy-w);
+  gap: clamp(1.25rem, 3vw, 2.75rem);
+  align-items: center;
+  width: min(1180px, 100%);
+  height: 100%;
+  min-height: 0;
+  margin-inline: auto;
+  transition: none;
+}
+
+.ceea-chapter-journey--premium .ceea-chapter-stage {
+  position: relative;
+  width: 100%;
+  height: min(var(--ceea-media-h), calc(100svh - 7.5rem));
+  max-height: min(78svh, calc(100svh - 7.5rem));
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  overflow: visible;
+}
+
+.ceea-chapter-journey--premium .ceea-chapter-atmosphere {
+  position: absolute;
+  inset: -8% -6%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.ceea-chapter-journey--premium .ceea-chapter-diagram {
+  position: relative !important;
+  inset: auto !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  max-height: 74svh;
+  display: grid;
+  place-items: center;
+}
+
+.ceea-chapter-journey--premium[data-layout="diagram-left"] .ceea-chapter-diagram,
+.ceea-chapter-journey--premium[data-layout="diagram-right"] .ceea-chapter-diagram {
+  width: min(100%, 56rem);
+  height: min(100%, 72svh);
+}
+
+.ceea-chapter-journey--premium .ceea-chapter-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ceea-chapter-journey--premium .ceea-chapter-edge {
+  stroke: rgb(212 165 116 / 0.42);
+  stroke-width: 0.5;
+}
+
+.ceea-chapter-journey--premium .ceea-chapter-edge--spine {
+  stroke: rgb(212 165 116 / 0.28);
+  stroke-width: 0.4;
+}
+
+.ceea-chapter-journey--premium .ceea-chapter-node-core {
+  fill: rgb(18 24 34);
+  stroke: rgb(243 239 231 / 0.85);
+  stroke-width: 0.45;
+}
+
+.ceea-chapter-journey--premium .ceea-chapter-node-ring {
+  fill: none;
+  stroke: rgb(212 165 116 / 0.55);
+  stroke-width: 0.35;
+}
+
+.ceea-chapter-journey--premium .ceea-chapter-node-label {
+  fill: rgb(243 239 231 / 0.78);
+  font-size: 3.2px;
+  letter-spacing: 0.04em;
+}
+
+.ceea-chapter-journey--premium .ceea-chapter-packet {
+  fill: rgb(243 239 231 / 0.95);
+}
+
+/* Progress — compact, high contrast */
+.ceea-chapter-journey--premium .ceea-chapter-progress {
+  position: absolute;
+  top: 0.15rem;
+  left: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0;
+  max-width: 100%;
+  pointer-events: none;
+}
+
+.ceea-chapter-progress-mobile {
+  display: none;
+  margin: 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgb(212 165 116 / 0.95);
+}
+
+.ceea-chapter-progress-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ceea-chapter-progress-list li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.28rem;
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(243 239 231 / 0.55);
+  border: 0;
+  background: none;
+  padding: 0;
+  border-radius: 0;
+}
+
+.ceea-chapter-progress-list li span {
+  font-variant-numeric: tabular-nums;
+  color: rgb(212 165 116 / 0.7);
+}
+
+.ceea-chapter-progress-list li[data-done="true"] {
+  color: rgb(243 239 231 / 0.78);
+}
+
+.ceea-chapter-progress-list li[data-done="true"] span {
+  color: rgb(212 165 116 / 0.85);
+}
+
+.ceea-chapter-progress-list li[data-active="true"] {
+  color: rgb(243 239 231 / 0.96);
+}
+
+.ceea-chapter-progress-list li[data-active="true"] span {
+  color: rgb(232 186 130 / 1);
+}
+
+.ceea-chapter-progress-list em {
+  font-style: normal;
+}
+
+/* Product stage fills media column height */
+.ceea-chapter-journey--premium .ceea-product-stage {
+  position: absolute;
+  inset: 1.6rem 0 0;
+  z-index: 4;
+  width: 100%;
+  height: calc(100% - 1.6rem);
+  max-height: none;
+  margin: 0;
+}
+
+.ceea-chapter-journey--premium .ceea-product-slide {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: stretch;
+  will-change: transform, opacity, clip-path;
+}
+
+.ceea-chapter-journey--premium .ceea-product {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 0.35rem;
+  width: 100%;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.ceea-chapter-journey--premium .ceea-product-chrome {
+  display: flex;
+  justify-content: flex-start;
+  padding: 0.35rem 0.15rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.ceea-chapter-journey--premium .ceea-product-url {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  max-width: 100%;
+  padding: 0.2rem 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  color: rgb(243 239 231 / 0.48);
+}
+
+.ceea-chapter-journey--premium .ceea-product-screen {
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0.85rem;
+  background: #0b1018;
+  box-shadow:
+    0 24px 60px rgb(0 0 0 / 0.42),
+    0 2px 0 rgb(243 239 231 / 0.04);
+}
+
+.ceea-chapter-journey--premium .ceea-product-screen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.ceea-chapter-journey--premium .ceea-product-caption {
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgb(243 239 231 / 0.4);
+}
+
+.ceea-crop--course .ceea-product-screen {
+  background: #fff;
+}
+.ceea-crop--course .ceea-product-screen img {
+  object-fit: cover;
+  object-position: center 22%;
+}
+.ceea-crop--form .ceea-product-screen img {
+  object-fit: cover;
+  object-position: left 20% top 10%;
+}
+.ceea-crop--login .ceea-product-screen img {
+  object-fit: cover;
+  object-position: center center;
+}
+.ceea-crop--portal .ceea-product-screen img {
+  object-fit: cover;
+  object-position: left 10% top 8%;
+}
+.ceea-crop--material .ceea-product-screen img {
+  object-fit: cover;
+  object-position: center top;
+}
+.ceea-crop--certificate .ceea-product-screen img {
+  object-fit: cover;
+  object-position: center 18%;
+}
+.ceea-crop--admin .ceea-product-screen img {
+  object-fit: cover;
+  object-position: left top;
+}
+
+.ceea-materials-editorial {
+  display: grid;
+  grid-template-columns: 1.15fr 0.9fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 0.75rem;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.ceea-material-tile--0 {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+.ceea-material-tile--1 {
+  grid-column: 2;
+  grid-row: 1;
+  margin-top: 8%;
+}
+.ceea-material-tile--2 {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  margin-top: 4%;
+}
+
+.ceea-material-tile,
+.ceea-product--tile {
+  min-height: 0;
+  height: 100%;
+}
+
+.ceea-finale-stack {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  height: min(100%, 28rem);
+  min-height: 0;
+}
+
+.ceea-product--finale {
+  height: 100%;
+}
+
+.ceea-chapter-journey--premium .ceea-chapter-destinations {
+  position: relative;
+  margin-top: 0.85rem;
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgb(243 239 231 / 0.12);
+  border-radius: 0.85rem;
+  background: rgb(10 14 22 / 0.72);
+  text-align: center;
+  box-shadow: none;
+  left: auto;
+  bottom: auto;
+  transform: none;
+}
+
+/* Captions — editorial, readable */
+.ceea-chapter-journey--premium .ceea-chapter-captions {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  min-height: 14rem;
+  align-self: center;
+}
+
+.ceea-chapter-journey--premium .ceea-chapter-caption,
+.ceea-chapter-journey--premium .ceea-chapter-caption:first-child {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  max-width: 28rem;
+}
+
+.ceea-chapter-journey--premium .ceea-chapter-step {
+  margin: 0 0 0.85rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(212 165 116 / 0.88);
+}
+
+.ceea-chapter-journey--premium .ceea-chapter-headline {
+  margin: 0 0 0.85rem;
+  font-size: clamp(1.7rem, 3.2vw, 2.55rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  max-width: 15ch;
+  color: #f3efe7;
+}
+
+.ceea-chapter-journey--premium .ceea-chapter-body {
+  margin: 0 0 1.1rem;
+  font-size: clamp(0.95rem, 1.2vw, 1.08rem);
+  line-height: 1.5;
+  max-width: 34ch;
+  color: rgb(243 239 231 / 0.72);
+}
+
+.ceea-chapter-journey--premium .ceea-chapter-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid rgb(243 239 231 / 0.28);
+  border-radius: 999px;
+  color: rgb(243 239 231 / 0.9);
+  text-decoration: none;
+  font-size: 0.82rem;
+  background: transparent;
+}
+
+/* Layout patterns via data-layout */
+.ceea-chapter-journey--premium[data-layout="diagram-left"],
+.ceea-chapter-journey--premium[data-layout="media-left"] {
+  grid-template-columns: minmax(0, 1.35fr) var(--ceea-copy-w);
+}
+
+.ceea-chapter-journey--premium[data-layout="diagram-right"],
+.ceea-chapter-journey--premium[data-layout="media-right"] {
+  grid-template-columns: var(--ceea-copy-w) minmax(0, 1.35fr);
+}
+
+.ceea-chapter-journey--premium[data-layout="diagram-right"] .ceea-chapter-stage,
+.ceea-chapter-journey--premium[data-layout="media-right"] .ceea-chapter-stage {
+  order: 2;
+}
+
+.ceea-chapter-journey--premium[data-layout="diagram-right"] .ceea-chapter-captions,
+.ceea-chapter-journey--premium[data-layout="media-right"] .ceea-chapter-captions {
+  order: 1;
+  justify-self: start;
+}
+
+.ceea-chapter-journey--premium[data-layout="media-center"] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) minmax(11.5rem, auto);
+  gap: 0.75rem;
+  width: min(880px, 100%);
+  align-items: end;
+}
+
+.ceea-chapter-journey--premium[data-layout="media-center"] .ceea-chapter-stage {
+  height: min(70svh, calc(100svh - 14.5rem));
+  max-height: min(72svh, calc(100svh - 14.5rem));
+}
+
+.ceea-chapter-journey--premium[data-layout="media-center"] .ceea-chapter-captions {
+  position: relative;
+  z-index: 5;
+  width: min(36rem, 100%);
+  min-height: 11.5rem;
+  margin-inline: auto;
+  text-align: center;
+  justify-self: center;
+  align-self: start;
+}
+
+.ceea-chapter-journey--premium[data-layout="media-center"] .ceea-chapter-caption,
+.ceea-chapter-journey--premium[data-layout="media-center"] .ceea-chapter-caption:first-child {
+  /* Keep absolute stacking so inactive captions don't expand the column */
+  position: absolute;
+  inset: 0 auto auto 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  max-width: none;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.ceea-chapter-journey--premium[data-layout="media-center"] .ceea-chapter-headline {
+  max-width: 18ch;
+  margin-inline: auto;
+}
+
+.ceea-chapter-journey--premium[data-layout="media-center"] .ceea-chapter-body {
+  margin-inline: auto;
+}
+
+.ceea-chapter-journey--premium[data-layout="media-center"] .ceea-chapter-cta {
+  margin-inline: auto;
+}
+
+.ceea-chapter-journey--premium[data-layout="media-wide"] {
+  grid-template-columns: minmax(0, 1.55fr) minmax(14rem, 0.75fr);
+  width: min(1240px, 100%);
+}
+
+.ceea-chapter-journey--premium[data-layout="media-wide"] .ceea-chapter-headline {
+  max-width: 13ch;
+  font-size: clamp(1.45rem, 2.6vw, 2.1rem);
+}
+
+.ceea-chapter-journey--premium[data-layout="materials-grid"] {
+  grid-template-columns: minmax(0, 1.4fr) var(--ceea-copy-w);
+}
+
+.ceea-chapter-journey--premium[data-layout="finale-center"] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) minmax(11.5rem, auto);
+  gap: 0.75rem;
+  width: min(1040px, 100%);
+  align-items: end;
+}
+
+.ceea-chapter-journey--premium[data-layout="finale-center"] .ceea-chapter-stage {
+  height: min(68svh, calc(100svh - 14.5rem));
+  max-height: min(72svh, calc(100svh - 14.5rem));
+}
+
+.ceea-chapter-journey--premium[data-layout="finale-center"] .ceea-chapter-captions {
+  position: relative;
+  z-index: 5;
+  width: min(38rem, 100%);
+  min-height: 11.5rem;
+  margin-inline: auto;
+  text-align: center;
+  justify-self: center;
+  align-self: start;
+}
+
+.ceea-chapter-journey--premium[data-layout="finale-center"] .ceea-chapter-caption,
+.ceea-chapter-journey--premium[data-layout="finale-center"] .ceea-chapter-caption:first-child {
+  position: absolute;
+  inset: 0 auto auto 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  max-width: none;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.ceea-chapter-journey--premium[data-layout="finale-center"] .ceea-chapter-headline,
+.ceea-chapter-journey--premium[data-layout="finale-center"] .ceea-chapter-body {
+  margin-inline: auto;
+}
+
+.ceea-chapter-journey--premium[data-layout="finale-center"] .ceea-finale-stack {
+  height: min(100%, 34rem);
+}
+
+@media (width <= 800px) {
+  .ceea-chapter-journey--premium,
+  .ceea-chapter-journey--premium[data-layout="diagram-left"],
+  .ceea-chapter-journey--premium[data-layout="diagram-right"],
+  .ceea-chapter-journey--premium[data-layout="media-left"],
+  .ceea-chapter-journey--premium[data-layout="media-right"],
+  .ceea-chapter-journey--premium[data-layout="media-wide"],
+  .ceea-chapter-journey--premium[data-layout="materials-grid"],
+  .ceea-chapter-journey--premium[data-layout="media-center"],
+  .ceea-chapter-journey--premium[data-layout="finale-center"] {
+    --ceea-media-h: 50svh;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    gap: 0.75rem;
+    width: 100%;
+  }
+
+  .ceea-chapter-journey--premium .ceea-chapter-stage,
+  .ceea-chapter-journey--premium[data-layout="media-center"] .ceea-chapter-stage,
+  .ceea-chapter-journey--premium[data-layout="finale-center"] .ceea-chapter-stage {
+    order: 1;
+    height: var(--ceea-media-h);
+    max-height: 58svh;
+  }
+
+  .ceea-chapter-journey--premium .ceea-chapter-captions,
+  .ceea-chapter-journey--premium[data-layout="diagram-right"] .ceea-chapter-captions,
+  .ceea-chapter-journey--premium[data-layout="media-right"] .ceea-chapter-captions {
+    order: 2;
+    min-height: 9rem;
+    text-align: left;
+  }
+
+  .ceea-chapter-journey--premium .ceea-chapter-caption,
+  .ceea-chapter-journey--premium .ceea-chapter-caption:first-child,
+  .ceea-chapter-journey--premium[data-layout="media-center"] .ceea-chapter-caption,
+  .ceea-chapter-journey--premium[data-layout="finale-center"] .ceea-chapter-caption {
+    position: absolute;
+    inset: 0 auto auto 0;
+    max-width: none;
+    margin: 0;
+    text-align: left;
+  }
+
+  .ceea-chapter-progress-list {
+    display: none;
+  }
+
+  .ceea-chapter-progress-mobile {
+    display: block;
+  }
+
+  .ceea-materials-editorial {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1.1fr 0.9fr;
+  }
+
+  .ceea-material-tile--0 {
+    grid-column: 1 / span 2;
+    grid-row: 1;
+  }
+  .ceea-material-tile--1,
+  .ceea-material-tile--2 {
+    margin-top: 0;
+    grid-row: 2;
+  }
+  .ceea-material-tile--1 { grid-column: 1; }
+  .ceea-material-tile--2 { grid-column: 2; }
+
+  .ceea-finale-stack {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  .ceea-chapter-journey--premium .ceea-chapter-headline {
+    font-size: clamp(1.4rem, 6.2vw, 1.85rem);
+    max-width: 18ch;
+  }
+
+  .ceea-chapter-journey--premium .ceea-product-stage {
+    inset: 1.3rem 0 0;
+    height: calc(100% - 1.3rem);
+  }
+}
+
+@media (width >= 1500px) {
+  .ceea-chapter-journey--premium {
+    width: min(1240px, 100%);
   }
 }
 
