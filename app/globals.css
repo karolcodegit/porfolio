@@ -3009,3 +3009,332 @@ textarea {
     max-width: 18ch;
   }
 }
+
+
+/* Participant journey artifacts */
+.ceea-chapter-progress {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-width: 100%;
+}
+
+.ceea-chapter-progress li {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid rgb(243 239 231 / 0.12);
+  background: rgb(10 14 22 / 0.55);
+  font-size: 0.62rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgb(243 239 231 / 0.45);
+}
+
+.ceea-chapter-progress li[data-active="true"] {
+  border-color: rgb(212 165 116 / 0.45);
+  color: rgb(243 239 231 / 0.88);
+  background: rgb(212 165 116 / 0.1);
+}
+
+.ceea-chapter-progress span {
+  color: rgb(212 165 116 / 0.85);
+  font-variant-numeric: tabular-nums;
+}
+
+.ceea-chapter-travel {
+  fill: none;
+  stroke: rgb(212 165 116 / 0.2);
+  stroke-width: 0.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ceea-chapter-trail {
+  fill: none;
+  stroke: rgb(212 165 116 / 0.85);
+  stroke-width: 0.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ceea-chapter-marker {
+  fill: #f3efe7;
+  stroke: rgb(212 165 116 / 0.95);
+  stroke-width: 0.45;
+  filter: drop-shadow(0 0 1.2px rgb(212 165 116 / 0.7));
+}
+
+.ceea-chapter-cards {
+  position: absolute;
+  right: 1%;
+  top: 22%;
+  z-index: 7;
+  display: grid;
+  gap: 0.55rem;
+  width: min(52%, 16rem);
+  pointer-events: none;
+}
+
+.ceea-chapter-course-card {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 0.7rem;
+  border: 1px solid rgb(243 239 231 / 0.14);
+  background:
+    linear-gradient(155deg, rgb(28 40 58 / 0.92), rgb(12 16 24 / 0.95));
+  box-shadow: 0 12px 28px rgb(0 0 0 / 0.35);
+}
+
+.ceea-chapter-course-card span {
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  color: rgb(212 165 116 / 0.85);
+}
+
+.ceea-chapter-course-card strong {
+  font-family: var(--display);
+  font-size: 0.95rem;
+  letter-spacing: -0.02em;
+  color: #f3efe7;
+}
+
+.ceea-chapter-course-card em {
+  font-style: normal;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(243 239 231 / 0.45);
+}
+
+.ceea-chapter-register,
+.ceea-chapter-access-badge,
+.ceea-chapter-certificate,
+.ceea-chapter-admin-board,
+.ceea-chapter-final-links {
+  position: absolute;
+  z-index: 6;
+  padding: 1rem 1.1rem;
+  border-radius: 0.85rem;
+  border: 1px solid rgb(243 239 231 / 0.14);
+  background: rgb(10 14 22 / 0.88);
+  box-shadow: 0 16px 36px rgb(0 0 0 / 0.4);
+}
+
+.ceea-chapter-register {
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, -50%);
+  width: min(70%, 18rem);
+  text-align: center;
+}
+
+.ceea-chapter-artifact-kicker {
+  margin: 0 0 0.35rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgb(212 165 116 / 0.85);
+}
+
+.ceea-chapter-register strong,
+.ceea-chapter-access-badge strong,
+.ceea-chapter-certificate strong {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.15rem;
+  letter-spacing: -0.03em;
+  color: #f3efe7;
+}
+
+.ceea-chapter-register span,
+.ceea-chapter-access-badge span,
+.ceea-chapter-certificate span {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
+  color: rgb(243 239 231 / 0.62);
+}
+
+.ceea-chapter-access-badge {
+  left: 52%;
+  top: 12%;
+  text-align: center;
+  min-width: 10rem;
+}
+
+.ceea-chapter-materials {
+  position: absolute;
+  left: 8%;
+  bottom: 14%;
+  z-index: 6;
+  width: min(46%, 14rem);
+  height: 9rem;
+}
+
+.ceea-chapter-material-sheet {
+  position: absolute;
+  inset-inline: 0;
+  height: 3.4rem;
+  display: grid;
+  place-content: center;
+  border-radius: 0.45rem;
+  border: 1px solid rgb(243 239 231 / 0.16);
+  background: rgb(18 28 36 / 0.92);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(243 239 231 / 0.8);
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.35);
+}
+
+.ceea-chapter-material-sheet:nth-child(1) { top: 0; transform: rotate(-4deg); }
+.ceea-chapter-material-sheet:nth-child(2) { top: 1.5rem; transform: rotate(2deg); }
+.ceea-chapter-material-sheet:nth-child(3) { top: 3rem; transform: rotate(-1deg); }
+
+.ceea-chapter-certificate {
+  right: 4%;
+  top: 28%;
+  width: min(48%, 15rem);
+  text-align: center;
+  border-color: rgb(212 165 116 / 0.35);
+  background:
+    linear-gradient(160deg, rgb(40 32 22 / 0.92), rgb(12 14 20 / 0.95));
+}
+
+.ceea-chapter-certificate p {
+  margin: 0 0 0.4rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(212 165 116 / 0.85);
+}
+
+.ceea-chapter-admin-board {
+  left: 6%;
+  bottom: 10%;
+  width: min(52%, 16rem);
+}
+
+.ceea-chapter-admin-board ul {
+  list-style: none;
+  margin: 0.55rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.ceea-chapter-admin-board li {
+  padding: 0.4rem 0.55rem;
+  border-left: 2px solid rgb(212 165 116 / 0.45);
+  background: rgb(243 239 231 / 0.04);
+  font-size: 0.78rem;
+  color: rgb(243 239 231 / 0.78);
+}
+
+.ceea-chapter-final-links {
+  left: 50%;
+  bottom: 6%;
+  transform: translateX(-50%);
+  width: min(92%, 28rem);
+  text-align: center;
+}
+
+.ceea-chapter-final-links p {
+  margin: 0 0 0.65rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgb(243 239 231 / 0.5);
+}
+
+.ceea-chapter-final-links .ceea-chapter-cta-row {
+  justify-content: center;
+}
+
+.ceea-chapter-support--tiny {
+  width: min(28%, 9.5rem) !important;
+  opacity: 0;
+}
+
+.ceea-chapter-support--tiny .ceea-chapter-support-frame {
+  box-shadow: 0 8px 20px rgb(0 0 0 / 0.35);
+}
+
+.ceea-chapter-atmosphere[data-mood="discover"] {
+  background: radial-gradient(ellipse 48% 42% at 70% 30%, rgb(40 90 120 / 0.26), transparent 55%);
+}
+.ceea-chapter-atmosphere[data-mood="register"] {
+  background: radial-gradient(ellipse 45% 40% at 50% 48%, rgb(100 70 40 / 0.24), transparent 55%);
+}
+.ceea-chapter-atmosphere[data-mood="access"] {
+  background: radial-gradient(ellipse 42% 38% at 50% 18%, rgb(212 165 116 / 0.22), transparent 55%);
+}
+.ceea-chapter-atmosphere[data-mood="portal"] {
+  background: radial-gradient(ellipse 48% 42% at 55% 40%, rgb(80 40 50 / 0.22), transparent 55%);
+}
+.ceea-chapter-atmosphere[data-mood="materials"] {
+  background: radial-gradient(ellipse 48% 42% at 28% 65%, rgb(40 90 80 / 0.24), transparent 55%);
+}
+.ceea-chapter-atmosphere[data-mood="certificate"] {
+  background: radial-gradient(ellipse 48% 42% at 72% 40%, rgb(212 165 116 / 0.2), transparent 55%);
+}
+
+.ceea-chapter-static-progress {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ceea-chapter-static-progress li {
+  padding: 0.28rem 0.55rem;
+  border: 1px solid rgb(243 239 231 / 0.14);
+  border-radius: 999px;
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgb(243 239 231 / 0.6);
+}
+
+@media (width <= 800px) {
+  .ceea-chapter-cards {
+    width: min(58%, 12rem);
+    top: 14%;
+  }
+
+  .ceea-chapter-progress {
+    max-width: 100%;
+  }
+
+  .ceea-chapter-progress li {
+    font-size: 0.55rem;
+    padding: 0.22rem 0.4rem;
+  }
+
+  .ceea-chapter-certificate,
+  .ceea-chapter-admin-board {
+    width: min(60%, 13rem);
+  }
+
+  .ceea-chapter-final-links {
+    width: min(96%, 22rem);
+  }
+
+  .ceea-chapter-support--tiny {
+    width: min(36%, 8rem) !important;
+  }
+}
+

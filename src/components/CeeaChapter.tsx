@@ -9,8 +9,8 @@ import { useReducedMotion } from "../hooks/useReducedMotion";
 
 gsap.registerPlugin(ScrollTrigger);
 
-/** 9 beats × ~200vh — Act 1 (2 scenes) keeps ~400vh share. */
-export const CEEA_SCROLL_VH = 1800;
+/** 10 beats × ~200vh — scenes 1–2 keep ~400vh share. */
+export const CEEA_SCROLL_VH = 2000;
 export const CEEA_SCRUB = 1.25;
 
 const SHOTS = {
@@ -28,6 +28,10 @@ const NODE_IDS = [
 ] as const;
 
 type NodeId = (typeof NODE_IDS)[number];
+
+/** Marker path through the ecosystem (viewBox 100×100). */
+const TRAVEL_PATH =
+  "M50 18 L22 38 L30 52 L22 68 L50 78 L78 68";
 
 type Props = {
   content: Content;
@@ -97,8 +101,7 @@ function ProjectCta({
 }
 
 /**
- * Homepage CEEA — Act 1 (ecosystem + flow) locked; Acts 2–8 tell the story.
- * Screenshots appear late and only support the narrative.
+ * Homepage CEEA — scenes 1–2 locked; 3–10 = one participant’s journey.
  */
 export function CeeaChapter({ content }: Props) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -129,30 +132,29 @@ export function CeeaChapter({ content }: Props) {
     const packetEls = Array.from(
       stage.querySelectorAll<SVGCircleElement>("[data-ceea-packet]"),
     );
-    const pathHighlight = stage.querySelectorAll<SVGPathElement>(
-      "[data-ceea-path]",
-    );
     const hub = stage.querySelector<SVGElement>("[data-ceea-hub]");
-    const islands = stage.querySelector<SVGElement>("[data-ceea-islands]");
-    const islandEls = Array.from(
-      stage.querySelectorAll<SVGElement>("[data-ceea-island]"),
+    const travel = stage.querySelector<SVGPathElement>("[data-ceea-travel]");
+    const marker = stage.querySelector<SVGCircleElement>("[data-ceea-marker]");
+    const trail = stage.querySelector<SVGPathElement>("[data-ceea-trail]");
+    const cards = stage.querySelector<HTMLElement>("[data-ceea-cards]");
+    const cardEls = Array.from(
+      stage.querySelectorAll<HTMLElement>("[data-ceea-card]"),
     );
-    const broken = stage.querySelectorAll<SVGPathElement>("[data-ceea-broken]");
-    const whyPull = stage.querySelector<SVGElement>("[data-ceea-why]");
-    const journey = stage.querySelector<HTMLElement>("[data-ceea-journey]");
-    const journeySteps = Array.from(
-      stage.querySelectorAll<HTMLElement>("[data-ceea-step]"),
+    const register = stage.querySelector<HTMLElement>("[data-ceea-register]");
+    const accessBadge = stage.querySelector<HTMLElement>("[data-ceea-access-badge]");
+    const materials = stage.querySelector<HTMLElement>("[data-ceea-materials]");
+    const certificate = stage.querySelector<HTMLElement>("[data-ceea-certificate]");
+    const adminBoard = stage.querySelector<HTMLElement>("[data-ceea-admin-board]");
+    const finalLinks = stage.querySelector<HTMLElement>("[data-ceea-final-links]");
+    const progressSteps = Array.from(
+      stage.querySelectorAll<HTMLElement>("[data-ceea-progress-step]"),
     );
-    const control = stage.querySelector<SVGElement>("[data-ceea-control]");
-    const impact = stage.querySelector<HTMLElement>("[data-ceea-impact]");
+    const progressRail = stage.querySelector<HTMLElement>("[data-ceea-progress]");
     const supportPortal = stage.querySelector<HTMLElement>(
       '[data-ceea-support="portal"]',
     );
     const supportAdmin = stage.querySelector<HTMLElement>(
       '[data-ceea-support="admin"]',
-    );
-    const supportEntry = stage.querySelector<HTMLElement>(
-      '[data-ceea-support="entry"]',
     );
     const atmosphere = stage.querySelector<HTMLElement>("[data-ceea-atmosphere]");
 
@@ -174,20 +176,34 @@ export function CeeaChapter({ content }: Props) {
     gsap.set(nodeEls, { opacity: 0, scale: 0.7, transformOrigin: "50% 50%" });
     gsap.set(edgeEls, { opacity: 0, strokeDashoffset: 120 });
     gsap.set(packetEls, { opacity: 0 });
-    gsap.set(pathHighlight, { opacity: 0 });
-    gsap.set([islands, whyPull, journey, control, impact].filter(Boolean), {
-      opacity: 0,
-    });
-    gsap.set(islandEls, { opacity: 0, scale: 0.8, transformOrigin: "50% 50%" });
-    gsap.set(broken, { opacity: 0 });
-    gsap.set(journeySteps, { opacity: 0.25, y: 8 });
-    gsap.set([supportPortal, supportAdmin, supportEntry].filter(Boolean), {
+    gsap.set(
+      [cards, register, accessBadge, materials, certificate, adminBoard, finalLinks].filter(
+        Boolean,
+      ),
+      { opacity: 0, y: 16 },
+    );
+    gsap.set(cardEls, { opacity: 0, y: 20, rotateX: 8 });
+    gsap.set(progressSteps, { opacity: 0.28 });
+    gsap.set(progressRail, { opacity: 0 });
+    gsap.set([supportPortal, supportAdmin].filter(Boolean), {
       opacity: 0,
       scale: 0.9,
-      y: 16,
+      y: 14,
     });
+    gsap.set([travel, trail, marker].filter(Boolean), { opacity: 0 });
     if (hub) gsap.set(hub, { opacity: 0.35, scale: 0.9, transformOrigin: "50% 50%" });
-    if (atmosphere) gsap.set(atmosphere, { attr: { "data-mood": "map" } });
+    if (atmosphere) atmosphere.setAttribute("data-mood", "map");
+
+    const travelLen = travel?.getTotalLength?.() ?? 200;
+    if (trail) {
+      trail.setAttribute("stroke-dasharray", String(travelLen));
+      trail.setAttribute("stroke-dashoffset", String(travelLen));
+    }
+    if (marker && travel) {
+      const p0 = travel.getPointAtLength(0);
+      marker.setAttribute("cx", String(p0.x));
+      marker.setAttribute("cy", String(p0.y));
+    }
 
     const tl = gsap.timeline({
       scrollTrigger: {
@@ -201,7 +217,7 @@ export function CeeaChapter({ content }: Props) {
       },
     });
 
-    const setMood = (mood: string, at: number, dur = slice * 0.2) => {
+    const setMood = (mood: string, at: number, dur = slice * 0.15) => {
       if (!atmosphere) return;
       tl.to(
         atmosphere,
@@ -214,8 +230,58 @@ export function CeeaChapter({ content }: Props) {
       );
     };
 
-    // ========== ACT 1 — locked (ecosystem + flow) ==========
-    // Scene 1: ecosystem diagram builds (no screenshots)
+    const setProgress = (activeCount: number, at: number) => {
+      progressSteps.forEach((step, i) => {
+        tl.to(
+          step,
+          {
+            opacity: i < activeCount ? 1 : 0.28,
+            ease: "none",
+            duration: slice * 0.15,
+          },
+          at,
+        );
+        if (i < activeCount) step.setAttribute("data-active", "true");
+      });
+      // Use onStart to toggle data-active cleanly per beat
+      tl.call(
+        () => {
+          progressSteps.forEach((step, i) => {
+            if (i < activeCount) step.setAttribute("data-active", "true");
+            else step.removeAttribute("data-active");
+          });
+        },
+        undefined,
+        at,
+      );
+    };
+
+    const moveMarker = (fromT: number, toT: number, at: number, dur: number) => {
+      if (!marker || !travel) return;
+      const proxy = { t: fromT };
+      tl.to(
+        proxy,
+        {
+          t: toT,
+          ease: "none",
+          duration: dur,
+          onUpdate: () => {
+            const p = travel.getPointAtLength(proxy.t * travelLen);
+            marker.setAttribute("cx", String(p.x));
+            marker.setAttribute("cy", String(p.y));
+            if (trail) {
+              trail.setAttribute(
+                "stroke-dashoffset",
+                String(travelLen * (1 - proxy.t)),
+              );
+            }
+          },
+        },
+        at,
+      );
+    };
+
+    // ========== SCENES 1–2 LOCKED ==========
     setMood("map", 0, slice * 0.05);
     if (hub) {
       tl.to(hub, { opacity: 1, scale: 1, ease: "none", duration: slice * 0.2 }, 0);
@@ -243,7 +309,6 @@ export function CeeaChapter({ content }: Props) {
       slice * 0.05,
     );
 
-    // Scene 2: information flow
     setMood("flow", slice, slice * 0.1);
     tl.to(edgeEls, { opacity: 0.95, ease: "none", duration: slice * 0.2 }, slice);
     packetEls.forEach((packet, i) => {
@@ -277,259 +342,255 @@ export function CeeaChapter({ content }: Props) {
         slice + slice * 0.82,
       );
     });
+    // Introduce travel trail faintly at end of flow
+    if (travel && marker && trail) {
+      tl.to([travel, trail, marker], { opacity: 0.35, ease: "none", duration: slice * 0.2 }, slice + slice * 0.75);
+    }
+    if (progressRail) {
+      tl.to(progressRail, { opacity: 0.5, ease: "none", duration: slice * 0.2 }, slice + slice * 0.8);
+    }
 
-    // ========== ACT 2 — Problem (beat 3, index 2) ==========
-    const sProblem = slice * 2;
-    setMood("problem", sProblem);
-    tl.to(edgeEls, { opacity: 0.04, ease: "none", duration: slice * 0.25 }, sProblem);
+    // ========== 03 Discover — course cards ==========
+    const s3 = slice * 2;
+    setMood("discover", s3);
+    setProgress(1, s3 + slice * 0.05);
+    tl.to(packetEls, { opacity: 0, duration: slice * 0.08 }, s3);
+    tl.to(edgeEls, { opacity: 0.22, ease: "none", duration: slice * 0.18 }, s3);
+    const coursesNode = nodeById("courses");
     tl.to(
-      nodeEls,
-      { opacity: 0.06, scale: 0.8, ease: "none", duration: slice * 0.25 },
-      sProblem,
+      nodeEls.filter((n) => n !== coursesNode),
+      { opacity: 0.18, scale: 0.92, ease: "none", duration: slice * 0.18 },
+      s3,
     );
-    if (hub) {
-      tl.to(hub, { opacity: 0.06, ease: "none", duration: slice * 0.2 }, sProblem);
+    if (coursesNode) {
+      tl.to(
+        coursesNode,
+        { opacity: 1, scale: 1.3, ease: "none", duration: slice * 0.22 },
+        s3 + slice * 0.05,
+      );
     }
-    if (islands) {
-      tl.to(islands, { opacity: 1, ease: "none", duration: slice * 0.2 }, sProblem);
+    if (cards) {
+      tl.to(cards, { opacity: 1, y: 0, ease: "none", duration: slice * 0.2 }, s3 + slice * 0.05);
     }
     tl.to(
-      islandEls,
+      cardEls,
       {
         opacity: 1,
-        scale: 1,
+        y: 0,
+        rotateX: 0,
         ease: "none",
-        duration: slice * 0.35,
+        duration: slice * 0.28,
         stagger: 0.03,
       },
-      sProblem + slice * 0.1,
+      s3 + slice * 0.08,
     );
-    tl.to(broken, { opacity: 0.7, ease: "none", duration: slice * 0.3 }, sProblem + slice * 0.2);
-
-    // ========== ACT 3 — Why CEEA (beat 4, index 3) ==========
-    const sWhy = slice * 3;
-    setMood("why", sWhy);
-    tl.to(broken, { opacity: 0, ease: "none", duration: slice * 0.2 }, sWhy);
-    tl.to(
-      islandEls,
-      {
-        opacity: 0,
-        scale: 0.6,
-        ease: "none",
-        duration: slice * 0.4,
-        stagger: 0.02,
-      },
-      sWhy + slice * 0.05,
-    );
-    if (islands) {
-      tl.to(islands, { opacity: 0, ease: "none", duration: slice * 0.2 }, sWhy + slice * 0.35);
+    if (travel && marker && trail) {
+      tl.to([travel, trail, marker], { opacity: 0.9, ease: "none", duration: slice * 0.18 }, s3);
     }
-    if (whyPull) {
-      tl.to(whyPull, { opacity: 1, ease: "none", duration: slice * 0.25 }, sWhy + slice * 0.15);
-      tl.to(whyPull, { opacity: 0, ease: "none", duration: slice * 0.25 }, sWhy + slice * 0.7);
-    }
-    tl.to(
-      nodeEls,
-      { opacity: 1, scale: 1, ease: "none", duration: slice * 0.4, stagger: 0.015 },
-      sWhy + slice * 0.25,
-    );
-    tl.to(
-      edgeEls,
-      { opacity: 0.8, ease: "none", duration: slice * 0.35 },
-      sWhy + slice * 0.3,
-    );
-    if (hub) {
-      tl.to(hub, { opacity: 1, scale: 1.05, ease: "none", duration: slice * 0.3 }, sWhy + slice * 0.28);
+    moveMarker(0, 0.2, s3 + slice * 0.12, slice * 0.5);
+    if (progressRail) {
+      tl.to(progressRail, { opacity: 1, ease: "none", duration: slice * 0.12 }, s3);
     }
 
-    // ========== ACT 4 — Entry / public site (beat 5, index 4) ==========
-    const sEntry = slice * 4;
-    setMood("entry", sEntry);
+    // ========== 04 Register ==========
+    const s4 = slice * 3;
+    setMood("register", s4);
+    setProgress(2, s4 + slice * 0.08);
+    if (cards) {
+      tl.to(cards, { opacity: 0, y: -10, ease: "none", duration: slice * 0.2 }, s4);
+    }
+    if (register) {
+      tl.to(
+        register,
+        { opacity: 1, y: 0, ease: "none", duration: slice * 0.3 },
+        s4 + slice * 0.15,
+      );
+    }
+    tl.to(
+      [nodeById("courses"), nodeById("participants")].filter(Boolean),
+      { opacity: 1, scale: 1.15, ease: "none", duration: slice * 0.25 },
+      s4 + slice * 0.1,
+    );
+    moveMarker(0.18, 0.32, s4 + slice * 0.15, slice * 0.5);
+
+    // ========== 05 Access ==========
+    const s5 = slice * 4;
+    setMood("access", s5);
+    setProgress(3, s5 + slice * 0.08);
+    if (register) {
+      tl.to(register, { opacity: 0, y: -10, ease: "none", duration: slice * 0.18 }, s5);
+    }
     const accessNode = nodeById("access");
-    tl.to(
-      nodeEls.filter((n) => n !== accessNode),
-      { opacity: 0.22, ease: "none", duration: slice * 0.25 },
-      sEntry,
-    );
-    tl.to(edgeEls, { opacity: 0.2, ease: "none", duration: slice * 0.2 }, sEntry);
+    tl.to(nodeEls, { opacity: 0.2, scale: 0.92, ease: "none", duration: slice * 0.2 }, s5);
     if (accessNode) {
       tl.to(
         accessNode,
-        { opacity: 1, scale: 1.3, ease: "none", duration: slice * 0.3 },
-        sEntry + slice * REVEAL * 0.2,
+        { opacity: 1, scale: 1.35, ease: "none", duration: slice * 0.3 },
+        s5 + slice * 0.12,
       );
     }
-    if (supportEntry) {
+    if (accessBadge) {
       tl.to(
-        supportEntry,
-        { opacity: 1, scale: 1, y: 0, ease: "none", duration: slice * 0.3 },
-        sEntry + slice * 0.2,
+        accessBadge,
+        { opacity: 1, y: 0, ease: "none", duration: slice * 0.28 },
+        s5 + slice * 0.2,
       );
     }
+    moveMarker(0.32, 0.05, s5 + slice * 0.15, slice * 0.45); // back toward access node visually via path start area
 
-    // ========== ACT 5 — Participant journey (beat 6, index 5) ==========
-    const sPart = slice * 5;
-    setMood("participant", sPart);
-    if (supportEntry) {
-      tl.to(
-        supportEntry,
-        { opacity: 0, scale: 0.92, y: 12, ease: "none", duration: slice * 0.18 },
-        sPart,
-      );
+    // ========== 06 Portal ==========
+    const s6 = slice * 5;
+    setMood("portal", s6);
+    setProgress(4, s6 + slice * 0.08);
+    if (accessBadge) {
+      tl.to(accessBadge, { opacity: 0, y: -8, ease: "none", duration: slice * 0.15 }, s6);
     }
-    tl.to(nodeEls, { opacity: 0.18, scale: 0.9, ease: "none", duration: slice * 0.2 }, sPart);
-    if (journey) {
-      tl.to(journey, { opacity: 1, ease: "none", duration: slice * 0.2 }, sPart + slice * 0.05);
-    }
-    const portalPath = ["access", "courses", "materials", "certificates"] as const;
-    portalPath.forEach((id, i) => {
-      const el = nodeById(id);
-      if (el) {
-        tl.to(
-          el,
-          { opacity: 1, scale: 1.15, ease: "none", duration: slice * 0.14 },
-          sPart + slice * 0.12 + i * slice * 0.08,
-        );
-      }
-      if (journeySteps[i]) {
-        tl.to(
-          journeySteps[i],
-          { opacity: 1, y: 0, ease: "none", duration: slice * 0.12 },
-          sPart + slice * 0.12 + i * slice * 0.08,
-        );
-      }
-    });
     tl.to(
-      pathHighlight,
-      { opacity: 0.95, ease: "none", duration: slice * 0.25 },
-      sPart + slice * 0.2,
+      [nodeById("access"), nodeById("participants")].filter(Boolean),
+      { opacity: 1, scale: 1.2, ease: "none", duration: slice * 0.25 },
+      s6 + slice * 0.1,
     );
-    // Screenshot late — only after path is told
+    moveMarker(0.05, 0.45, s6 + slice * 0.15, slice * 0.45);
+    // Small supporting login shot — late only
     if (supportPortal) {
       tl.to(
         supportPortal,
-        { opacity: 1, scale: 1, y: 0, ease: "none", duration: slice * 0.25 },
-        sPart + slice * 0.55,
+        { opacity: 0.85, scale: 1, y: 0, ease: "none", duration: slice * 0.25 },
+        s6 + slice * 0.55,
       );
     }
 
-    // ========== ACT 6 — Administrator journey (beat 7, index 6) ==========
-    const sAdmin = slice * 6;
-    setMood("admin", sAdmin);
+    // ========== 07 Materials ==========
+    const s7 = slice * 6;
+    setMood("materials", s7);
+    setProgress(5, s7 + slice * 0.08);
     if (supportPortal) {
       tl.to(
         supportPortal,
-        { opacity: 0, scale: 0.92, y: 12, ease: "none", duration: slice * 0.18 },
-        sAdmin,
+        { opacity: 0, scale: 0.92, y: 10, ease: "none", duration: slice * 0.15 },
+        s7,
       );
     }
-    if (journey) {
-      tl.to(journey, { opacity: 0, ease: "none", duration: slice * 0.15 }, sAdmin);
-    }
-    tl.to(pathHighlight, { opacity: 0, ease: "none", duration: slice * 0.12 }, sAdmin);
-    tl.to(nodeEls, { opacity: 0.28, scale: 0.92, ease: "none", duration: slice * 0.2 }, sAdmin);
-    if (control) {
-      tl.to(control, { opacity: 1, ease: "none", duration: slice * 0.25 }, sAdmin + slice * 0.1);
-    }
-    const adminFocus = [
-      "administration",
-      "courses",
-      "participants",
-      "materials",
-      "certificates",
-      "access",
-    ] as const;
-    adminFocus.forEach((id, i) => {
-      const el = nodeById(id);
-      if (!el) return;
+    const materialsNode = nodeById("materials");
+    tl.to(nodeEls, { opacity: 0.2, ease: "none", duration: slice * 0.18 }, s7);
+    if (materialsNode) {
       tl.to(
-        el,
-        {
-          opacity: 1,
-          scale: id === "administration" ? 1.3 : 1.06,
-          ease: "none",
-          duration: slice * 0.16,
-        },
-        sAdmin + slice * 0.15 + i * 0.012,
+        materialsNode,
+        { opacity: 1, scale: 1.28, ease: "none", duration: slice * 0.25 },
+        s7 + slice * 0.1,
       );
-    });
-    tl.to(
-      edgeEls,
-      { opacity: 0.55, ease: "none", duration: slice * 0.25 },
-      sAdmin + slice * 0.2,
-    );
+    }
+    if (materials) {
+      tl.to(
+        materials,
+        { opacity: 1, y: 0, ease: "none", duration: slice * 0.3 },
+        s7 + slice * 0.18,
+      );
+    }
+    moveMarker(0.45, 0.62, s7 + slice * 0.15, slice * 0.45);
+
+    // ========== 08 Certificate ==========
+    const s8 = slice * 7;
+    setMood("certificate", s8);
+    setProgress(6, s8 + slice * 0.08);
+    if (materials) {
+      tl.to(materials, { opacity: 0, y: -10, ease: "none", duration: slice * 0.18 }, s8);
+    }
+    const certNode = nodeById("certificates");
+    tl.to(nodeEls, { opacity: 0.2, ease: "none", duration: slice * 0.18 }, s8);
+    if (certNode) {
+      tl.to(
+        certNode,
+        { opacity: 1, scale: 1.3, ease: "none", duration: slice * 0.25 },
+        s8 + slice * 0.1,
+      );
+    }
+    if (certificate) {
+      tl.to(
+        certificate,
+        { opacity: 1, y: 0, ease: "none", duration: slice * 0.3 },
+        s8 + slice * 0.18,
+      );
+    }
+    moveMarker(0.62, 0.82, s8 + slice * 0.15, slice * 0.45);
+
+    // ========== 09 Admin ==========
+    const s9 = slice * 8;
+    setMood("admin", s9);
+    if (certificate) {
+      tl.to(certificate, { opacity: 0, y: -10, ease: "none", duration: slice * 0.15 }, s9);
+    }
+    if (progressRail) {
+      tl.to(progressRail, { opacity: 0.35, ease: "none", duration: slice * 0.15 }, s9);
+    }
+    const adminNode = nodeById("administration");
+    tl.to(nodeEls, { opacity: 0.35, scale: 1, ease: "none", duration: slice * 0.25 }, s9);
+    if (adminNode) {
+      tl.to(
+        adminNode,
+        { opacity: 1, scale: 1.32, ease: "none", duration: slice * 0.28 },
+        s9 + slice * 0.1,
+      );
+    }
+    tl.to(edgeEls, { opacity: 0.55, ease: "none", duration: slice * 0.25 }, s9 + slice * 0.12);
+    if (adminBoard) {
+      tl.to(
+        adminBoard,
+        { opacity: 1, y: 0, ease: "none", duration: slice * 0.3 },
+        s9 + slice * 0.18,
+      );
+    }
+    moveMarker(0.82, 1, s9 + slice * 0.15, slice * 0.4);
     if (supportAdmin) {
       tl.to(
         supportAdmin,
-        { opacity: 1, scale: 1, y: 0, ease: "none", duration: slice * 0.25 },
-        sAdmin + slice * 0.55,
+        { opacity: 0.8, scale: 1, y: 0, ease: "none", duration: slice * 0.25 },
+        s9 + slice * 0.55,
       );
     }
 
-    // ========== ACT 7 — Impact (beat 8, index 7) ==========
-    const sImpact = slice * 7;
-    setMood("impact", sImpact);
+    // ========== 10 Unite ==========
+    const s10 = slice * 9;
+    setMood("unite", s10);
     if (supportAdmin) {
       tl.to(
         supportAdmin,
-        { opacity: 0, scale: 0.92, y: 10, ease: "none", duration: slice * 0.18 },
-        sImpact,
+        { opacity: 0, scale: 0.9, y: 8, ease: "none", duration: slice * 0.12 },
+        s10,
       );
     }
-    if (control) {
-      tl.to(control, { opacity: 0, ease: "none", duration: slice * 0.2 }, sImpact);
+    if (adminBoard) {
+      tl.to(adminBoard, { opacity: 0, y: -10, ease: "none", duration: slice * 0.12 }, s10);
+    }
+    if (supportPortal) {
+      tl.to(supportPortal, { opacity: 0, duration: slice * 0.1 }, s10);
     }
     tl.to(
       nodeEls,
       { opacity: 1, scale: 1, ease: "none", duration: slice * 0.35, stagger: 0.01 },
-      sImpact + slice * 0.1,
+      s10 + slice * 0.08,
     );
-    tl.to(edgeEls, { opacity: 0.65, ease: "none", duration: slice * 0.3 }, sImpact + slice * 0.12);
+    tl.to(edgeEls, { opacity: 0.9, ease: "none", duration: slice * 0.3 }, s10 + slice * 0.1);
     if (hub) {
-      tl.to(hub, { opacity: 0.85, scale: 1.08, ease: "none", duration: slice * 0.3 }, sImpact + slice * 0.15);
+      tl.to(hub, { opacity: 1, scale: 1.05, ease: "none", duration: slice * 0.25 }, s10 + slice * 0.12);
     }
-    if (impact) {
-      tl.to(impact, { opacity: 1, ease: "none", duration: slice * 0.3 }, sImpact + slice * 0.25);
+    if (travel && marker && trail) {
+      tl.to([travel, trail], { opacity: 0.5, ease: "none", duration: slice * 0.2 }, s10);
+      tl.to(marker, { opacity: 0.7, ease: "none", duration: slice * 0.2 }, s10);
     }
-
-    // ========== ACT 8 — Unite (beat 9, index 8) ==========
-    const sUnite = slice * 8;
-    setMood("unite", sUnite);
-    if (impact) {
-      tl.to(impact, { opacity: 0.35, ease: "none", duration: slice * 0.2 }, sUnite);
+    if (progressRail) {
+      tl.to(progressRail, { opacity: 0.5, ease: "none", duration: slice * 0.15 }, s10);
     }
-    tl.to(
-      nodeEls,
-      { opacity: 1, scale: 1, ease: "none", duration: slice * 0.3 },
-      sUnite + slice * 0.05,
-    );
-    tl.to(edgeEls, { opacity: 0.9, ease: "none", duration: slice * 0.3 }, sUnite + slice * 0.08);
-    if (hub) {
-      tl.to(hub, { opacity: 1, scale: 1.02, ease: "none", duration: slice * 0.25 }, sUnite + slice * 0.1);
-    }
-    if (supportEntry) {
+    setProgress(6, s10);
+    if (finalLinks) {
       tl.to(
-        supportEntry,
-        { opacity: 0.35, scale: 0.88, y: 8, ease: "none", duration: slice * 0.25 },
-        sUnite + slice * 0.2,
-      );
-    }
-    if (supportPortal) {
-      tl.to(
-        supportPortal,
-        { opacity: 0.4, scale: 0.88, y: 8, ease: "none", duration: slice * 0.25 },
-        sUnite + slice * 0.22,
-      );
-    }
-    if (supportAdmin) {
-      tl.to(
-        supportAdmin,
-        { opacity: 0.45, scale: 0.9, y: 6, ease: "none", duration: slice * 0.25 },
-        sUnite + slice * 0.24,
+        finalLinks,
+        { opacity: 1, y: 0, ease: "none", duration: slice * 0.3 },
+        s10 + slice * 0.25,
       );
     }
 
-    // Captions: reveal / read / transition for every beat
+    // Captions
     scenes.forEach((_, i) => {
       const start = i * slice;
       const cap = captions[i];
@@ -595,17 +656,45 @@ export function CeeaChapter({ content }: Props) {
     [50, 18, 50, 88, "spine"],
   ];
 
-  const participantPath = "M50 18 L22 38 L22 68 L78 68";
-  const journeyLabels = [
-    nodes.access,
-    nodes.courses,
-    nodes.materials,
-    nodes.certificates,
-  ];
-  const impactChips =
+  const materialLabels =
     locale === "pl"
-      ? ["Jedna ścieżka dostępu", "Materiały przy kursie", "Certyfikaty w systemie"]
-      : ["One access path", "Materials with the course", "Certificates in the system"];
+      ? ["PDF", "Wideo", "Prezentacja"]
+      : ["PDF", "Video", "Presentation"];
+
+  const adminRows =
+    locale === "pl"
+      ? [
+          `${nodes.courses} · ${nodes.participants}`,
+          `${nodes.access} · ${nodes.materials}`,
+          nodes.certificates,
+        ]
+      : [
+          `${nodes.courses} · ${nodes.participants}`,
+          `${nodes.access} · ${nodes.materials}`,
+          nodes.certificates,
+        ];
+
+  const renderSceneCtas = (scene: (typeof scenes)[number]) => {
+    if (!scene.ctaHref || !scene.ctaLabel) return null;
+    return (
+      <>
+        <ProjectCta
+          href={scene.ctaHref}
+          label={scene.ctaLabel}
+          openLabel={chapter.openProjectLabel}
+          external={scene.ctaExternal}
+        />
+        {scene.ctaHref2 && scene.ctaLabel2 ? (
+          <ProjectCta
+            href={scene.ctaHref2}
+            label={scene.ctaLabel2}
+            openLabel={chapter.openProjectLabel}
+            external
+          />
+        ) : null}
+      </>
+    );
+  };
 
   return (
     <section
@@ -625,6 +714,11 @@ export function CeeaChapter({ content }: Props) {
                 <li key={id}>{nodes[id]}</li>
               ))}
             </ul>
+            <ol className="ceea-chapter-static-progress">
+              {chapter.journeySteps.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
             <ul className="ceea-chapter-static-list">
               {scenes.map((scene) => (
                 <li key={scene.id}>
@@ -633,17 +727,41 @@ export function CeeaChapter({ content }: Props) {
                   </strong>
                   <span>{scene.headline}</span>
                   <span>{scene.detail}</span>
-                  {scene.ctaHref && scene.ctaLabel ? (
-                    <ProjectCta
-                      href={scene.ctaHref}
-                      label={scene.ctaLabel}
-                      openLabel={chapter.openProjectLabel}
-                      external={scene.ctaExternal}
-                    />
-                  ) : null}
+                  {renderSceneCtas(scene)}
                 </li>
               ))}
             </ul>
+            <div className="ceea-chapter-cta-row">
+              <a
+                className="ceea-chapter-cta"
+                href="https://ceea.org.pl"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>{locale === "pl" ? "Odwiedź CEEA" : "Visit CEEA"}</span>
+                <ExternalIcon />
+              </a>
+              <a
+                className="ceea-chapter-cta"
+                href="https://panel.ceea.org.pl"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>
+                  {locale === "pl" ? "Portal uczestnika" : "Participant portal"}
+                </span>
+                <ExternalIcon />
+              </a>
+              <a
+                className="ceea-chapter-cta"
+                href="https://panel.ceea.org.pl/ceea-poznan-admin"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>{locale === "pl" ? "Panel admina" : "Admin panel"}</span>
+                <ExternalIcon />
+              </a>
+            </div>
             <Link className="ceea-chapter-cta" href={chapter.ecosystemLinkHref}>
               {chapter.ecosystemLinkLabel}
             </Link>
@@ -657,6 +775,16 @@ export function CeeaChapter({ content }: Props) {
                 data-mood="map"
                 aria-hidden="true"
               />
+
+              <ol className="ceea-chapter-progress" data-ceea-progress aria-hidden="true">
+                {chapter.journeySteps.map((step, i) => (
+                  <li key={step} data-ceea-progress-step>
+                    <span>{String(i + 1).padStart(2, "0")}</span>
+                    {step}
+                  </li>
+                ))}
+              </ol>
+
               <div className="ceea-chapter-diagram" aria-hidden="true">
                 <svg
                   className="ceea-chapter-svg"
@@ -694,9 +822,15 @@ export function CeeaChapter({ content }: Props) {
                   ))}
 
                   <path
-                    className="ceea-chapter-path"
-                    data-ceea-path
-                    d={participantPath}
+                    className="ceea-chapter-travel"
+                    data-ceea-travel
+                    d={TRAVEL_PATH}
+                    fill="none"
+                  />
+                  <path
+                    className="ceea-chapter-trail"
+                    data-ceea-trail
+                    d={TRAVEL_PATH}
                     fill="none"
                   />
 
@@ -728,102 +862,118 @@ export function CeeaChapter({ content }: Props) {
                     </g>
                   ))}
 
-                  {/* Problem islands — scattered manual pieces */}
-                  <g data-ceea-islands className="ceea-chapter-islands">
-                    <g data-ceea-island transform="translate(14 22)">
-                      <rect x="-7" y="-4" width="14" height="8" rx="1.2" />
-                      <text x="0" y="10" textAnchor="middle">
-                        {nodes.courses}
-                      </text>
-                    </g>
-                    <g data-ceea-island transform="translate(86 24)">
-                      <rect x="-7" y="-4" width="14" height="8" rx="1.2" />
-                      <text x="0" y="10" textAnchor="middle">
-                        {nodes.materials}
-                      </text>
-                    </g>
-                    <g data-ceea-island transform="translate(18 78)">
-                      <rect x="-8" y="-4" width="16" height="8" rx="1.2" />
-                      <text x="0" y="10" textAnchor="middle">
-                        {nodes.certificates}
-                      </text>
-                    </g>
-                    <g data-ceea-island transform="translate(82 76)">
-                      <rect x="-7" y="-4" width="14" height="8" rx="1.2" />
-                      <text x="0" y="10" textAnchor="middle">
-                        {nodes.access}
-                      </text>
-                    </g>
-                    <path
-                      data-ceea-broken
-                      className="ceea-chapter-broken"
-                      d="M21 26 L40 40"
-                    />
-                    <path
-                      data-ceea-broken
-                      className="ceea-chapter-broken"
-                      d="M79 28 L62 42"
-                    />
-                    <path
-                      data-ceea-broken
-                      className="ceea-chapter-broken"
-                      d="M26 74 L44 60"
-                    />
-                    <path
-                      data-ceea-broken
-                      className="ceea-chapter-broken"
-                      d="M75 72 L58 58"
-                    />
-                  </g>
-
-                  {/* Why — converging arcs */}
-                  <g data-ceea-why className="ceea-chapter-why">
-                    <path d="M14 22 Q32 40 50 53" />
-                    <path d="M86 24 Q68 40 50 53" />
-                    <path d="M18 78 Q34 66 50 53" />
-                    <path d="M82 76 Q66 64 50 53" />
-                  </g>
-
-                  {/* Admin control rings */}
-                  <g data-ceea-control className="ceea-chapter-control">
-                    <circle cx="50" cy="88" r="11" />
-                    <circle cx="50" cy="88" r="15" />
-                    <path d="M50 77 L50 18" />
-                    <path d="M39 86 L22 68" />
-                    <path d="M61 86 L78 68" />
-                  </g>
+                  <circle
+                    className="ceea-chapter-marker"
+                    data-ceea-marker
+                    r="2.2"
+                    cx="50"
+                    cy="18"
+                  />
                 </svg>
 
-                {/* Participant journey rail */}
-                <ol className="ceea-chapter-journey-rail" data-ceea-journey>
-                  {journeyLabels.map((label, i) => (
-                    <li key={label} data-ceea-step>
+                {/* 03 Course cards */}
+                <div className="ceea-chapter-cards" data-ceea-cards>
+                  {chapter.courseCards.map((title, i) => (
+                    <article key={title} className="ceea-chapter-course-card" data-ceea-card>
                       <span>{String(i + 1).padStart(2, "0")}</span>
+                      <strong>{title}</strong>
+                      <em>{nodes.courses}</em>
+                    </article>
+                  ))}
+                </div>
+
+                {/* 04 Registration artifact */}
+                <div className="ceea-chapter-register" data-ceea-register>
+                  <p className="ceea-chapter-artifact-kicker">
+                    {locale === "pl" ? "Zapis" : "Registration"}
+                  </p>
+                  <strong>
+                    {locale === "pl" ? "Uczestnik ↔ Kurs" : "Participant ↔ Course"}
+                  </strong>
+                  <span>
+                    {locale === "pl"
+                      ? "Zgłoszenie wchodzi do ekosystemu"
+                      : "Enrolment enters the ecosystem"}
+                  </span>
+                </div>
+
+                {/* 05 Access badge */}
+                <div className="ceea-chapter-access-badge" data-ceea-access-badge>
+                  <strong>{nodes.access}</strong>
+                  <span>
+                    {locale === "pl" ? "Wejście otwarte" : "Entry unlocked"}
+                  </span>
+                </div>
+
+                {/* 07 Materials stack */}
+                <div className="ceea-chapter-materials" data-ceea-materials>
+                  {materialLabels.map((label) => (
+                    <div key={label} className="ceea-chapter-material-sheet">
                       {label}
-                    </li>
+                    </div>
                   ))}
-                </ol>
+                </div>
 
-                {/* Impact chips */}
-                <ul className="ceea-chapter-impact" data-ceea-impact>
-                  {impactChips.map((chip) => (
-                    <li key={chip}>{chip}</li>
-                  ))}
-                </ul>
+                {/* 08 Certificate */}
+                <div className="ceea-chapter-certificate" data-ceea-certificate>
+                  <p>{nodes.certificates}</p>
+                  <strong>
+                    {locale === "pl" ? "Certyfikat ukończenia" : "Completion certificate"}
+                  </strong>
+                  <span>
+                    {locale === "pl" ? "W ekosystemie CEEA" : "Inside the CEEA ecosystem"}
+                  </span>
+                </div>
 
-                <aside
-                  className="ceea-chapter-support ceea-chapter-support--entry"
-                  data-ceea-support="entry"
-                >
-                  <div className="ceea-chapter-support-frame">
-                    <span className="ceea-chapter-support-url">ceea.org.pl</span>
-                    <strong>CEEA</strong>
-                    <em>{nodes.access}</em>
+                {/* 09 Admin board */}
+                <div className="ceea-chapter-admin-board" data-ceea-admin-board>
+                  <p className="ceea-chapter-artifact-kicker">{nodes.administration}</p>
+                  <ul>
+                    {adminRows.map((row) => (
+                      <li key={row}>{row}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* 10 Final links */}
+                <div className="ceea-chapter-final-links" data-ceea-final-links>
+                  <p>{chapter.finalLinksLabel}</p>
+                  <div className="ceea-chapter-cta-row">
+                    <a
+                      className="ceea-chapter-cta"
+                      href="https://ceea.org.pl"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span>{locale === "pl" ? "Odwiedź CEEA" : "Visit CEEA"}</span>
+                      <ExternalIcon />
+                    </a>
+                    <a
+                      className="ceea-chapter-cta"
+                      href="https://panel.ceea.org.pl"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span>
+                        {locale === "pl" ? "Portal uczestnika" : "Participant portal"}
+                      </span>
+                      <ExternalIcon />
+                    </a>
+                    <a
+                      className="ceea-chapter-cta"
+                      href="https://panel.ceea.org.pl/ceea-poznan-admin"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span>{locale === "pl" ? "Panel admina" : "Admin panel"}</span>
+                      <ExternalIcon />
+                    </a>
                   </div>
-                </aside>
+                </div>
 
+                {/* Supporting shots — never the hero */}
                 <aside
-                  className="ceea-chapter-support ceea-chapter-support--portal"
+                  className="ceea-chapter-support ceea-chapter-support--portal ceea-chapter-support--tiny"
                   data-ceea-support="portal"
                 >
                   <div className="ceea-chapter-support-frame">
@@ -831,9 +981,8 @@ export function CeeaChapter({ content }: Props) {
                     <img src={SHOTS.portal} alt="" />
                   </div>
                 </aside>
-
                 <aside
-                  className="ceea-chapter-support ceea-chapter-support--admin"
+                  className="ceea-chapter-support ceea-chapter-support--admin ceea-chapter-support--tiny"
                   data-ceea-support="admin"
                 >
                   <div className="ceea-chapter-support-frame">
@@ -850,7 +999,6 @@ export function CeeaChapter({ content }: Props) {
                   key={scene.id}
                   className="ceea-chapter-caption"
                   data-ceea-caption={scene.id}
-                  data-act={scene.id}
                 >
                   <p className="ceea-chapter-step">
                     <span className="ceea-chapter-step-num">{scene.step}</span>
@@ -858,14 +1006,7 @@ export function CeeaChapter({ content }: Props) {
                   </p>
                   <h2 className="ceea-chapter-headline">{scene.headline}</h2>
                   <p className="ceea-chapter-body">{scene.detail}</p>
-                  {scene.ctaHref && scene.ctaLabel ? (
-                    <ProjectCta
-                      href={scene.ctaHref}
-                      label={scene.ctaLabel}
-                      openLabel={chapter.openProjectLabel}
-                      external={scene.ctaExternal}
-                    />
-                  ) : null}
+                  {renderSceneCtas(scene)}
                 </div>
               ))}
             </div>

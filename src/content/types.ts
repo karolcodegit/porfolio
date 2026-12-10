@@ -135,16 +135,22 @@ export type Content = {
       access: string;
     };
     openProjectLabel: string;
+    /** Labels for the participant progress rail (scenes 3–8). */
+    journeySteps: string[];
+    /** Abstract course-card titles (no invented real course names). */
+    courseCards: string[];
+    finalLinksLabel: string;
     scenes: Array<{
       id:
         | "ecosystem"
         | "flow"
-        | "problem"
-        | "why"
-        | "entry"
-        | "participant"
+        | "discover"
+        | "register"
+        | "access"
+        | "portal"
+        | "materials"
+        | "certificate"
         | "admin"
-        | "impact"
         | "unite";
       step: string;
       label: string;
@@ -153,6 +159,9 @@ export type Content = {
       ctaLabel?: string;
       ctaHref?: string;
       ctaExternal?: boolean;
+      /** Optional secondary product CTA shown in-scene. */
+      ctaLabel2?: string;
+      ctaHref2?: string;
     }>;
   };
   rooms: {
