@@ -22,7 +22,6 @@ const DEST = {
 /**
  * Real CEEA product shots. Private/login-gated filenames are drop-in slots:
  * replace the file in public/projects/ceea/ — no code change.
- * Until Karol supplies them, slots currently hold the best public capture.
  */
 const SHOTS = {
   courseCard: "/projects/ceea/course-card.webp",
@@ -56,9 +55,6 @@ const NODE_IDS = [
 ] as const;
 
 type NodeId = (typeof NODE_IDS)[number];
-
-/** Marker path through the ecosystem (viewBox 100×100). */
-const TRAVEL_PATH = "M50 18 L22 38 L30 52 L22 68 L50 78 L78 68";
 
 type Props = {
   content: Content;
@@ -100,7 +96,6 @@ type ProductFrameProps = {
   src: string;
   fallback?: string;
   product: string;
-  size?: "card" | "device" | "hero" | "panel";
   className?: string;
   label?: string;
 };
@@ -111,14 +106,13 @@ function ProductFrame({
   src,
   fallback,
   product,
-  size = "device",
   className = "",
   label,
 }: ProductFrameProps) {
   const onError = useShotFallback(fallback ?? src);
   return (
     <a
-      className={`ceea-product ceea-product--${size} ${className}`.trim()}
+      className={`ceea-product ${className}`.trim()}
       href={href}
       target="_blank"
       rel="noopener noreferrer"
@@ -146,8 +140,8 @@ function ProductFrame({
 }
 
 /**
- * Homepage CEEA — scenes 1–2 locked; 3–10 = one participant’s journey
- * with real product frames as heroes.
+ * Homepage CEEA — scenes 1–2 locked (ecosystem map).
+ * Scenes 3–10: keynote-scale product stage with continuous morphs; diagram removed.
  */
 export function CeeaChapter({ content }: Props) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -179,19 +173,21 @@ export function CeeaChapter({ content }: Props) {
       stage.querySelectorAll<SVGCircleElement>("[data-ceea-packet]"),
     );
     const hub = stage.querySelector<SVGElement>("[data-ceea-hub]");
-    const travel = stage.querySelector<SVGPathElement>("[data-ceea-travel]");
-    const marker = stage.querySelector<SVGCircleElement>("[data-ceea-marker]");
-    const trail = stage.querySelector<SVGPathElement>("[data-ceea-trail]");
     const diagram = stage.querySelector<HTMLElement>("[data-ceea-diagram]");
-    const discover = stage.querySelector<HTMLElement>('[data-ceea-product="discover"]');
-    const register = stage.querySelector<HTMLElement>('[data-ceea-product="register"]');
-    const access = stage.querySelector<HTMLElement>('[data-ceea-product="access"]');
-    const portal = stage.querySelector<HTMLElement>('[data-ceea-product="portal"]');
-    const materials = stage.querySelector<HTMLElement>("[data-ceea-materials]");
-    const certificate = stage.querySelector<HTMLElement>(
-      '[data-ceea-product="certificate"]',
+    const productStage = stage.querySelector<HTMLElement>("[data-ceea-product-stage]");
+    const discover = stage.querySelector<HTMLElement>('[data-ceea-slide="discover"]');
+    const register = stage.querySelector<HTMLElement>('[data-ceea-slide="register"]');
+    const access = stage.querySelector<HTMLElement>('[data-ceea-slide="access"]');
+    const portal = stage.querySelector<HTMLElement>('[data-ceea-slide="portal"]');
+    const materials = stage.querySelector<HTMLElement>('[data-ceea-slide="materials"]');
+    const materialTiles = Array.from(
+      stage.querySelectorAll<HTMLElement>("[data-ceea-material-tile]"),
     );
-    const admin = stage.querySelector<HTMLElement>('[data-ceea-product="admin"]');
+    const certificate = stage.querySelector<HTMLElement>(
+      '[data-ceea-slide="certificate"]',
+    );
+    const admin = stage.querySelector<HTMLElement>('[data-ceea-slide="admin"]');
+    const finale = stage.querySelector<HTMLElement>('[data-ceea-slide="finale"]');
     const destinations = stage.querySelector<HTMLElement>("[data-ceea-destinations]");
     const progressSteps = Array.from(
       stage.querySelectorAll<HTMLElement>("[data-ceea-progress-step]"),
@@ -199,7 +195,7 @@ export function CeeaChapter({ content }: Props) {
     const progressRail = stage.querySelector<HTMLElement>("[data-ceea-progress]");
     const atmosphere = stage.querySelector<HTMLElement>("[data-ceea-atmosphere]");
 
-    const productEls = [
+    const slides = [
       discover,
       register,
       access,
@@ -207,7 +203,7 @@ export function CeeaChapter({ content }: Props) {
       materials,
       certificate,
       admin,
-      destinations,
+      finale,
     ].filter(Boolean) as HTMLElement[];
 
     const mobile = window.matchMedia("(max-width: 800px)").matches;
@@ -218,34 +214,50 @@ export function CeeaChapter({ content }: Props) {
     const sceneCount = scenes.length;
     const slice = 1 / sceneCount;
     const REVEAL = 0.12;
-    const READ = 0.8;
+    const READ = 0.78;
 
-    const nodeById = (id: NodeId) =>
-      stage.querySelector<SVGElement>(`[data-ceea-node="${id}"]`);
-
-    gsap.set(captions, { opacity: 0, y: 14, filter: "blur(4px)" });
+    gsap.set(captions, { opacity: 0, y: 10, filter: "blur(4px)" });
     gsap.set(captions[0], { opacity: 1, y: 0, filter: "blur(0px)" });
     gsap.set(nodeEls, { opacity: 0, scale: 0.7, transformOrigin: "50% 50%" });
     gsap.set(edgeEls, { opacity: 0, strokeDashoffset: 120 });
     gsap.set(packetEls, { opacity: 0 });
-    gsap.set(productEls, { opacity: 0, y: 18, scale: 0.96 });
     gsap.set(progressSteps, { opacity: 0.28 });
     gsap.set(progressRail, { opacity: 0 });
-    gsap.set([travel, trail, marker].filter(Boolean), { opacity: 0 });
     if (hub) gsap.set(hub, { opacity: 0.35, scale: 0.9, transformOrigin: "50% 50%" });
     if (atmosphere) atmosphere.setAttribute("data-mood", "map");
-    if (diagram) gsap.set(diagram, { opacity: 1, scale: 1 });
+    if (diagram) {
+      gsap.set(diagram, {
+        opacity: 1,
+        scale: 1,
+        visibility: "visible",
+        display: "grid",
+      });
+    }
 
-    const travelLen = travel?.getTotalLength?.() ?? 200;
-    if (trail) {
-      trail.setAttribute("stroke-dasharray", String(travelLen));
-      trail.setAttribute("stroke-dashoffset", String(travelLen));
+    // Product stage hidden until scene 3
+    if (productStage) {
+      gsap.set(productStage, {
+        opacity: 0,
+        scale: 0.92,
+        rotateX: 8,
+        transformPerspective: 1400,
+        transformOrigin: "50% 50%",
+      });
     }
-    if (marker && travel) {
-      const p0 = travel.getPointAtLength(0);
-      marker.setAttribute("cx", String(p0.x));
-      marker.setAttribute("cy", String(p0.y));
-    }
+    gsap.set(slides, {
+      opacity: 0,
+      xPercent: 0,
+      yPercent: 0,
+      z: 0,
+      rotateY: 0,
+      rotateX: 0,
+      scale: 1,
+      transformPerspective: 1400,
+      transformOrigin: "50% 50%",
+      force3D: true,
+    });
+    gsap.set(materialTiles, { opacity: 0, y: 40, rotateY: 18, scale: 0.9 });
+    if (destinations) gsap.set(destinations, { opacity: 0, y: 16 });
 
     const tl = gsap.timeline({
       scrollTrigger: {
@@ -259,7 +271,7 @@ export function CeeaChapter({ content }: Props) {
       },
     });
 
-    const setMood = (mood: string, at: number, dur = slice * 0.15) => {
+    const setMood = (mood: string, at: number, dur = slice * 0.12) => {
       if (!atmosphere) return;
       tl.to(
         atmosphere,
@@ -279,7 +291,7 @@ export function CeeaChapter({ content }: Props) {
           {
             opacity: i < activeCount ? 1 : 0.28,
             ease: "none",
-            duration: slice * 0.15,
+            duration: slice * 0.12,
           },
           at,
         );
@@ -296,57 +308,158 @@ export function CeeaChapter({ content }: Props) {
       );
     };
 
-    const moveMarker = (fromT: number, toT: number, at: number, dur: number) => {
-      if (!marker || !travel) return;
-      const proxy = { t: fromT };
-      tl.to(
-        proxy,
-        {
-          t: toT,
+    /** Continuous morph: outgoing swings away, incoming arrives from depth. */
+    const morphTo = (
+      outgoing: HTMLElement | null,
+      incoming: HTMLElement | null,
+      at: number,
+      kind:
+        | "zoomCta"
+        | "fromDepth"
+        | "zoomPan"
+        | "unfold"
+        | "flip"
+        | "orbit"
+        | "settle" = "fromDepth",
+    ) => {
+      const dur = slice * 0.42;
+      const hold = at + dur * 0.15;
+
+      if (outgoing) {
+        const outVars: gsap.TweenVars = {
           ease: "none",
           duration: dur,
-          onUpdate: () => {
-            const p = travel.getPointAtLength(proxy.t * travelLen);
-            marker.setAttribute("cx", String(p.x));
-            marker.setAttribute("cy", String(p.y));
-            if (trail) {
-              trail.setAttribute(
-                "stroke-dashoffset",
-                String(travelLen * (1 - proxy.t)),
-              );
-            }
+          force3D: true,
+        };
+        if (kind === "zoomCta") {
+          Object.assign(outVars, {
+            scale: 1.35,
+            rotateX: -6,
+            z: 120,
+            opacity: 0,
+            filter: "blur(6px)",
+            clipPath: "inset(18% 8% 22% 8%)",
+          });
+        } else if (kind === "fromDepth") {
+          Object.assign(outVars, {
+            rotateY: -48,
+            xPercent: -18,
+            z: -180,
+            scale: 0.88,
+            opacity: 0,
+          });
+        } else if (kind === "zoomPan") {
+          Object.assign(outVars, {
+            scale: 1.45,
+            xPercent: -12,
+            yPercent: 8,
+            z: 160,
+            opacity: 0,
+            filter: "blur(5px)",
+          });
+        } else if (kind === "unfold") {
+          Object.assign(outVars, {
+            scale: 0.7,
+            rotateX: 12,
+            opacity: 0,
+            z: -80,
+          });
+        } else if (kind === "flip") {
+          Object.assign(outVars, {
+            rotateY: -90,
+            scale: 0.92,
+            opacity: 0,
+            z: -40,
+          });
+        } else if (kind === "orbit") {
+          Object.assign(outVars, {
+            rotateY: 55,
+            rotateX: 8,
+            xPercent: 22,
+            z: -220,
+            scale: 0.82,
+            opacity: 0,
+          });
+        } else {
+          Object.assign(outVars, { opacity: 0, scale: 0.94, yPercent: -6 });
+        }
+        tl.to(outgoing, outVars, at);
+      }
+
+      if (incoming) {
+        const from: gsap.TweenVars = { force3D: true };
+        if (kind === "zoomCta") {
+          Object.assign(from, {
+            opacity: 0,
+            scale: 0.72,
+            rotateX: 10,
+            z: -220,
+            clipPath: "inset(40% 30% 40% 30%)",
+          });
+        } else if (kind === "fromDepth") {
+          Object.assign(from, {
+            opacity: 0,
+            rotateY: 52,
+            xPercent: 20,
+            z: -260,
+            scale: 0.86,
+          });
+        } else if (kind === "zoomPan") {
+          Object.assign(from, {
+            opacity: 0,
+            scale: 1.2,
+            xPercent: 10,
+            yPercent: -6,
+            z: -140,
+            filter: "blur(8px)",
+          });
+        } else if (kind === "unfold") {
+          Object.assign(from, {
+            opacity: 0,
+            scale: 0.85,
+            rotateX: -8,
+            z: -120,
+          });
+        } else if (kind === "flip") {
+          Object.assign(from, {
+            opacity: 0,
+            rotateY: 90,
+            scale: 0.92,
+            z: -40,
+          });
+        } else if (kind === "orbit") {
+          Object.assign(from, {
+            opacity: 0,
+            rotateY: -60,
+            rotateX: -6,
+            xPercent: -24,
+            z: -200,
+            scale: 0.8,
+          });
+        } else {
+          Object.assign(from, { opacity: 0, scale: 0.94, yPercent: 8 });
+        }
+
+        tl.fromTo(
+          incoming,
+          from,
+          {
+            opacity: 1,
+            scale: 1,
+            xPercent: 0,
+            yPercent: 0,
+            z: 0,
+            rotateX: 0,
+            rotateY: 0,
+            filter: "blur(0px)",
+            clipPath: "inset(0% 0% 0% 0%)",
+            ease: "none",
+            duration: dur,
+            force3D: true,
           },
-        },
-        at,
-      );
-    };
-
-    const showProduct = (
-      el: HTMLElement | null,
-      at: number,
-      opts: { scale?: number; y?: number; dur?: number } = {},
-    ) => {
-      if (!el) return;
-      tl.to(
-        el,
-        {
-          opacity: 1,
-          y: opts.y ?? 0,
-          scale: opts.scale ?? 1,
-          ease: "none",
-          duration: opts.dur ?? slice * 0.28,
-        },
-        at,
-      );
-    };
-
-    const hideProduct = (el: HTMLElement | null, at: number) => {
-      if (!el) return;
-      tl.to(
-        el,
-        { opacity: 0, y: -12, scale: 0.96, ease: "none", duration: slice * 0.16 },
-        at,
-      );
+          hold,
+        );
+      }
     };
 
     // ========== SCENES 1–2 LOCKED ==========
@@ -410,211 +523,177 @@ export function CeeaChapter({ content }: Props) {
         slice + slice * 0.82,
       );
     });
-    if (travel && marker && trail) {
-      tl.to(
-        [travel, trail, marker],
-        { opacity: 0.35, ease: "none", duration: slice * 0.2 },
-        slice + slice * 0.75,
-      );
-    }
-    if (progressRail) {
-      tl.to(
-        progressRail,
-        { opacity: 0.5, ease: "none", duration: slice * 0.2 },
-        slice + slice * 0.8,
-      );
-    }
 
-    // ========== 03 Discover — real course card ==========
+    // ========== 03 Discover — diagram exits completely; product stage enters ==========
     const s3 = slice * 2;
     setMood("discover", s3);
     setProgress(1, s3 + slice * 0.05);
+
+    // Kill packets / edges with the map
     tl.to(packetEls, { opacity: 0, duration: slice * 0.08 }, s3);
-    tl.to(edgeEls, { opacity: 0.18, ease: "none", duration: slice * 0.18 }, s3);
-    if (diagram) {
-      tl.to(diagram, { opacity: 0.42, scale: 0.94, ease: "none", duration: slice * 0.22 }, s3);
-    }
-    const coursesNode = nodeById("courses");
     tl.to(
-      nodeEls.filter((n) => n !== coursesNode),
-      { opacity: 0.16, scale: 0.9, ease: "none", duration: slice * 0.18 },
+      [edgeEls, nodeEls, hub].flat().filter(Boolean),
+      { opacity: 0, scale: 0.75, ease: "none", duration: slice * 0.28 },
       s3,
     );
-    if (coursesNode) {
+    if (diagram) {
       tl.to(
-        coursesNode,
-        { opacity: 1, scale: 1.28, ease: "none", duration: slice * 0.22 },
-        s3 + slice * 0.05,
-      );
-    }
-    showProduct(discover, s3 + slice * 0.06, { scale: 1 });
-    if (travel && marker && trail) {
-      tl.to(
-        [travel, trail, marker],
-        { opacity: 0.85, ease: "none", duration: slice * 0.18 },
+        diagram,
+        { opacity: 0, scale: 0.7, ease: "none", duration: slice * 0.3 },
         s3,
       );
-    }
-    moveMarker(0, 0.2, s3 + slice * 0.12, slice * 0.5);
-    if (progressRail) {
-      tl.to(progressRail, { opacity: 1, ease: "none", duration: slice * 0.12 }, s3);
-    }
-
-    // ========== 04 Register — real registration form ==========
-    const s4 = slice * 3;
-    setMood("register", s4);
-    setProgress(2, s4 + slice * 0.08);
-    hideProduct(discover, s4);
-    showProduct(register, s4 + slice * 0.12, { scale: 1 });
-    tl.to(
-      [nodeById("courses"), nodeById("participants")].filter(Boolean),
-      { opacity: 1, scale: 1.12, ease: "none", duration: slice * 0.25 },
-      s4 + slice * 0.1,
-    );
-    moveMarker(0.18, 0.32, s4 + slice * 0.15, slice * 0.5);
-
-    // ========== 05 Access — portal login as access door ==========
-    const s5 = slice * 4;
-    setMood("access", s5);
-    setProgress(3, s5 + slice * 0.08);
-    hideProduct(register, s5);
-    const accessNode = nodeById("access");
-    tl.to(nodeEls, { opacity: 0.18, scale: 0.9, ease: "none", duration: slice * 0.2 }, s5);
-    if (accessNode) {
-      tl.to(
-        accessNode,
-        { opacity: 1, scale: 1.32, ease: "none", duration: slice * 0.28 },
-        s5 + slice * 0.1,
+      tl.set(
+        diagram,
+        { visibility: "hidden", display: "none", pointerEvents: "none" },
+        s3 + slice * 0.32,
       );
     }
-    showProduct(access, s5 + slice * 0.14, { scale: 1 });
-    moveMarker(0.32, 0.05, s5 + slice * 0.15, slice * 0.45);
 
-    // ========== 06 Portal — large device, zoom/focus ==========
+    if (productStage) {
+      tl.to(
+        productStage,
+        {
+          opacity: 1,
+          scale: 1,
+          rotateX: 0,
+          ease: "none",
+          duration: slice * 0.35,
+        },
+        s3 + slice * 0.12,
+      );
+    }
+    if (discover) {
+      tl.fromTo(
+        discover,
+        {
+          opacity: 0,
+          scale: 0.82,
+          rotateY: -18,
+          z: -160,
+          force3D: true,
+        },
+        {
+          opacity: 1,
+          scale: 1,
+          rotateY: 0,
+          z: 0,
+          ease: "none",
+          duration: slice * 0.4,
+          force3D: true,
+        },
+        s3 + slice * 0.18,
+      );
+    }
+    if (progressRail) {
+      tl.to(progressRail, { opacity: 1, ease: "none", duration: slice * 0.15 }, s3 + slice * 0.1);
+    }
+
+    // ========== 04 Register — zoom into course CTA → expand into form ==========
+    const s4 = slice * 3;
+    setMood("register", s4);
+    setProgress(2, s4 + slice * 0.06);
+    morphTo(discover, register, s4 + slice * 0.05, "zoomCta");
+
+    // ========== 05 Access — form resolves into portal login from depth ==========
+    const s5 = slice * 4;
+    setMood("access", s5);
+    setProgress(3, s5 + slice * 0.06);
+    morphTo(register, access, s5 + slice * 0.05, "fromDepth");
+
+    // ========== 06 Portal — login → dashboard with zoom/focus ==========
     const s6 = slice * 5;
     setMood("portal", s6);
-    setProgress(4, s6 + slice * 0.08);
-    hideProduct(access, s6);
-    if (diagram) {
-      tl.to(diagram, { opacity: 0.28, scale: 0.9, ease: "none", duration: slice * 0.22 }, s6);
-    }
-    tl.to(
-      [nodeById("access"), nodeById("participants")].filter(Boolean),
-      { opacity: 0.85, scale: 1.1, ease: "none", duration: slice * 0.22 },
-      s6 + slice * 0.08,
-    );
+    setProgress(4, s6 + slice * 0.06);
+    morphTo(access, portal, s6 + slice * 0.05, "zoomPan");
     if (portal) {
-      tl.fromTo(
+      tl.to(
         portal,
-        { opacity: 0, y: 22, scale: 0.88 },
+        { scale: 1.04, z: 40, ease: "none", duration: slice * 0.28, force3D: true },
+        s6 + slice * 0.55,
+      );
+    }
+
+    // ========== 07 Materials — zoom into materials area; tiles unfold ==========
+    const s7 = slice * 6;
+    setMood("materials", s7);
+    setProgress(5, s7 + slice * 0.06);
+    morphTo(portal, materials, s7 + slice * 0.04, "unfold");
+    materialTiles.forEach((tile, i) => {
+      tl.fromTo(
+        tile,
+        {
+          opacity: 0,
+          y: 48,
+          rotateY: 24 - i * 8,
+          scale: 0.86,
+          z: -60,
+          force3D: true,
+        },
         {
           opacity: 1,
           y: 0,
-          scale: 1.04,
+          rotateY: 0,
+          scale: 1,
+          z: 0,
           ease: "none",
-          duration: slice * 0.4,
+          duration: slice * 0.32,
+          force3D: true,
         },
-        s6 + slice * 0.1,
+        s7 + slice * 0.28 + i * slice * 0.06,
       );
-      tl.to(
-        portal,
-        { scale: 1.08, ease: "none", duration: slice * 0.35 },
-        s6 + slice * 0.5,
-      );
-    }
-    moveMarker(0.05, 0.45, s6 + slice * 0.15, slice * 0.45);
+    });
 
-    // ========== 07 Materials — real material slots ==========
-    const s7 = slice * 6;
-    setMood("materials", s7);
-    setProgress(5, s7 + slice * 0.08);
-    hideProduct(portal, s7);
-    if (diagram) {
-      tl.to(diagram, { opacity: 0.38, scale: 0.92, ease: "none", duration: slice * 0.18 }, s7);
-    }
-    const materialsNode = nodeById("materials");
-    tl.to(nodeEls, { opacity: 0.16, ease: "none", duration: slice * 0.18 }, s7);
-    if (materialsNode) {
-      tl.to(
-        materialsNode,
-        { opacity: 1, scale: 1.26, ease: "none", duration: slice * 0.24 },
-        s7 + slice * 0.1,
-      );
-    }
-    showProduct(materials, s7 + slice * 0.14, { scale: 1 });
-    moveMarker(0.45, 0.62, s7 + slice * 0.15, slice * 0.45);
-
-    // ========== 08 Certificate ==========
+    // ========== 08 Certificate — material completes / flips into certificate ==========
     const s8 = slice * 7;
     setMood("certificate", s8);
-    setProgress(6, s8 + slice * 0.08);
-    hideProduct(materials, s8);
-    const certNode = nodeById("certificates");
-    tl.to(nodeEls, { opacity: 0.16, ease: "none", duration: slice * 0.18 }, s8);
-    if (certNode) {
+    setProgress(6, s8 + slice * 0.06);
+    if (materialTiles[1]) {
       tl.to(
-        certNode,
-        { opacity: 1, scale: 1.28, ease: "none", duration: slice * 0.24 },
-        s8 + slice * 0.1,
+        materialTiles[1],
+        {
+          rotateY: -85,
+          scale: 1.08,
+          z: 80,
+          opacity: 0.3,
+          ease: "none",
+          duration: slice * 0.22,
+          force3D: true,
+        },
+        s8 + slice * 0.04,
       );
     }
-    showProduct(certificate, s8 + slice * 0.14, { scale: 1 });
-    moveMarker(0.62, 0.82, s8 + slice * 0.15, slice * 0.45);
+    morphTo(materials, certificate, s8 + slice * 0.12, "flip");
 
-    // ========== 09 Admin — admin panel as hero ==========
+    // ========== 09 Admin — camera pulls back and orbits to admin ==========
     const s9 = slice * 8;
     setMood("admin", s9);
-    hideProduct(certificate, s9);
     if (progressRail) {
-      tl.to(progressRail, { opacity: 0.35, ease: "none", duration: slice * 0.15 }, s9);
+      tl.to(progressRail, { opacity: 0.45, ease: "none", duration: slice * 0.12 }, s9);
     }
-    if (diagram) {
-      tl.to(diagram, { opacity: 0.34, scale: 0.92, ease: "none", duration: slice * 0.2 }, s9);
-    }
-    const adminNode = nodeById("administration");
-    tl.to(nodeEls, { opacity: 0.28, scale: 1, ease: "none", duration: slice * 0.22 }, s9);
-    if (adminNode) {
-      tl.to(
-        adminNode,
-        { opacity: 1, scale: 1.3, ease: "none", duration: slice * 0.26 },
-        s9 + slice * 0.1,
-      );
-    }
-    tl.to(edgeEls, { opacity: 0.4, ease: "none", duration: slice * 0.22 }, s9 + slice * 0.1);
-    showProduct(admin, s9 + slice * 0.14, { scale: 1.02 });
-    moveMarker(0.82, 1, s9 + slice * 0.15, slice * 0.4);
+    morphTo(certificate, admin, s9 + slice * 0.05, "orbit");
 
-    // ========== 10 Unite — destinations strip ==========
+    // ========== 10 Finale — products recombine + destinations; no diagram ==========
     const s10 = slice * 9;
     setMood("unite", s10);
-    hideProduct(admin, s10);
-    if (diagram) {
-      tl.to(diagram, { opacity: 1, scale: 1, ease: "none", duration: slice * 0.35 }, s10 + slice * 0.05);
-    }
-    tl.to(
-      nodeEls,
-      { opacity: 1, scale: 1, ease: "none", duration: slice * 0.35, stagger: 0.01 },
-      s10 + slice * 0.08,
-    );
-    tl.to(edgeEls, { opacity: 0.9, ease: "none", duration: slice * 0.3 }, s10 + slice * 0.1);
-    if (hub) {
+    morphTo(admin, finale, s10 + slice * 0.05, "settle");
+    if (destinations) {
       tl.to(
-        hub,
-        { opacity: 1, scale: 1.05, ease: "none", duration: slice * 0.25 },
-        s10 + slice * 0.12,
+        destinations,
+        { opacity: 1, y: 0, ease: "none", duration: slice * 0.28 },
+        s10 + slice * 0.35,
       );
     }
-    if (travel && marker && trail) {
-      tl.to([travel, trail], { opacity: 0.5, ease: "none", duration: slice * 0.2 }, s10);
-      tl.to(marker, { opacity: 0.7, ease: "none", duration: slice * 0.2 }, s10);
-    }
-    if (progressRail) {
-      tl.to(progressRail, { opacity: 0.5, ease: "none", duration: slice * 0.15 }, s10);
-    }
     setProgress(6, s10);
-    showProduct(destinations, s10 + slice * 0.22, { scale: 1 });
+    // Ensure diagram stays gone
+    if (diagram) {
+      tl.set(
+        diagram,
+        { visibility: "hidden", display: "none", opacity: 0 },
+        s10,
+      );
+    }
 
-    // Captions
+    // Captions (secondary to product)
     scenes.forEach((_, i) => {
       const start = i * slice;
       const cap = captions[i];
@@ -622,7 +701,7 @@ export function CeeaChapter({ content }: Props) {
       if (i > 0) {
         tl.fromTo(
           cap,
-          { opacity: 0, y: 14, filter: "blur(4px)" },
+          { opacity: 0, y: 10, filter: "blur(4px)" },
           {
             opacity: 1,
             y: 0,
@@ -643,7 +722,7 @@ export function CeeaChapter({ content }: Props) {
           cap,
           {
             opacity: 0,
-            y: -8,
+            y: -6,
             filter: "blur(3px)",
             ease: "none",
             duration: slice * (1 - READ),
@@ -757,7 +836,7 @@ export function CeeaChapter({ content }: Props) {
             </Link>
           </div>
         ) : (
-          <div className="ceea-chapter-journey">
+          <div className="ceea-chapter-journey ceea-chapter-journey--keynote">
             <div className="ceea-chapter-stage" ref={stageRef}>
               <div
                 className="ceea-chapter-atmosphere"
@@ -775,6 +854,7 @@ export function CeeaChapter({ content }: Props) {
                 ))}
               </ol>
 
+              {/* Scenes 1–2 only — fully removed from scene 3 onward */}
               <div className="ceea-chapter-diagram" data-ceea-diagram aria-hidden="true">
                 <svg
                   className="ceea-chapter-svg"
@@ -811,19 +891,6 @@ export function CeeaChapter({ content }: Props) {
                     />
                   ))}
 
-                  <path
-                    className="ceea-chapter-travel"
-                    data-ceea-travel
-                    d={TRAVEL_PATH}
-                    fill="none"
-                  />
-                  <path
-                    className="ceea-chapter-trail"
-                    data-ceea-trail
-                    d={TRAVEL_PATH}
-                    fill="none"
-                  />
-
                   {edges.slice(0, 6).map((_, i) => (
                     <circle
                       key={`p-${i}`}
@@ -851,142 +918,163 @@ export function CeeaChapter({ content }: Props) {
                       </g>
                     </g>
                   ))}
-
-                  <circle
-                    className="ceea-chapter-marker"
-                    data-ceea-marker
-                    r="2.2"
-                    cx="50"
-                    cy="18"
-                  />
                 </svg>
               </div>
 
-              {/* 03 Real course card from ceea.org.pl */}
-              <div className="ceea-product-layer ceea-product-layer--discover">
-                <ProductFrame
-                  product="discover"
-                  size="card"
-                  href={DEST.site}
-                  host="ceea.org.pl"
-                  src={SHOTS.courseCard}
-                  label={locale === "pl" ? "Karta kursu" : "Course card"}
-                />
-              </div>
-
-              {/* 04 Real registration form */}
-              <div className="ceea-product-layer ceea-product-layer--register">
-                <ProductFrame
-                  product="register"
-                  size="hero"
-                  href={`${DEST.site}/kursy/2027/neurologia_znieczulenie_regionalne_i_terapia_bolu/rejestracja/`}
-                  host="ceea.org.pl"
-                  src={SHOTS.registration}
-                  label={locale === "pl" ? "Rejestracja" : "Registration"}
-                />
-              </div>
-
-              {/* 05 Access door = public portal login */}
-              <div className="ceea-product-layer ceea-product-layer--access">
-                <ProductFrame
-                  product="access"
-                  size="device"
-                  href={DEST.portal}
-                  host="panel.ceea.org.pl"
-                  src={SHOTS.portalLogin}
-                  label={locale === "pl" ? "Wejście do portalu" : "Portal entry"}
-                />
-              </div>
-
-              {/* 06 Portal hero (dashboard slot → login fallback) */}
-              <div className="ceea-product-layer ceea-product-layer--portal">
-                <ProductFrame
-                  product="portal"
-                  size="hero"
-                  href={DEST.portal}
-                  host="panel.ceea.org.pl"
-                  src={SHOTS.portalDashboard}
-                  fallback={FALLBACK.portalDashboard}
-                  label={locale === "pl" ? "Portal uczestnika" : "Participant portal"}
-                />
-              </div>
-
-              {/* 07 Materials stack */}
-              <div
-                className="ceea-product-layer ceea-product-layer--materials"
-                data-ceea-materials
-              >
-                {materialLabels.map((item, index) => (
+              {/* Persistent keynote product stage — morphs scene to scene */}
+              <div className="ceea-product-stage" data-ceea-product-stage>
+                <div className="ceea-product-slide" data-ceea-slide="discover">
                   <ProductFrame
-                    key={item.key}
-                    product={`materials-${item.key}`}
-                    size="panel"
-                    className={`ceea-product--material ceea-product--material-${index}`}
+                    product="discover"
+                    className="ceea-product--keynote ceea-product--cardish"
+                    href={DEST.site}
+                    host="ceea.org.pl"
+                    src={SHOTS.courseCard}
+                    label={locale === "pl" ? "Karta kursu" : "Course card"}
+                  />
+                </div>
+
+                <div className="ceea-product-slide" data-ceea-slide="register">
+                  <ProductFrame
+                    product="register"
+                    className="ceea-product--keynote"
+                    href={`${DEST.site}/kursy/2027/neurologia_znieczulenie_regionalne_i_terapia_bolu/rejestracja/`}
+                    host="ceea.org.pl"
+                    src={SHOTS.registration}
+                    label={locale === "pl" ? "Rejestracja" : "Registration"}
+                  />
+                </div>
+
+                <div className="ceea-product-slide" data-ceea-slide="access">
+                  <ProductFrame
+                    product="access"
+                    className="ceea-product--keynote"
                     href={DEST.portal}
                     host="panel.ceea.org.pl"
-                    src={item.src}
-                    fallback={FALLBACK.materialsPdf}
-                    label={item.label}
+                    src={SHOTS.portalLogin}
+                    label={locale === "pl" ? "Wejście do portalu" : "Portal entry"}
                   />
-                ))}
-              </div>
+                </div>
 
-              {/* 08 Certificate */}
-              <div className="ceea-product-layer ceea-product-layer--certificate">
-                <ProductFrame
-                  product="certificate"
-                  size="device"
-                  href={DEST.portal}
-                  host="panel.ceea.org.pl"
-                  src={SHOTS.certificate}
-                  fallback={FALLBACK.certificate}
-                  label={locale === "pl" ? "Certyfikat" : "Certificate"}
-                />
-              </div>
+                <div className="ceea-product-slide" data-ceea-slide="portal">
+                  <ProductFrame
+                    product="portal"
+                    className="ceea-product--keynote"
+                    href={DEST.portal}
+                    host="panel.ceea.org.pl"
+                    src={SHOTS.portalDashboard}
+                    fallback={FALLBACK.portalDashboard}
+                    label={locale === "pl" ? "Portal uczestnika" : "Participant portal"}
+                  />
+                </div>
 
-              {/* 09 Admin panel hero */}
-              <div className="ceea-product-layer ceea-product-layer--admin">
-                <ProductFrame
-                  product="admin"
-                  size="hero"
-                  href={DEST.admin}
-                  host="panel.ceea.org.pl/ceea-poznan-admin"
-                  src={SHOTS.admin}
-                  fallback={FALLBACK.admin}
-                  label={locale === "pl" ? "Panel administracji" : "Admin panel"}
-                />
-              </div>
+                <div
+                  className="ceea-product-slide ceea-product-slide--materials"
+                  data-ceea-slide="materials"
+                >
+                  <div className="ceea-materials-grid">
+                    {materialLabels.map((item) => (
+                      <div key={item.key} data-ceea-material-tile>
+                        <ProductFrame
+                          product={`materials-${item.key}`}
+                          className="ceea-product--keynote ceea-product--tile"
+                          href={DEST.portal}
+                          host="panel.ceea.org.pl"
+                          src={item.src}
+                          fallback={FALLBACK.materialsPdf}
+                          label={item.label}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
 
-              {/* 10 Destinations strip */}
-              <div
-                className="ceea-chapter-destinations ceea-product-layer ceea-product-layer--destinations"
-                data-ceea-destinations
-              >
-                <p>{chapter.finalLinksLabel}</p>
-                <div className="ceea-chapter-dest-row">
-                  <a href={DEST.site} target="_blank" rel="noopener noreferrer">
-                    <span className="ceea-dest-chip">
-                      <span>ceea.org.pl</span>
-                      <ExternalIcon />
-                    </span>
-                  </a>
-                  <a href={DEST.portal} target="_blank" rel="noopener noreferrer">
-                    <span className="ceea-dest-chip">
-                      <span>panel.ceea.org.pl</span>
-                      <ExternalIcon />
-                    </span>
-                  </a>
-                  <a href={DEST.admin} target="_blank" rel="noopener noreferrer">
-                    <span className="ceea-dest-chip">
-                      <span>…/ceea-poznan-admin</span>
-                      <ExternalIcon />
-                    </span>
-                  </a>
+                <div className="ceea-product-slide" data-ceea-slide="certificate">
+                  <ProductFrame
+                    product="certificate"
+                    className="ceea-product--keynote"
+                    href={DEST.portal}
+                    host="panel.ceea.org.pl"
+                    src={SHOTS.certificate}
+                    fallback={FALLBACK.certificate}
+                    label={locale === "pl" ? "Certyfikat" : "Certificate"}
+                  />
+                </div>
+
+                <div className="ceea-product-slide" data-ceea-slide="admin">
+                  <ProductFrame
+                    product="admin"
+                    className="ceea-product--keynote"
+                    href={DEST.admin}
+                    host="panel.ceea.org.pl/ceea-poznan-admin"
+                    src={SHOTS.admin}
+                    fallback={FALLBACK.admin}
+                    label={locale === "pl" ? "Panel administracji" : "Admin panel"}
+                  />
+                </div>
+
+                <div
+                  className="ceea-product-slide ceea-product-slide--finale"
+                  data-ceea-slide="finale"
+                >
+                  <div className="ceea-finale-products">
+                    <ProductFrame
+                      product="finale-site"
+                      className="ceea-product--finale"
+                      href={DEST.site}
+                      host="ceea.org.pl"
+                      src={SHOTS.courseCard}
+                      label={locale === "pl" ? "Strona" : "Site"}
+                    />
+                    <ProductFrame
+                      product="finale-portal"
+                      className="ceea-product--finale"
+                      href={DEST.portal}
+                      host="panel.ceea.org.pl"
+                      src={SHOTS.portalLogin}
+                      label={locale === "pl" ? "Portal" : "Portal"}
+                    />
+                    <ProductFrame
+                      product="finale-admin"
+                      className="ceea-product--finale"
+                      href={DEST.admin}
+                      host="panel.ceea.org.pl/ceea-poznan-admin"
+                      src={SHOTS.admin}
+                      fallback={FALLBACK.admin}
+                      label={locale === "pl" ? "Admin" : "Admin"}
+                    />
+                  </div>
+                  <div className="ceea-chapter-destinations" data-ceea-destinations>
+                    <p>{chapter.finalLinksLabel}</p>
+                    <div className="ceea-chapter-dest-row">
+                      <a href={DEST.site} target="_blank" rel="noopener noreferrer">
+                        <span className="ceea-dest-chip">
+                          <span>ceea.org.pl</span>
+                          <ExternalIcon />
+                        </span>
+                      </a>
+                      <a href={DEST.portal} target="_blank" rel="noopener noreferrer">
+                        <span className="ceea-dest-chip">
+                          <span>panel.ceea.org.pl</span>
+                          <ExternalIcon />
+                        </span>
+                      </a>
+                      <a href={DEST.admin} target="_blank" rel="noopener noreferrer">
+                        <span className="ceea-dest-chip">
+                          <span>…/ceea-poznan-admin</span>
+                          <ExternalIcon />
+                        </span>
+                      </a>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <div className="ceea-chapter-captions" ref={captionsRef}>
+            <div
+              className="ceea-chapter-captions ceea-chapter-captions--keynote"
+              ref={captionsRef}
+            >
               {scenes.map((scene) => (
                 <div
                   key={scene.id}
