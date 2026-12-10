@@ -3,7 +3,7 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type SyntheticEvent } from "react";
 import type { Content } from "../content";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 
@@ -13,9 +13,37 @@ gsap.registerPlugin(ScrollTrigger);
 export const CEEA_SCROLL_VH = 2000;
 export const CEEA_SCRUB = 1.25;
 
+const DEST = {
+  site: "https://ceea.org.pl",
+  portal: "https://panel.ceea.org.pl",
+  admin: "https://panel.ceea.org.pl/ceea-poznan-admin",
+} as const;
+
+/**
+ * Real CEEA product shots. Private/login-gated filenames are drop-in slots:
+ * replace the file in public/projects/ceea/ — no code change.
+ * Until Karol supplies them, slots currently hold the best public capture.
+ */
 const SHOTS = {
-  portal: "/projects/ceea/participant-portal.webp",
-  admin: "/projects/ceea/admin-panel.webp",
+  courseCard: "/projects/ceea/course-card.webp",
+  registration: "/projects/ceea/registration-form.webp",
+  portalLogin: "/projects/ceea/portal-login.webp",
+  portalDashboard: "/projects/ceea/portal-dashboard.webp",
+  materialsPdf: "/projects/ceea/materials-pdf.webp",
+  materialsVideo: "/projects/ceea/materials-video.webp",
+  materialsPresentation: "/projects/ceea/materials-presentation.webp",
+  certificate: "/projects/ceea/certificate-sample.webp",
+  admin: "/projects/ceea/admin-overview.webp",
+  adminFaq: "/projects/ceea/admin-panel.webp",
+} as const;
+
+const FALLBACK = {
+  portalDashboard: SHOTS.portalLogin,
+  materialsPdf: SHOTS.portalLogin,
+  materialsVideo: SHOTS.portalLogin,
+  materialsPresentation: SHOTS.portalLogin,
+  certificate: SHOTS.portalLogin,
+  admin: SHOTS.adminFaq,
 } as const;
 
 const NODE_IDS = [
@@ -30,8 +58,7 @@ const NODE_IDS = [
 type NodeId = (typeof NODE_IDS)[number];
 
 /** Marker path through the ecosystem (viewBox 100×100). */
-const TRAVEL_PATH =
-  "M50 18 L22 38 L30 52 L22 68 L50 78 L78 68";
+const TRAVEL_PATH = "M50 18 L22 38 L30 52 L22 68 L50 78 L78 68";
 
 type Props = {
   content: Content;
@@ -58,50 +85,69 @@ function ExternalIcon() {
   );
 }
 
-function ProjectCta({
-  href,
-  label,
-  openLabel,
-  external,
-}: {
+function useShotFallback(fallback: string) {
+  return (event: SyntheticEvent<HTMLImageElement>) => {
+    const img = event.currentTarget;
+    if (img.dataset.fallbackApplied === "1") return;
+    img.dataset.fallbackApplied = "1";
+    img.src = fallback;
+  };
+}
+
+type ProductFrameProps = {
   href: string;
-  label: string;
-  openLabel: string;
-  external?: boolean;
-}) {
-  if (external) {
-    return (
-      <div className="ceea-chapter-cta-row">
-        <a
-          className="ceea-chapter-cta"
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span>{label}</span>
-          <ExternalIcon />
-        </a>
-        <a
-          className="ceea-chapter-cta ceea-chapter-cta--ghost"
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span>{openLabel}</span>
-          <ExternalIcon />
-        </a>
-      </div>
-    );
-  }
+  host: string;
+  src: string;
+  fallback?: string;
+  product: string;
+  size?: "card" | "device" | "hero" | "panel";
+  className?: string;
+  label?: string;
+};
+
+function ProductFrame({
+  href,
+  host,
+  src,
+  fallback,
+  product,
+  size = "device",
+  className = "",
+  label,
+}: ProductFrameProps) {
+  const onError = useShotFallback(fallback ?? src);
   return (
-    <Link className="ceea-chapter-cta" href={href}>
-      {label}
-    </Link>
+    <a
+      className={`ceea-product ceea-product--${size} ${className}`.trim()}
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-ceea-product={product}
+      aria-label={`${host} — ${label ?? host}`}
+    >
+      <span className="ceea-product-chrome">
+        <span className="ceea-product-traffic" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </span>
+        <span className="ceea-product-url">
+          <span>{host}</span>
+          <ExternalIcon />
+        </span>
+      </span>
+      <span className="ceea-product-screen">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt="" onError={onError} />
+      </span>
+      {label ? <span className="ceea-product-caption">{label}</span> : null}
+    </a>
   );
 }
 
 /**
- * Homepage CEEA — scenes 1–2 locked; 3–10 = one participant’s journey.
+ * Homepage CEEA — scenes 1–2 locked; 3–10 = one participant’s journey
+ * with real product frames as heroes.
  */
 export function CeeaChapter({ content }: Props) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -136,27 +182,33 @@ export function CeeaChapter({ content }: Props) {
     const travel = stage.querySelector<SVGPathElement>("[data-ceea-travel]");
     const marker = stage.querySelector<SVGCircleElement>("[data-ceea-marker]");
     const trail = stage.querySelector<SVGPathElement>("[data-ceea-trail]");
-    const cards = stage.querySelector<HTMLElement>("[data-ceea-cards]");
-    const cardEls = Array.from(
-      stage.querySelectorAll<HTMLElement>("[data-ceea-card]"),
-    );
-    const register = stage.querySelector<HTMLElement>("[data-ceea-register]");
-    const accessBadge = stage.querySelector<HTMLElement>("[data-ceea-access-badge]");
+    const diagram = stage.querySelector<HTMLElement>("[data-ceea-diagram]");
+    const discover = stage.querySelector<HTMLElement>('[data-ceea-product="discover"]');
+    const register = stage.querySelector<HTMLElement>('[data-ceea-product="register"]');
+    const access = stage.querySelector<HTMLElement>('[data-ceea-product="access"]');
+    const portal = stage.querySelector<HTMLElement>('[data-ceea-product="portal"]');
     const materials = stage.querySelector<HTMLElement>("[data-ceea-materials]");
-    const certificate = stage.querySelector<HTMLElement>("[data-ceea-certificate]");
-    const adminBoard = stage.querySelector<HTMLElement>("[data-ceea-admin-board]");
-    const finalLinks = stage.querySelector<HTMLElement>("[data-ceea-final-links]");
+    const certificate = stage.querySelector<HTMLElement>(
+      '[data-ceea-product="certificate"]',
+    );
+    const admin = stage.querySelector<HTMLElement>('[data-ceea-product="admin"]');
+    const destinations = stage.querySelector<HTMLElement>("[data-ceea-destinations]");
     const progressSteps = Array.from(
       stage.querySelectorAll<HTMLElement>("[data-ceea-progress-step]"),
     );
     const progressRail = stage.querySelector<HTMLElement>("[data-ceea-progress]");
-    const supportPortal = stage.querySelector<HTMLElement>(
-      '[data-ceea-support="portal"]',
-    );
-    const supportAdmin = stage.querySelector<HTMLElement>(
-      '[data-ceea-support="admin"]',
-    );
     const atmosphere = stage.querySelector<HTMLElement>("[data-ceea-atmosphere]");
+
+    const productEls = [
+      discover,
+      register,
+      access,
+      portal,
+      materials,
+      certificate,
+      admin,
+      destinations,
+    ].filter(Boolean) as HTMLElement[];
 
     const mobile = window.matchMedia("(max-width: 800px)").matches;
     const totalVh = mobile ? Math.round(CEEA_SCROLL_VH * 0.85) : CEEA_SCROLL_VH;
@@ -176,23 +228,13 @@ export function CeeaChapter({ content }: Props) {
     gsap.set(nodeEls, { opacity: 0, scale: 0.7, transformOrigin: "50% 50%" });
     gsap.set(edgeEls, { opacity: 0, strokeDashoffset: 120 });
     gsap.set(packetEls, { opacity: 0 });
-    gsap.set(
-      [cards, register, accessBadge, materials, certificate, adminBoard, finalLinks].filter(
-        Boolean,
-      ),
-      { opacity: 0, y: 16 },
-    );
-    gsap.set(cardEls, { opacity: 0, y: 20, rotateX: 8 });
+    gsap.set(productEls, { opacity: 0, y: 18, scale: 0.96 });
     gsap.set(progressSteps, { opacity: 0.28 });
     gsap.set(progressRail, { opacity: 0 });
-    gsap.set([supportPortal, supportAdmin].filter(Boolean), {
-      opacity: 0,
-      scale: 0.9,
-      y: 14,
-    });
     gsap.set([travel, trail, marker].filter(Boolean), { opacity: 0 });
     if (hub) gsap.set(hub, { opacity: 0.35, scale: 0.9, transformOrigin: "50% 50%" });
     if (atmosphere) atmosphere.setAttribute("data-mood", "map");
+    if (diagram) gsap.set(diagram, { opacity: 1, scale: 1 });
 
     const travelLen = travel?.getTotalLength?.() ?? 200;
     if (trail) {
@@ -241,9 +283,7 @@ export function CeeaChapter({ content }: Props) {
           },
           at,
         );
-        if (i < activeCount) step.setAttribute("data-active", "true");
       });
-      // Use onStart to toggle data-active cleanly per beat
       tl.call(
         () => {
           progressSteps.forEach((step, i) => {
@@ -277,6 +317,34 @@ export function CeeaChapter({ content }: Props) {
             }
           },
         },
+        at,
+      );
+    };
+
+    const showProduct = (
+      el: HTMLElement | null,
+      at: number,
+      opts: { scale?: number; y?: number; dur?: number } = {},
+    ) => {
+      if (!el) return;
+      tl.to(
+        el,
+        {
+          opacity: 1,
+          y: opts.y ?? 0,
+          scale: opts.scale ?? 1,
+          ease: "none",
+          duration: opts.dur ?? slice * 0.28,
+        },
+        at,
+      );
+    };
+
+    const hideProduct = (el: HTMLElement | null, at: number) => {
+      if (!el) return;
+      tl.to(
+        el,
+        { opacity: 0, y: -12, scale: 0.96, ease: "none", duration: slice * 0.16 },
         at,
       );
     };
@@ -342,228 +410,186 @@ export function CeeaChapter({ content }: Props) {
         slice + slice * 0.82,
       );
     });
-    // Introduce travel trail faintly at end of flow
     if (travel && marker && trail) {
-      tl.to([travel, trail, marker], { opacity: 0.35, ease: "none", duration: slice * 0.2 }, slice + slice * 0.75);
+      tl.to(
+        [travel, trail, marker],
+        { opacity: 0.35, ease: "none", duration: slice * 0.2 },
+        slice + slice * 0.75,
+      );
     }
     if (progressRail) {
-      tl.to(progressRail, { opacity: 0.5, ease: "none", duration: slice * 0.2 }, slice + slice * 0.8);
+      tl.to(
+        progressRail,
+        { opacity: 0.5, ease: "none", duration: slice * 0.2 },
+        slice + slice * 0.8,
+      );
     }
 
-    // ========== 03 Discover — course cards ==========
+    // ========== 03 Discover — real course card ==========
     const s3 = slice * 2;
     setMood("discover", s3);
     setProgress(1, s3 + slice * 0.05);
     tl.to(packetEls, { opacity: 0, duration: slice * 0.08 }, s3);
-    tl.to(edgeEls, { opacity: 0.22, ease: "none", duration: slice * 0.18 }, s3);
+    tl.to(edgeEls, { opacity: 0.18, ease: "none", duration: slice * 0.18 }, s3);
+    if (diagram) {
+      tl.to(diagram, { opacity: 0.42, scale: 0.94, ease: "none", duration: slice * 0.22 }, s3);
+    }
     const coursesNode = nodeById("courses");
     tl.to(
       nodeEls.filter((n) => n !== coursesNode),
-      { opacity: 0.18, scale: 0.92, ease: "none", duration: slice * 0.18 },
+      { opacity: 0.16, scale: 0.9, ease: "none", duration: slice * 0.18 },
       s3,
     );
     if (coursesNode) {
       tl.to(
         coursesNode,
-        { opacity: 1, scale: 1.3, ease: "none", duration: slice * 0.22 },
+        { opacity: 1, scale: 1.28, ease: "none", duration: slice * 0.22 },
         s3 + slice * 0.05,
       );
     }
-    if (cards) {
-      tl.to(cards, { opacity: 1, y: 0, ease: "none", duration: slice * 0.2 }, s3 + slice * 0.05);
-    }
-    tl.to(
-      cardEls,
-      {
-        opacity: 1,
-        y: 0,
-        rotateX: 0,
-        ease: "none",
-        duration: slice * 0.28,
-        stagger: 0.03,
-      },
-      s3 + slice * 0.08,
-    );
+    showProduct(discover, s3 + slice * 0.06, { scale: 1 });
     if (travel && marker && trail) {
-      tl.to([travel, trail, marker], { opacity: 0.9, ease: "none", duration: slice * 0.18 }, s3);
+      tl.to(
+        [travel, trail, marker],
+        { opacity: 0.85, ease: "none", duration: slice * 0.18 },
+        s3,
+      );
     }
     moveMarker(0, 0.2, s3 + slice * 0.12, slice * 0.5);
     if (progressRail) {
       tl.to(progressRail, { opacity: 1, ease: "none", duration: slice * 0.12 }, s3);
     }
 
-    // ========== 04 Register ==========
+    // ========== 04 Register — real registration form ==========
     const s4 = slice * 3;
     setMood("register", s4);
     setProgress(2, s4 + slice * 0.08);
-    if (cards) {
-      tl.to(cards, { opacity: 0, y: -10, ease: "none", duration: slice * 0.2 }, s4);
-    }
-    if (register) {
-      tl.to(
-        register,
-        { opacity: 1, y: 0, ease: "none", duration: slice * 0.3 },
-        s4 + slice * 0.15,
-      );
-    }
+    hideProduct(discover, s4);
+    showProduct(register, s4 + slice * 0.12, { scale: 1 });
     tl.to(
       [nodeById("courses"), nodeById("participants")].filter(Boolean),
-      { opacity: 1, scale: 1.15, ease: "none", duration: slice * 0.25 },
+      { opacity: 1, scale: 1.12, ease: "none", duration: slice * 0.25 },
       s4 + slice * 0.1,
     );
     moveMarker(0.18, 0.32, s4 + slice * 0.15, slice * 0.5);
 
-    // ========== 05 Access ==========
+    // ========== 05 Access — portal login as access door ==========
     const s5 = slice * 4;
     setMood("access", s5);
     setProgress(3, s5 + slice * 0.08);
-    if (register) {
-      tl.to(register, { opacity: 0, y: -10, ease: "none", duration: slice * 0.18 }, s5);
-    }
+    hideProduct(register, s5);
     const accessNode = nodeById("access");
-    tl.to(nodeEls, { opacity: 0.2, scale: 0.92, ease: "none", duration: slice * 0.2 }, s5);
+    tl.to(nodeEls, { opacity: 0.18, scale: 0.9, ease: "none", duration: slice * 0.2 }, s5);
     if (accessNode) {
       tl.to(
         accessNode,
-        { opacity: 1, scale: 1.35, ease: "none", duration: slice * 0.3 },
-        s5 + slice * 0.12,
+        { opacity: 1, scale: 1.32, ease: "none", duration: slice * 0.28 },
+        s5 + slice * 0.1,
       );
     }
-    if (accessBadge) {
-      tl.to(
-        accessBadge,
-        { opacity: 1, y: 0, ease: "none", duration: slice * 0.28 },
-        s5 + slice * 0.2,
-      );
-    }
-    moveMarker(0.32, 0.05, s5 + slice * 0.15, slice * 0.45); // back toward access node visually via path start area
+    showProduct(access, s5 + slice * 0.14, { scale: 1 });
+    moveMarker(0.32, 0.05, s5 + slice * 0.15, slice * 0.45);
 
-    // ========== 06 Portal ==========
+    // ========== 06 Portal — large device, zoom/focus ==========
     const s6 = slice * 5;
     setMood("portal", s6);
     setProgress(4, s6 + slice * 0.08);
-    if (accessBadge) {
-      tl.to(accessBadge, { opacity: 0, y: -8, ease: "none", duration: slice * 0.15 }, s6);
+    hideProduct(access, s6);
+    if (diagram) {
+      tl.to(diagram, { opacity: 0.28, scale: 0.9, ease: "none", duration: slice * 0.22 }, s6);
     }
     tl.to(
       [nodeById("access"), nodeById("participants")].filter(Boolean),
-      { opacity: 1, scale: 1.2, ease: "none", duration: slice * 0.25 },
-      s6 + slice * 0.1,
+      { opacity: 0.85, scale: 1.1, ease: "none", duration: slice * 0.22 },
+      s6 + slice * 0.08,
     );
-    moveMarker(0.05, 0.45, s6 + slice * 0.15, slice * 0.45);
-    // Small supporting login shot — late only
-    if (supportPortal) {
+    if (portal) {
+      tl.fromTo(
+        portal,
+        { opacity: 0, y: 22, scale: 0.88 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1.04,
+          ease: "none",
+          duration: slice * 0.4,
+        },
+        s6 + slice * 0.1,
+      );
       tl.to(
-        supportPortal,
-        { opacity: 0.85, scale: 1, y: 0, ease: "none", duration: slice * 0.25 },
-        s6 + slice * 0.55,
+        portal,
+        { scale: 1.08, ease: "none", duration: slice * 0.35 },
+        s6 + slice * 0.5,
       );
     }
+    moveMarker(0.05, 0.45, s6 + slice * 0.15, slice * 0.45);
 
-    // ========== 07 Materials ==========
+    // ========== 07 Materials — real material slots ==========
     const s7 = slice * 6;
     setMood("materials", s7);
     setProgress(5, s7 + slice * 0.08);
-    if (supportPortal) {
-      tl.to(
-        supportPortal,
-        { opacity: 0, scale: 0.92, y: 10, ease: "none", duration: slice * 0.15 },
-        s7,
-      );
+    hideProduct(portal, s7);
+    if (diagram) {
+      tl.to(diagram, { opacity: 0.38, scale: 0.92, ease: "none", duration: slice * 0.18 }, s7);
     }
     const materialsNode = nodeById("materials");
-    tl.to(nodeEls, { opacity: 0.2, ease: "none", duration: slice * 0.18 }, s7);
+    tl.to(nodeEls, { opacity: 0.16, ease: "none", duration: slice * 0.18 }, s7);
     if (materialsNode) {
       tl.to(
         materialsNode,
-        { opacity: 1, scale: 1.28, ease: "none", duration: slice * 0.25 },
+        { opacity: 1, scale: 1.26, ease: "none", duration: slice * 0.24 },
         s7 + slice * 0.1,
       );
     }
-    if (materials) {
-      tl.to(
-        materials,
-        { opacity: 1, y: 0, ease: "none", duration: slice * 0.3 },
-        s7 + slice * 0.18,
-      );
-    }
+    showProduct(materials, s7 + slice * 0.14, { scale: 1 });
     moveMarker(0.45, 0.62, s7 + slice * 0.15, slice * 0.45);
 
     // ========== 08 Certificate ==========
     const s8 = slice * 7;
     setMood("certificate", s8);
     setProgress(6, s8 + slice * 0.08);
-    if (materials) {
-      tl.to(materials, { opacity: 0, y: -10, ease: "none", duration: slice * 0.18 }, s8);
-    }
+    hideProduct(materials, s8);
     const certNode = nodeById("certificates");
-    tl.to(nodeEls, { opacity: 0.2, ease: "none", duration: slice * 0.18 }, s8);
+    tl.to(nodeEls, { opacity: 0.16, ease: "none", duration: slice * 0.18 }, s8);
     if (certNode) {
       tl.to(
         certNode,
-        { opacity: 1, scale: 1.3, ease: "none", duration: slice * 0.25 },
+        { opacity: 1, scale: 1.28, ease: "none", duration: slice * 0.24 },
         s8 + slice * 0.1,
       );
     }
-    if (certificate) {
-      tl.to(
-        certificate,
-        { opacity: 1, y: 0, ease: "none", duration: slice * 0.3 },
-        s8 + slice * 0.18,
-      );
-    }
+    showProduct(certificate, s8 + slice * 0.14, { scale: 1 });
     moveMarker(0.62, 0.82, s8 + slice * 0.15, slice * 0.45);
 
-    // ========== 09 Admin ==========
+    // ========== 09 Admin — admin panel as hero ==========
     const s9 = slice * 8;
     setMood("admin", s9);
-    if (certificate) {
-      tl.to(certificate, { opacity: 0, y: -10, ease: "none", duration: slice * 0.15 }, s9);
-    }
+    hideProduct(certificate, s9);
     if (progressRail) {
       tl.to(progressRail, { opacity: 0.35, ease: "none", duration: slice * 0.15 }, s9);
     }
+    if (diagram) {
+      tl.to(diagram, { opacity: 0.34, scale: 0.92, ease: "none", duration: slice * 0.2 }, s9);
+    }
     const adminNode = nodeById("administration");
-    tl.to(nodeEls, { opacity: 0.35, scale: 1, ease: "none", duration: slice * 0.25 }, s9);
+    tl.to(nodeEls, { opacity: 0.28, scale: 1, ease: "none", duration: slice * 0.22 }, s9);
     if (adminNode) {
       tl.to(
         adminNode,
-        { opacity: 1, scale: 1.32, ease: "none", duration: slice * 0.28 },
+        { opacity: 1, scale: 1.3, ease: "none", duration: slice * 0.26 },
         s9 + slice * 0.1,
       );
     }
-    tl.to(edgeEls, { opacity: 0.55, ease: "none", duration: slice * 0.25 }, s9 + slice * 0.12);
-    if (adminBoard) {
-      tl.to(
-        adminBoard,
-        { opacity: 1, y: 0, ease: "none", duration: slice * 0.3 },
-        s9 + slice * 0.18,
-      );
-    }
+    tl.to(edgeEls, { opacity: 0.4, ease: "none", duration: slice * 0.22 }, s9 + slice * 0.1);
+    showProduct(admin, s9 + slice * 0.14, { scale: 1.02 });
     moveMarker(0.82, 1, s9 + slice * 0.15, slice * 0.4);
-    if (supportAdmin) {
-      tl.to(
-        supportAdmin,
-        { opacity: 0.8, scale: 1, y: 0, ease: "none", duration: slice * 0.25 },
-        s9 + slice * 0.55,
-      );
-    }
 
-    // ========== 10 Unite ==========
+    // ========== 10 Unite — destinations strip ==========
     const s10 = slice * 9;
     setMood("unite", s10);
-    if (supportAdmin) {
-      tl.to(
-        supportAdmin,
-        { opacity: 0, scale: 0.9, y: 8, ease: "none", duration: slice * 0.12 },
-        s10,
-      );
-    }
-    if (adminBoard) {
-      tl.to(adminBoard, { opacity: 0, y: -10, ease: "none", duration: slice * 0.12 }, s10);
-    }
-    if (supportPortal) {
-      tl.to(supportPortal, { opacity: 0, duration: slice * 0.1 }, s10);
+    hideProduct(admin, s10);
+    if (diagram) {
+      tl.to(diagram, { opacity: 1, scale: 1, ease: "none", duration: slice * 0.35 }, s10 + slice * 0.05);
     }
     tl.to(
       nodeEls,
@@ -572,7 +598,11 @@ export function CeeaChapter({ content }: Props) {
     );
     tl.to(edgeEls, { opacity: 0.9, ease: "none", duration: slice * 0.3 }, s10 + slice * 0.1);
     if (hub) {
-      tl.to(hub, { opacity: 1, scale: 1.05, ease: "none", duration: slice * 0.25 }, s10 + slice * 0.12);
+      tl.to(
+        hub,
+        { opacity: 1, scale: 1.05, ease: "none", duration: slice * 0.25 },
+        s10 + slice * 0.12,
+      );
     }
     if (travel && marker && trail) {
       tl.to([travel, trail], { opacity: 0.5, ease: "none", duration: slice * 0.2 }, s10);
@@ -582,13 +612,7 @@ export function CeeaChapter({ content }: Props) {
       tl.to(progressRail, { opacity: 0.5, ease: "none", duration: slice * 0.15 }, s10);
     }
     setProgress(6, s10);
-    if (finalLinks) {
-      tl.to(
-        finalLinks,
-        { opacity: 1, y: 0, ease: "none", duration: slice * 0.3 },
-        s10 + slice * 0.25,
-      );
-    }
+    showProduct(destinations, s10 + slice * 0.22, { scale: 1 });
 
     // Captions
     scenes.forEach((_, i) => {
@@ -658,43 +682,24 @@ export function CeeaChapter({ content }: Props) {
 
   const materialLabels =
     locale === "pl"
-      ? ["PDF", "Wideo", "Prezentacja"]
-      : ["PDF", "Video", "Presentation"];
-
-  const adminRows =
-    locale === "pl"
       ? [
-          `${nodes.courses} · ${nodes.participants}`,
-          `${nodes.access} · ${nodes.materials}`,
-          nodes.certificates,
+          { key: "pdf" as const, label: "PDF", src: SHOTS.materialsPdf },
+          { key: "video" as const, label: "Wideo", src: SHOTS.materialsVideo },
+          {
+            key: "presentation" as const,
+            label: "Prezentacja",
+            src: SHOTS.materialsPresentation,
+          },
         ]
       : [
-          `${nodes.courses} · ${nodes.participants}`,
-          `${nodes.access} · ${nodes.materials}`,
-          nodes.certificates,
+          { key: "pdf" as const, label: "PDF", src: SHOTS.materialsPdf },
+          { key: "video" as const, label: "Video", src: SHOTS.materialsVideo },
+          {
+            key: "presentation" as const,
+            label: "Presentation",
+            src: SHOTS.materialsPresentation,
+          },
         ];
-
-  const renderSceneCtas = (scene: (typeof scenes)[number]) => {
-    if (!scene.ctaHref || !scene.ctaLabel) return null;
-    return (
-      <>
-        <ProjectCta
-          href={scene.ctaHref}
-          label={scene.ctaLabel}
-          openLabel={chapter.openProjectLabel}
-          external={scene.ctaExternal}
-        />
-        {scene.ctaHref2 && scene.ctaLabel2 ? (
-          <ProjectCta
-            href={scene.ctaHref2}
-            label={scene.ctaLabel2}
-            openLabel={chapter.openProjectLabel}
-            external
-          />
-        ) : null}
-      </>
-    );
-  };
 
   return (
     <section
@@ -727,40 +732,25 @@ export function CeeaChapter({ content }: Props) {
                   </strong>
                   <span>{scene.headline}</span>
                   <span>{scene.detail}</span>
-                  {renderSceneCtas(scene)}
                 </li>
               ))}
             </ul>
-            <div className="ceea-chapter-cta-row">
-              <a
-                className="ceea-chapter-cta"
-                href="https://ceea.org.pl"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span>{locale === "pl" ? "Odwiedź CEEA" : "Visit CEEA"}</span>
-                <ExternalIcon />
-              </a>
-              <a
-                className="ceea-chapter-cta"
-                href="https://panel.ceea.org.pl"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span>
-                  {locale === "pl" ? "Portal uczestnika" : "Participant portal"}
-                </span>
-                <ExternalIcon />
-              </a>
-              <a
-                className="ceea-chapter-cta"
-                href="https://panel.ceea.org.pl/ceea-poznan-admin"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span>{locale === "pl" ? "Panel admina" : "Admin panel"}</span>
-                <ExternalIcon />
-              </a>
+            <div className="ceea-chapter-destinations is-static" data-ceea-destinations>
+              <p>{chapter.finalLinksLabel}</p>
+              <div className="ceea-chapter-dest-row">
+                <a href={DEST.site} target="_blank" rel="noopener noreferrer">
+                  <span>ceea.org.pl</span>
+                  <ExternalIcon />
+                </a>
+                <a href={DEST.portal} target="_blank" rel="noopener noreferrer">
+                  <span>panel.ceea.org.pl</span>
+                  <ExternalIcon />
+                </a>
+                <a href={DEST.admin} target="_blank" rel="noopener noreferrer">
+                  <span>panel.ceea.org.pl/ceea-poznan-admin</span>
+                  <ExternalIcon />
+                </a>
+              </div>
             </div>
             <Link className="ceea-chapter-cta" href={chapter.ecosystemLinkHref}>
               {chapter.ecosystemLinkLabel}
@@ -785,7 +775,7 @@ export function CeeaChapter({ content }: Props) {
                 ))}
               </ol>
 
-              <div className="ceea-chapter-diagram" aria-hidden="true">
+              <div className="ceea-chapter-diagram" data-ceea-diagram aria-hidden="true">
                 <svg
                   className="ceea-chapter-svg"
                   viewBox="0 0 100 100"
@@ -870,126 +860,129 @@ export function CeeaChapter({ content }: Props) {
                     cy="18"
                   />
                 </svg>
+              </div>
 
-                {/* 03 Course cards */}
-                <div className="ceea-chapter-cards" data-ceea-cards>
-                  {chapter.courseCards.map((title, i) => (
-                    <article key={title} className="ceea-chapter-course-card" data-ceea-card>
-                      <span>{String(i + 1).padStart(2, "0")}</span>
-                      <strong>{title}</strong>
-                      <em>{nodes.courses}</em>
-                    </article>
-                  ))}
-                </div>
+              {/* 03 Real course card from ceea.org.pl */}
+              <div className="ceea-product-layer ceea-product-layer--discover">
+                <ProductFrame
+                  product="discover"
+                  size="card"
+                  href={DEST.site}
+                  host="ceea.org.pl"
+                  src={SHOTS.courseCard}
+                  label={locale === "pl" ? "Karta kursu" : "Course card"}
+                />
+              </div>
 
-                {/* 04 Registration artifact */}
-                <div className="ceea-chapter-register" data-ceea-register>
-                  <p className="ceea-chapter-artifact-kicker">
-                    {locale === "pl" ? "Zapis" : "Registration"}
-                  </p>
-                  <strong>
-                    {locale === "pl" ? "Uczestnik ↔ Kurs" : "Participant ↔ Course"}
-                  </strong>
-                  <span>
-                    {locale === "pl"
-                      ? "Zgłoszenie wchodzi do ekosystemu"
-                      : "Enrolment enters the ecosystem"}
-                  </span>
-                </div>
+              {/* 04 Real registration form */}
+              <div className="ceea-product-layer ceea-product-layer--register">
+                <ProductFrame
+                  product="register"
+                  size="hero"
+                  href={`${DEST.site}/kursy/2027/neurologia_znieczulenie_regionalne_i_terapia_bolu/rejestracja/`}
+                  host="ceea.org.pl"
+                  src={SHOTS.registration}
+                  label={locale === "pl" ? "Rejestracja" : "Registration"}
+                />
+              </div>
 
-                {/* 05 Access badge */}
-                <div className="ceea-chapter-access-badge" data-ceea-access-badge>
-                  <strong>{nodes.access}</strong>
-                  <span>
-                    {locale === "pl" ? "Wejście otwarte" : "Entry unlocked"}
-                  </span>
-                </div>
+              {/* 05 Access door = public portal login */}
+              <div className="ceea-product-layer ceea-product-layer--access">
+                <ProductFrame
+                  product="access"
+                  size="device"
+                  href={DEST.portal}
+                  host="panel.ceea.org.pl"
+                  src={SHOTS.portalLogin}
+                  label={locale === "pl" ? "Wejście do portalu" : "Portal entry"}
+                />
+              </div>
 
-                {/* 07 Materials stack */}
-                <div className="ceea-chapter-materials" data-ceea-materials>
-                  {materialLabels.map((label) => (
-                    <div key={label} className="ceea-chapter-material-sheet">
-                      {label}
-                    </div>
-                  ))}
-                </div>
+              {/* 06 Portal hero (dashboard slot → login fallback) */}
+              <div className="ceea-product-layer ceea-product-layer--portal">
+                <ProductFrame
+                  product="portal"
+                  size="hero"
+                  href={DEST.portal}
+                  host="panel.ceea.org.pl"
+                  src={SHOTS.portalDashboard}
+                  fallback={FALLBACK.portalDashboard}
+                  label={locale === "pl" ? "Portal uczestnika" : "Participant portal"}
+                />
+              </div>
 
-                {/* 08 Certificate */}
-                <div className="ceea-chapter-certificate" data-ceea-certificate>
-                  <p>{nodes.certificates}</p>
-                  <strong>
-                    {locale === "pl" ? "Certyfikat ukończenia" : "Completion certificate"}
-                  </strong>
-                  <span>
-                    {locale === "pl" ? "W ekosystemie CEEA" : "Inside the CEEA ecosystem"}
-                  </span>
-                </div>
+              {/* 07 Materials stack */}
+              <div
+                className="ceea-product-layer ceea-product-layer--materials"
+                data-ceea-materials
+              >
+                {materialLabels.map((item, index) => (
+                  <ProductFrame
+                    key={item.key}
+                    product={`materials-${item.key}`}
+                    size="panel"
+                    className={`ceea-product--material ceea-product--material-${index}`}
+                    href={DEST.portal}
+                    host="panel.ceea.org.pl"
+                    src={item.src}
+                    fallback={FALLBACK.materialsPdf}
+                    label={item.label}
+                  />
+                ))}
+              </div>
 
-                {/* 09 Admin board */}
-                <div className="ceea-chapter-admin-board" data-ceea-admin-board>
-                  <p className="ceea-chapter-artifact-kicker">{nodes.administration}</p>
-                  <ul>
-                    {adminRows.map((row) => (
-                      <li key={row}>{row}</li>
-                    ))}
-                  </ul>
-                </div>
+              {/* 08 Certificate */}
+              <div className="ceea-product-layer ceea-product-layer--certificate">
+                <ProductFrame
+                  product="certificate"
+                  size="device"
+                  href={DEST.portal}
+                  host="panel.ceea.org.pl"
+                  src={SHOTS.certificate}
+                  fallback={FALLBACK.certificate}
+                  label={locale === "pl" ? "Certyfikat" : "Certificate"}
+                />
+              </div>
 
-                {/* 10 Final links */}
-                <div className="ceea-chapter-final-links" data-ceea-final-links>
-                  <p>{chapter.finalLinksLabel}</p>
-                  <div className="ceea-chapter-cta-row">
-                    <a
-                      className="ceea-chapter-cta"
-                      href="https://ceea.org.pl"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <span>{locale === "pl" ? "Odwiedź CEEA" : "Visit CEEA"}</span>
+              {/* 09 Admin panel hero */}
+              <div className="ceea-product-layer ceea-product-layer--admin">
+                <ProductFrame
+                  product="admin"
+                  size="hero"
+                  href={DEST.admin}
+                  host="panel.ceea.org.pl/ceea-poznan-admin"
+                  src={SHOTS.admin}
+                  fallback={FALLBACK.admin}
+                  label={locale === "pl" ? "Panel administracji" : "Admin panel"}
+                />
+              </div>
+
+              {/* 10 Destinations strip */}
+              <div
+                className="ceea-chapter-destinations ceea-product-layer ceea-product-layer--destinations"
+                data-ceea-destinations
+              >
+                <p>{chapter.finalLinksLabel}</p>
+                <div className="ceea-chapter-dest-row">
+                  <a href={DEST.site} target="_blank" rel="noopener noreferrer">
+                    <span className="ceea-dest-chip">
+                      <span>ceea.org.pl</span>
                       <ExternalIcon />
-                    </a>
-                    <a
-                      className="ceea-chapter-cta"
-                      href="https://panel.ceea.org.pl"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <span>
-                        {locale === "pl" ? "Portal uczestnika" : "Participant portal"}
-                      </span>
+                    </span>
+                  </a>
+                  <a href={DEST.portal} target="_blank" rel="noopener noreferrer">
+                    <span className="ceea-dest-chip">
+                      <span>panel.ceea.org.pl</span>
                       <ExternalIcon />
-                    </a>
-                    <a
-                      className="ceea-chapter-cta"
-                      href="https://panel.ceea.org.pl/ceea-poznan-admin"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <span>{locale === "pl" ? "Panel admina" : "Admin panel"}</span>
+                    </span>
+                  </a>
+                  <a href={DEST.admin} target="_blank" rel="noopener noreferrer">
+                    <span className="ceea-dest-chip">
+                      <span>…/ceea-poznan-admin</span>
                       <ExternalIcon />
-                    </a>
-                  </div>
+                    </span>
+                  </a>
                 </div>
-
-                {/* Supporting shots — never the hero */}
-                <aside
-                  className="ceea-chapter-support ceea-chapter-support--portal ceea-chapter-support--tiny"
-                  data-ceea-support="portal"
-                >
-                  <div className="ceea-chapter-support-frame">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={SHOTS.portal} alt="" />
-                  </div>
-                </aside>
-                <aside
-                  className="ceea-chapter-support ceea-chapter-support--admin ceea-chapter-support--tiny"
-                  data-ceea-support="admin"
-                >
-                  <div className="ceea-chapter-support-frame">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={SHOTS.admin} alt="" />
-                  </div>
-                </aside>
               </div>
             </div>
 
@@ -1006,7 +999,11 @@ export function CeeaChapter({ content }: Props) {
                   </p>
                   <h2 className="ceea-chapter-headline">{scene.headline}</h2>
                   <p className="ceea-chapter-body">{scene.detail}</p>
-                  {renderSceneCtas(scene)}
+                  {scene.id === "unite" ? (
+                    <Link className="ceea-chapter-cta" href={chapter.ecosystemLinkHref}>
+                      {chapter.ecosystemLinkLabel}
+                    </Link>
+                  ) : null}
                 </div>
               ))}
             </div>
