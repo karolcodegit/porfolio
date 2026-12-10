@@ -238,9 +238,7 @@ export function CeeaChapter({ content }: Props) {
     if (productStage) {
       gsap.set(productStage, {
         opacity: 0,
-        scale: 0.92,
-        rotateX: 8,
-        transformPerspective: 1400,
+        scale: 0.96,
         transformOrigin: "50% 50%",
       });
     }
@@ -248,16 +246,11 @@ export function CeeaChapter({ content }: Props) {
       opacity: 0,
       xPercent: 0,
       yPercent: 0,
-      z: 0,
-      rotateY: 0,
-      rotateX: 0,
       scale: 1,
-      transformPerspective: 1400,
       transformOrigin: "50% 50%",
-      force3D: true,
     });
-    gsap.set(materialTiles, { opacity: 0, y: 40, rotateY: 18, scale: 0.9 });
-    if (destinations) gsap.set(destinations, { opacity: 0, y: 16 });
+    gsap.set(materialTiles, { opacity: 0, y: 28, scale: 0.96 });
+    if (destinations) gsap.set(destinations, { opacity: 0, y: 12 });
 
     const tl = gsap.timeline({
       scrollTrigger: {
@@ -308,7 +301,10 @@ export function CeeaChapter({ content }: Props) {
       );
     };
 
-    /** Continuous morph: outgoing swings away, incoming arrives from depth. */
+    /**
+     * Continuous morph between product states — scale / shift / clip only.
+     * No added 3D or blur effects (storytelling via state change).
+     */
     const morphTo = (
       outgoing: HTMLElement | null,
       incoming: HTMLElement | null,
@@ -323,121 +319,66 @@ export function CeeaChapter({ content }: Props) {
         | "settle" = "fromDepth",
     ) => {
       const dur = slice * 0.42;
-      const hold = at + dur * 0.15;
+      const hold = at + dur * 0.12;
 
       if (outgoing) {
-        const outVars: gsap.TweenVars = {
-          ease: "none",
-          duration: dur,
-          force3D: true,
-        };
+        const outVars: gsap.TweenVars = { ease: "none", duration: dur };
         if (kind === "zoomCta") {
           Object.assign(outVars, {
-            scale: 1.35,
-            rotateX: -6,
-            z: 120,
+            scale: 1.18,
             opacity: 0,
-            filter: "blur(6px)",
-            clipPath: "inset(18% 8% 22% 8%)",
+            clipPath: "inset(22% 12% 28% 12%)",
           });
         } else if (kind === "fromDepth") {
           Object.assign(outVars, {
-            rotateY: -48,
-            xPercent: -18,
-            z: -180,
-            scale: 0.88,
+            xPercent: -14,
+            scale: 0.94,
             opacity: 0,
           });
         } else if (kind === "zoomPan") {
           Object.assign(outVars, {
-            scale: 1.45,
-            xPercent: -12,
-            yPercent: 8,
-            z: 160,
+            scale: 1.16,
+            xPercent: -8,
+            yPercent: 4,
             opacity: 0,
-            filter: "blur(5px)",
           });
         } else if (kind === "unfold") {
-          Object.assign(outVars, {
-            scale: 0.7,
-            rotateX: 12,
-            opacity: 0,
-            z: -80,
-          });
+          Object.assign(outVars, { scale: 0.9, opacity: 0, yPercent: -4 });
         } else if (kind === "flip") {
-          Object.assign(outVars, {
-            rotateY: -90,
-            scale: 0.92,
-            opacity: 0,
-            z: -40,
-          });
+          Object.assign(outVars, { scale: 0.94, xPercent: -10, opacity: 0 });
         } else if (kind === "orbit") {
-          Object.assign(outVars, {
-            rotateY: 55,
-            rotateX: 8,
-            xPercent: 22,
-            z: -220,
-            scale: 0.82,
-            opacity: 0,
-          });
+          Object.assign(outVars, { xPercent: 12, scale: 0.92, opacity: 0 });
         } else {
-          Object.assign(outVars, { opacity: 0, scale: 0.94, yPercent: -6 });
+          Object.assign(outVars, { opacity: 0, scale: 0.96, yPercent: -4 });
         }
         tl.to(outgoing, outVars, at);
       }
 
       if (incoming) {
-        const from: gsap.TweenVars = { force3D: true };
+        const from: gsap.TweenVars = {};
         if (kind === "zoomCta") {
           Object.assign(from, {
             opacity: 0,
-            scale: 0.72,
-            rotateX: 10,
-            z: -220,
-            clipPath: "inset(40% 30% 40% 30%)",
+            scale: 0.88,
+            clipPath: "inset(35% 28% 35% 28%)",
           });
         } else if (kind === "fromDepth") {
-          Object.assign(from, {
-            opacity: 0,
-            rotateY: 52,
-            xPercent: 20,
-            z: -260,
-            scale: 0.86,
-          });
+          Object.assign(from, { opacity: 0, xPercent: 12, scale: 0.94 });
         } else if (kind === "zoomPan") {
           Object.assign(from, {
             opacity: 0,
-            scale: 1.2,
-            xPercent: 10,
-            yPercent: -6,
-            z: -140,
-            filter: "blur(8px)",
+            scale: 1.08,
+            xPercent: 6,
+            yPercent: -3,
           });
         } else if (kind === "unfold") {
-          Object.assign(from, {
-            opacity: 0,
-            scale: 0.85,
-            rotateX: -8,
-            z: -120,
-          });
+          Object.assign(from, { opacity: 0, scale: 0.94, yPercent: 6 });
         } else if (kind === "flip") {
-          Object.assign(from, {
-            opacity: 0,
-            rotateY: 90,
-            scale: 0.92,
-            z: -40,
-          });
+          Object.assign(from, { opacity: 0, xPercent: 10, scale: 0.96 });
         } else if (kind === "orbit") {
-          Object.assign(from, {
-            opacity: 0,
-            rotateY: -60,
-            rotateX: -6,
-            xPercent: -24,
-            z: -200,
-            scale: 0.8,
-          });
+          Object.assign(from, { opacity: 0, xPercent: -12, scale: 0.94 });
         } else {
-          Object.assign(from, { opacity: 0, scale: 0.94, yPercent: 8 });
+          Object.assign(from, { opacity: 0, scale: 0.96, yPercent: 6 });
         }
 
         tl.fromTo(
@@ -448,14 +389,9 @@ export function CeeaChapter({ content }: Props) {
             scale: 1,
             xPercent: 0,
             yPercent: 0,
-            z: 0,
-            rotateX: 0,
-            rotateY: 0,
-            filter: "blur(0px)",
             clipPath: "inset(0% 0% 0% 0%)",
             ease: "none",
             duration: dur,
-            force3D: true,
           },
           hold,
         );
@@ -555,9 +491,8 @@ export function CeeaChapter({ content }: Props) {
         {
           opacity: 1,
           scale: 1,
-          rotateX: 0,
           ease: "none",
-          duration: slice * 0.35,
+          duration: slice * 0.32,
         },
         s3 + slice * 0.12,
       );
@@ -565,21 +500,13 @@ export function CeeaChapter({ content }: Props) {
     if (discover) {
       tl.fromTo(
         discover,
-        {
-          opacity: 0,
-          scale: 0.82,
-          rotateY: -18,
-          z: -160,
-          force3D: true,
-        },
+        { opacity: 0, scale: 0.94, yPercent: 4 },
         {
           opacity: 1,
           scale: 1,
-          rotateY: 0,
-          z: 0,
+          yPercent: 0,
           ease: "none",
-          duration: slice * 0.4,
-          force3D: true,
+          duration: slice * 0.36,
         },
         s3 + slice * 0.18,
       );
@@ -605,15 +532,8 @@ export function CeeaChapter({ content }: Props) {
     setMood("portal", s6);
     setProgress(4, s6 + slice * 0.06);
     morphTo(access, portal, s6 + slice * 0.05, "zoomPan");
-    if (portal) {
-      tl.to(
-        portal,
-        { scale: 1.04, z: 40, ease: "none", duration: slice * 0.28, force3D: true },
-        s6 + slice * 0.55,
-      );
-    }
 
-    // ========== 07 Materials — zoom into materials area; tiles unfold ==========
+    // ========== 07 Materials — portal reveals learning tiles ==========
     const s7 = slice * 6;
     setMood("materials", s7);
     setProgress(5, s7 + slice * 0.06);
@@ -621,29 +541,19 @@ export function CeeaChapter({ content }: Props) {
     materialTiles.forEach((tile, i) => {
       tl.fromTo(
         tile,
-        {
-          opacity: 0,
-          y: 48,
-          rotateY: 24 - i * 8,
-          scale: 0.86,
-          z: -60,
-          force3D: true,
-        },
+        { opacity: 0, y: 24 + i * 6, scale: 0.96 },
         {
           opacity: 1,
           y: 0,
-          rotateY: 0,
           scale: 1,
-          z: 0,
           ease: "none",
-          duration: slice * 0.32,
-          force3D: true,
+          duration: slice * 0.28,
         },
-        s7 + slice * 0.28 + i * slice * 0.06,
+        s7 + slice * 0.26 + i * slice * 0.05,
       );
     });
 
-    // ========== 08 Certificate — material completes / flips into certificate ==========
+    // ========== 08 Certificate — materials resolve into completion ==========
     const s8 = slice * 7;
     setMood("certificate", s8);
     setProgress(6, s8 + slice * 0.06);
@@ -651,13 +561,10 @@ export function CeeaChapter({ content }: Props) {
       tl.to(
         materialTiles[1],
         {
-          rotateY: -85,
-          scale: 1.08,
-          z: 80,
-          opacity: 0.3,
+          scale: 1.04,
+          opacity: 0.35,
           ease: "none",
-          duration: slice * 0.22,
-          force3D: true,
+          duration: slice * 0.18,
         },
         s8 + slice * 0.04,
       );
@@ -836,7 +743,7 @@ export function CeeaChapter({ content }: Props) {
             </Link>
           </div>
         ) : (
-          <div className="ceea-chapter-journey ceea-chapter-journey--keynote">
+          <div className="ceea-chapter-journey ceea-chapter-journey--story">
             <div className="ceea-chapter-stage" ref={stageRef}>
               <div
                 className="ceea-chapter-atmosphere"
@@ -921,63 +828,89 @@ export function CeeaChapter({ content }: Props) {
                 </svg>
               </div>
 
-              {/* Persistent keynote product stage — morphs scene to scene */}
+              {/* Shared product stage — smaller, story-led compositions */}
               <div className="ceea-product-stage" data-ceea-product-stage>
-                <div className="ceea-product-slide" data-ceea-slide="discover">
+                <div
+                  className="ceea-product-slide ceea-slide--discover"
+                  data-ceea-slide="discover"
+                >
                   <ProductFrame
                     product="discover"
-                    className="ceea-product--keynote ceea-product--cardish"
+                    className="ceea-product--story ceea-product--cardish ceea-crop--course"
                     href={DEST.site}
                     host="ceea.org.pl"
                     src={SHOTS.courseCard}
-                    label={locale === "pl" ? "Karta kursu" : "Course card"}
-                  />
-                </div>
-
-                <div className="ceea-product-slide" data-ceea-slide="register">
-                  <ProductFrame
-                    product="register"
-                    className="ceea-product--keynote"
-                    href={`${DEST.site}/kursy/2027/neurologia_znieczulenie_regionalne_i_terapia_bolu/rejestracja/`}
-                    host="ceea.org.pl"
-                    src={SHOTS.registration}
-                    label={locale === "pl" ? "Rejestracja" : "Registration"}
-                  />
-                </div>
-
-                <div className="ceea-product-slide" data-ceea-slide="access">
-                  <ProductFrame
-                    product="access"
-                    className="ceea-product--keynote"
-                    href={DEST.portal}
-                    host="panel.ceea.org.pl"
-                    src={SHOTS.portalLogin}
-                    label={locale === "pl" ? "Wejście do portalu" : "Portal entry"}
-                  />
-                </div>
-
-                <div className="ceea-product-slide" data-ceea-slide="portal">
-                  <ProductFrame
-                    product="portal"
-                    className="ceea-product--keynote"
-                    href={DEST.portal}
-                    host="panel.ceea.org.pl"
-                    src={SHOTS.portalDashboard}
-                    fallback={FALLBACK.portalDashboard}
-                    label={locale === "pl" ? "Portal uczestnika" : "Participant portal"}
+                    label={locale === "pl" ? "Decyzja: kurs" : "Decision: course"}
                   />
                 </div>
 
                 <div
-                  className="ceea-product-slide ceea-product-slide--materials"
+                  className="ceea-product-slide ceea-slide--register"
+                  data-ceea-slide="register"
+                >
+                  <ProductFrame
+                    product="register"
+                    className="ceea-product--story ceea-crop--form"
+                    href={`${DEST.site}/kursy/2027/neurologia_znieczulenie_regionalne_i_terapia_bolu/rejestracja/`}
+                    host="ceea.org.pl"
+                    src={SHOTS.registration}
+                    label={locale === "pl" ? "Zapis" : "Enrol"}
+                  />
+                </div>
+
+                <div
+                  className="ceea-product-slide ceea-slide--access"
+                  data-ceea-slide="access"
+                >
+                  <div className="ceea-access-moment">
+                    <p className="ceea-access-moment-kicker">
+                      {locale === "pl" ? "Dostęp przyznany" : "Access granted"}
+                    </p>
+                    <strong>
+                      {locale === "pl"
+                        ? "Portal uczestnika odblokowany."
+                        : "Participant portal unlocked."}
+                    </strong>
+                    <ProductFrame
+                      product="access"
+                      className="ceea-product--story ceea-product--compact ceea-crop--login"
+                      href={DEST.portal}
+                      host="panel.ceea.org.pl"
+                      src={SHOTS.portalLogin}
+                      label={locale === "pl" ? "Wejście" : "Entry"}
+                    />
+                  </div>
+                </div>
+
+                <div
+                  className="ceea-product-slide ceea-slide--portal"
+                  data-ceea-slide="portal"
+                >
+                  <ProductFrame
+                    product="portal"
+                    className="ceea-product--story ceea-crop--portal"
+                    href={DEST.portal}
+                    host="panel.ceea.org.pl"
+                    src={SHOTS.portalDashboard}
+                    fallback={FALLBACK.portalDashboard}
+                    label={locale === "pl" ? "Środowisko nauki" : "Learning space"}
+                  />
+                </div>
+
+                <div
+                  className="ceea-product-slide ceea-slide--materials"
                   data-ceea-slide="materials"
                 >
-                  <div className="ceea-materials-grid">
-                    {materialLabels.map((item) => (
-                      <div key={item.key} data-ceea-material-tile>
+                  <div className="ceea-materials-float">
+                    {materialLabels.map((item, index) => (
+                      <div
+                        key={item.key}
+                        className={`ceea-material-tile ceea-material-tile--${index}`}
+                        data-ceea-material-tile
+                      >
                         <ProductFrame
                           product={`materials-${item.key}`}
-                          className="ceea-product--keynote ceea-product--tile"
+                          className="ceea-product--story ceea-product--tile ceea-crop--material"
                           href={DEST.portal}
                           host="panel.ceea.org.pl"
                           src={item.src}
@@ -989,32 +922,38 @@ export function CeeaChapter({ content }: Props) {
                   </div>
                 </div>
 
-                <div className="ceea-product-slide" data-ceea-slide="certificate">
+                <div
+                  className="ceea-product-slide ceea-slide--certificate"
+                  data-ceea-slide="certificate"
+                >
                   <ProductFrame
                     product="certificate"
-                    className="ceea-product--keynote"
+                    className="ceea-product--story ceea-crop--certificate"
                     href={DEST.portal}
                     host="panel.ceea.org.pl"
                     src={SHOTS.certificate}
                     fallback={FALLBACK.certificate}
-                    label={locale === "pl" ? "Certyfikat" : "Certificate"}
-                  />
-                </div>
-
-                <div className="ceea-product-slide" data-ceea-slide="admin">
-                  <ProductFrame
-                    product="admin"
-                    className="ceea-product--keynote"
-                    href={DEST.admin}
-                    host="panel.ceea.org.pl/ceea-poznan-admin"
-                    src={SHOTS.admin}
-                    fallback={FALLBACK.admin}
-                    label={locale === "pl" ? "Panel administracji" : "Admin panel"}
+                    label={locale === "pl" ? "Ukończenie" : "Completion"}
                   />
                 </div>
 
                 <div
-                  className="ceea-product-slide ceea-product-slide--finale"
+                  className="ceea-product-slide ceea-slide--admin"
+                  data-ceea-slide="admin"
+                >
+                  <ProductFrame
+                    product="admin"
+                    className="ceea-product--story ceea-crop--admin"
+                    href={DEST.admin}
+                    host="panel.ceea.org.pl/ceea-poznan-admin"
+                    src={SHOTS.admin}
+                    fallback={FALLBACK.admin}
+                    label={locale === "pl" ? "Kontrola" : "Control"}
+                  />
+                </div>
+
+                <div
+                  className="ceea-product-slide ceea-slide--finale"
                   data-ceea-slide="finale"
                 >
                   <div className="ceea-finale-products">
@@ -1072,7 +1011,7 @@ export function CeeaChapter({ content }: Props) {
             </div>
 
             <div
-              className="ceea-chapter-captions ceea-chapter-captions--keynote"
+              className="ceea-chapter-captions ceea-chapter-captions--story"
               ref={captionsRef}
             >
               {scenes.map((scene) => (

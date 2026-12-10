@@ -3627,8 +3627,8 @@ textarea {
 }
 
 
-/* CEEA keynote product stage */
-.ceea-chapter-journey--keynote {
+/* CEEA keynote product stage (superseded by story composition) */
+.ceea-chapter-journey--keynote-legacy {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -3640,7 +3640,7 @@ textarea {
   margin-inline: 0;
 }
 
-.ceea-chapter-journey--keynote .ceea-chapter-stage {
+.ceea-chapter-journey--keynote-legacy .ceea-chapter-stage {
   position: relative;
   width: 100%;
   min-height: 0;
@@ -3651,7 +3651,7 @@ textarea {
   padding-bottom: 4.75rem;
 }
 
-.ceea-chapter-journey--keynote .ceea-chapter-diagram {
+.ceea-chapter-journey--keynote-legacy .ceea-chapter-diagram {
   position: absolute;
   inset: 4% 8% 12%;
   z-index: 2;
@@ -3659,7 +3659,7 @@ textarea {
   place-items: center;
 }
 
-.ceea-chapter-journey--keynote .ceea-chapter-progress {
+.ceea-chapter-journey--keynote-legacy .ceea-chapter-progress {
   z-index: 6;
   top: 0.2rem;
   left: 50%;
@@ -3826,19 +3826,19 @@ textarea {
   pointer-events: auto;
 }
 
-.ceea-chapter-journey--keynote .ceea-chapter-headline {
+.ceea-chapter-journey--keynote-legacy .ceea-chapter-headline {
   font-size: clamp(1.15rem, 2.2vw, 1.65rem);
   letter-spacing: -0.03em;
 }
 
-.ceea-chapter-journey--keynote .ceea-chapter-body {
+.ceea-chapter-journey--keynote-legacy .ceea-chapter-body {
   font-size: clamp(0.78rem, 1.1vw, 0.92rem);
   max-width: 36rem;
   margin-inline: auto;
   color: rgb(243 239 231 / 0.62);
 }
 
-.ceea-chapter-journey--keynote .ceea-chapter-destinations {
+.ceea-chapter-journey--keynote-legacy .ceea-chapter-destinations {
   position: relative;
   left: auto;
   right: auto;
@@ -3863,7 +3863,7 @@ textarea {
     grid-template-columns: 1fr;
   }
 
-  .ceea-chapter-journey--keynote .ceea-chapter-progress li {
+  .ceea-chapter-journey--keynote-legacy .ceea-chapter-progress li {
     font-size: 0.5rem;
     padding: 0.18rem 0.35rem;
   }
@@ -3880,6 +3880,427 @@ textarea {
   .ceea-product-stage {
     width: min(78vw, 56rem);
     height: min(62vh, 30rem);
+  }
+}
+
+
+/* CEEA story composition — ~55–60% product / ~40–45% narrative */
+.ceea-chapter-journey--story {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(15rem, 0.95fr);
+  gap: clamp(1rem, 2.8vw, 2.4rem);
+  align-items: center;
+  width: min(1080px, 100%);
+  height: 100%;
+  min-height: 0;
+  margin-inline: auto;
+}
+
+.ceea-chapter-journey--story .ceea-chapter-stage {
+  position: relative;
+  width: 100%;
+  min-height: 0;
+  height: min(62svh, 32rem);
+  min-height: unset;
+  display: grid;
+  place-items: center;
+  padding-bottom: 0;
+}
+
+.ceea-chapter-journey--story .ceea-chapter-diagram {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+}
+
+.ceea-chapter-journey--story .ceea-chapter-progress {
+  z-index: 6;
+  top: 0;
+  left: 0;
+  right: auto;
+  transform: none;
+  justify-content: flex-start;
+  max-width: 100%;
+}
+
+.ceea-product-stage {
+  position: relative;
+  z-index: 4;
+  width: min(58vw, 42rem);
+  height: min(48vh, 28rem);
+  max-height: 100%;
+  margin-inline: auto;
+}
+
+.ceea-product-slide {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  will-change: transform, opacity, clip-path;
+}
+
+.ceea-product--story {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 0.3rem;
+}
+
+.ceea-product--story .ceea-product-chrome {
+  border-radius: 0.7rem 0.7rem 0 0;
+  padding: 0.4rem 0.65rem;
+}
+
+.ceea-product--story .ceea-product-url {
+  font-size: 0.72rem;
+  padding: 0.28rem 0.65rem;
+  border-color: rgb(212 165 116 / 0.4);
+  background: rgb(212 165 116 / 0.1);
+}
+
+.ceea-product--story .ceea-product-screen {
+  border-radius: 0 0 0.7rem 0.7rem;
+  min-height: 0;
+  height: 100%;
+  box-shadow:
+    0 16px 40px rgb(0 0 0 / 0.4),
+    0 0 0 1px rgb(212 165 116 / 0.1);
+}
+
+.ceea-product--story .ceea-product-screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.ceea-product--story .ceea-product-caption {
+  text-align: center;
+  font-size: 0.6rem;
+}
+
+/* Per-scene crops / compositions */
+.ceea-slide--discover {
+  place-items: center start;
+}
+
+.ceea-slide--discover .ceea-product--story {
+  width: min(100%, 20rem);
+  height: min(100%, 24rem);
+}
+
+.ceea-crop--course .ceea-product-screen {
+  background: #fff;
+}
+
+.ceea-crop--course .ceea-product-screen img {
+  object-fit: cover;
+  object-position: center 18%;
+  transform: scale(1.08);
+  transform-origin: center 30%;
+}
+
+.ceea-slide--register {
+  place-items: center;
+}
+
+.ceea-slide--register .ceea-product--story {
+  width: min(100%, 22rem);
+  height: min(100%, 24rem);
+}
+
+.ceea-crop--form .ceea-product-screen img {
+  object-fit: cover;
+  object-position: left 12% top 18%;
+  transform: scale(1.2);
+  transform-origin: 35% 35%;
+}
+
+.ceea-slide--access {
+  place-items: center;
+}
+
+.ceea-access-moment {
+  display: grid;
+  gap: 0.55rem;
+  justify-items: start;
+  width: min(100%, 22rem);
+  padding: 0.2rem;
+}
+
+.ceea-access-moment-kicker {
+  margin: 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(212 165 116 / 0.9);
+}
+
+.ceea-access-moment strong {
+  font-family: var(--display);
+  font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+  letter-spacing: -0.03em;
+  color: #f3efe7;
+  line-height: 1.15;
+}
+
+.ceea-product--compact {
+  width: min(100%, 16rem);
+  height: 10.5rem;
+}
+
+.ceea-crop--login .ceea-product-screen img {
+  object-fit: cover;
+  object-position: right center;
+  transform: scale(1.15);
+  transform-origin: 70% 45%;
+}
+
+.ceea-slide--portal {
+  place-items: stretch;
+}
+
+.ceea-slide--portal .ceea-product--story {
+  width: 100%;
+  height: 100%;
+}
+
+.ceea-crop--portal .ceea-product-screen img {
+  object-fit: cover;
+  object-position: left center;
+  transform: scale(1.05);
+  transform-origin: 20% 40%;
+}
+
+.ceea-slide--materials {
+  place-items: center;
+}
+
+.ceea-materials-float {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.ceea-material-tile {
+  position: absolute;
+  width: min(42%, 11rem);
+}
+
+.ceea-material-tile--0 {
+  left: 4%;
+  top: 12%;
+}
+
+.ceea-material-tile--1 {
+  left: 32%;
+  top: 28%;
+}
+
+.ceea-material-tile--2 {
+  right: 4%;
+  top: 8%;
+}
+
+.ceea-product--tile {
+  height: 11rem;
+}
+
+.ceea-crop--material .ceea-product-screen img {
+  object-fit: cover;
+  object-position: center top;
+}
+
+.ceea-slide--certificate {
+  place-items: center;
+}
+
+.ceea-slide--certificate .ceea-product--story {
+  width: min(100%, 22rem);
+  height: min(100%, 20rem);
+}
+
+.ceea-crop--certificate .ceea-product-screen img {
+  object-fit: cover;
+  object-position: center 20%;
+  transform: scale(1.08);
+  transform-origin: center 25%;
+}
+
+.ceea-slide--admin {
+  place-items: stretch end;
+}
+
+.ceea-slide--admin .ceea-product--story {
+  width: 100%;
+  height: min(100%, 18rem);
+  align-self: end;
+}
+
+.ceea-crop--admin .ceea-product-screen img {
+  object-fit: cover;
+  object-position: left top;
+  transform: scale(1.12);
+  transform-origin: 15% 10%;
+}
+
+.ceea-slide--finale {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 0.65rem;
+  align-content: center;
+  padding: 0.2rem;
+}
+
+.ceea-finale-products {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+  min-height: 0;
+  height: 100%;
+}
+
+.ceea-product--finale {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 0.25rem;
+}
+
+.ceea-product--finale .ceea-product-screen {
+  min-height: 0;
+  height: 100%;
+}
+
+.ceea-product--finale .ceea-product-screen img {
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.ceea-product--cardish .ceea-product-screen {
+  background: #fff;
+}
+
+/* Narrative column restored */
+.ceea-chapter-captions--story {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  min-height: 12rem;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  pointer-events: auto;
+  transform: none;
+  background: none;
+}
+
+.ceea-chapter-captions--story .ceea-chapter-caption,
+.ceea-chapter-captions--story .ceea-chapter-caption:first-child {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  max-width: 28rem;
+  margin: 0;
+  pointer-events: auto;
+}
+
+.ceea-chapter-journey--story .ceea-chapter-headline {
+  font-size: clamp(1.55rem, 3.1vw, 2.35rem);
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  max-width: 16ch;
+}
+
+.ceea-chapter-journey--story .ceea-chapter-body {
+  font-size: clamp(0.92rem, 1.25vw, 1.05rem);
+  max-width: 34ch;
+  margin: 0;
+  color: rgb(243 239 231 / 0.72);
+  line-height: 1.45;
+}
+
+.ceea-chapter-journey--story .ceea-chapter-step {
+  margin-bottom: 0.75rem;
+}
+
+.ceea-chapter-journey--story .ceea-chapter-destinations {
+  position: relative;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  transform: none;
+  width: 100%;
+  margin: 0;
+}
+
+@media (width <= 800px) {
+  .ceea-chapter-journey--story {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    align-content: center;
+    gap: 0.85rem;
+  }
+
+  .ceea-chapter-journey--story .ceea-chapter-stage {
+    height: min(46svh, 22rem);
+    order: 1;
+  }
+
+  .ceea-chapter-captions--story {
+    order: 2;
+    min-height: 8.5rem;
+  }
+
+  .ceea-product-stage {
+    width: min(88vw, 24rem);
+    height: min(40vh, 18rem);
+  }
+
+  .ceea-slide--discover .ceea-product--story,
+  .ceea-slide--register .ceea-product--story,
+  .ceea-slide--certificate .ceea-product--story {
+    width: min(100%, 18rem);
+  }
+
+  .ceea-material-tile {
+    width: min(46%, 9rem);
+  }
+
+  .ceea-product--tile {
+    height: 8.5rem;
+  }
+
+  .ceea-finale-products {
+    grid-template-columns: 1fr;
+  }
+
+  .ceea-chapter-journey--story .ceea-chapter-headline {
+    max-width: 20ch;
+    font-size: clamp(1.35rem, 6vw, 1.75rem);
+  }
+
+  .ceea-chapter-journey--story .ceea-chapter-progress li {
+    font-size: 0.5rem;
+    padding: 0.18rem 0.35rem;
+  }
+}
+
+@media (width <= 1024px) and (height <= 620px) {
+  .ceea-product-stage {
+    width: min(54vw, 30rem);
+    height: min(42vh, 20rem);
+  }
+
+  .ceea-chapter-journey--story .ceea-chapter-headline {
+    font-size: clamp(1.3rem, 2.6vw, 1.7rem);
   }
 }
 
