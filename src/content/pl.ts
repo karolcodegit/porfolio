@@ -2,6 +2,12 @@ import type { Content } from "./types";
 
 export const pl: Content = {
   locale: "pl",
+  anchors: {
+    projects: "projekty",
+    about: "o-mnie",
+    now: "dziennik",
+    contact: "kontakt",
+  },
   seo: {
     title: "Karol Znojkiewicz — Systemy, automatyzacja i AI",
     description:
@@ -12,7 +18,7 @@ export const pl: Content = {
     home: "Start",
     about: "O mnie",
     projects: "Projekty",
-    thoughts: "Myśli",
+    now: "Dziennik",
     contact: "Kontakt",
     menu: "Menu",
     close: "Zamknij",
@@ -21,62 +27,40 @@ export const pl: Content = {
   },
   hero: {
     name: "Karol Znojkiewicz",
-    headline: "Buduję rzeczy,\nktóre robią różnicę.",
-    supporting: "Systemy. Automatyzacja. AI.",
+    headline: "Systemy, które\nupraszczają pracę.",
+    supporting: "Łączę strony, panele i automatyzacje — od oferty i zapisów po płatności, dokumenty oraz administrację.",
+    projectsCta: "Zobacz projekty",
+    contactCta: "Porozmawiajmy",
     scroll: "Dalej",
     scrollAria: "Przewiń dalej",
     portraitAlt: "Portret Karola Znojkiewicza",
   },
   about: {
-    anchor: "O mnie",
+    anchor: "O mnie · Sposób pracy",
+    title: "Najpierw problem. Potem system, który go rozwiązuje.",
+    lead: "Nie zaczynam od listy funkcji. Sprawdzam, gdzie proces wymaga ręcznej pracy, a następnie łączę potrzebne etapy w czytelną całość.",
+    principle: "Najlepsza automatyzacja to ta, której nikt nie zauważa.",
     scenes: [
       {
         id: "problem",
         step: "01",
         label: "Problem",
-        headline: "Najpierw widać tarcie.",
-        detail:
-          "Zaczynam od miejsca, w którym proces się zacina — zanim pojawi się pomysł na narzędzie.",
-      },
-      {
-        id: "understanding",
-        step: "02",
-        label: "Zrozumienie",
-        headline: "Szukam przyczyny, nie objawu.",
-        detail:
-          "Zanim dodam funkcję, pytam, skąd bierze się tarcie. Mapuję ścieżkę, nie domysł.",
+        headline: "Zrozumieć, gdzie zacina się proces.",
+        detail: "Mapuję ścieżkę użytkownika i źródło powtarzalnej pracy — zanim powstanie narzędzie.",
       },
       {
         id: "system",
-        step: "03",
+        step: "02",
         label: "System",
-        headline: "Buduję strukturę, która niesie pracę.",
-        detail:
-          "Zamiast kolejnego obejścia — czytelny układ wejść, rdzenia i wyjść.",
-      },
-      {
-        id: "automation",
-        step: "04",
-        label: "Automatyzacja",
-        headline: "Powtarzalna praca ma zniknąć.",
-        detail:
-          "Automatyzacja, której nikt nie musi zauważać — ręczne pętle schodzą z drogi.",
-      },
-      {
-        id: "ai",
-        step: "05",
-        label: "AI",
-        headline: "AI tylko tam, gdzie realnie oszczędza czas.",
-        detail:
-          "Sprawdzam zastosowania w praktyce. Eksperyment zamiast marketingowej roadmapy.",
+        headline: "Połączyć etapy w jedną strukturę.",
+        detail: "Strona, panel i administracja korzystają z tego samego procesu zamiast tworzyć osobne obejścia.",
       },
       {
         id: "result",
-        step: "06",
+        step: "03",
         label: "Wynik",
-        headline: "Kiedy działa dobrze, przestajesz o nim myśleć.",
-        detail:
-          "Skutek procesu: ekosystem CEEA, Bug Reporter i małe narzędzia, które odciążają pracę.",
+        headline: "Zostawić prostszy sposób działania.",
+        detail: "Mniej ręcznego przenoszenia informacji, mniej szukania i mniej zależności od pamiętania o każdym kroku.",
       },
     ],
   },
@@ -145,88 +129,58 @@ export const pl: Content = {
           {
             id: "bug-id",
             kind: "identity",
-            eyebrow: "BUG REPORTER · EKSPERYMENT WŁASNY",
+            eyebrow: "BUG REPORTER · PROJEKT UKOŃCZONY",
             title: "Zgłoszenie problemu zamiast poszukiwania go w wiadomościach.",
             detail:
-              "Osobne narzędzie do zgłaszania błędów i uwag do stron. Projekt jest w fazie testów — sprawdzam, jak skrócić drogę od zauważenia problemu do zrozumiałego zgłoszenia.",
-            capabilities: ["Dla osób testujących i opiekunów stron", "Wersja testowa", "Rozwijany niezależnie od zgłaszanego serwisu"],
+              "Osobne narzędzie do zgłaszania błędów i uwag do stron. Projekt jest ukończony i działa — czeka na publikację online.",
+            capabilities: ["Dla osób testujących i opiekunów stron", "Ukończony i działający", "Oczekuje na publikację online"],
             visualLabels: ["Strona", "Problem", "Zgłoszenie"],
           },
           {
             id: "bug-report",
             kind: "feature",
-            eyebrow: "Testowane założenie",
+            eyebrow: "Założenie projektu",
             title: "Mniej „coś nie działa”. Więcej konkretu.",
             detail:
-              "Najważniejsze jest dla mnie uporządkowanie opisu problemu i miejsca, którego dotyczy. Dobre zgłoszenie powinno dawać punkt wyjścia do analizy, a nie rozpoczynać długą wymianę pytań.",
-            capabilities: ["Opis zauważonego problemu", "Wskazanie miejsca na stronie", "Testy użyteczności przed rozbudową"],
+              "Najważniejsze jest uporządkowanie opisu problemu i miejsca, którego dotyczy. Dobre zgłoszenie daje punkt wyjścia do analizy, zamiast rozpoczynać długą wymianę pytań.",
+            capabilities: ["Opis zauważonego problemu", "Wskazanie miejsca na stronie", "Gotowe zgłoszenie do analizy"],
             visualLabels: ["Zauważony", "Opisany", "Do analizy"],
           },
         ],
       },
     ],
   },
-  thoughts: {
-    anchor: "Myśli",
-    items: [
-      {
-        id: "t1",
-        text: "Najlepsza automatyzacja to ta, której nikt nie zauważa.",
-      },
-      {
-        id: "t2",
-        text: "Zanim dodam funkcję, pytam, skąd bierze się tarcie.",
-      },
-      {
-        id: "t3",
-        text: "Wolę nieudany eksperyment niż idealny slajd.",
-      },
-      {
-        id: "t4",
-        text: "Najpierw problem człowieka — potem technologia.",
-      },
-      {
-        id: "t5",
-        text: "Kiedy system działa dobrze,\nprzestajesz o nim myśleć.",
-      },
-    ],
-  },
   now: {
-    anchor: "Teraz",
-    title: "Nad czym pracuję",
-    lead: "",
+    anchor: "Dziennik pracy",
+    title: "Co teraz powstaje.",
+    lead: "Dwa kierunki rozwoju. Jeden spójny ekosystem.",
     notes: [
       {
-        id: "n1",
-        text: "→ ulepszam systemy CEEA",
+        id: "ceea-ai-bot",
+        status: "W budowie",
+        title: "Bot AI dla CEEA",
+        text: "Pracuję nad botem AI dla CEEA jako kolejnym elementem rozwijanego ekosystemu.",
       },
       {
-        id: "n2",
-        text: "→ sprawdzam, gdzie AI faktycznie oszczędza czas",
-      },
-      {
-        id: "n3",
-        text: "→ buduję małe narzędzia i eksperymenty",
+        id: "ceea-panel",
+        status: "W rozwoju",
+        title: "Panel CEEA",
+        text: "Poprawiam panel i wdrażam nowe możliwości.",
       },
     ],
   },
   invite: {
     anchor: "Kontakt",
-    statement: "Masz coś na myśli?\nPorozmawiajmy.",
-    lead: "Kilka szczerych zdań wystarczy. Odpowiem jak człowiek.",
-    email: "karol@karolznojkiewicz.pl",
+    statement: "Od problemu\ndo działającego rozwiązania.",
+    lead: "Opisz krótko swój projekt lub proces, który chcesz uprościć. Kilka szczerych zdań wystarczy — odpowiem jak człowiek.",
+    email: "kontakt@karolznojkiewicz.pl",
     phone: "+48 534 814 344",
     phoneHref: "tel:+48534814344",
     locations: "Poznań & Almere",
-    nameLabel: "Imię",
-    namePlaceholder: "Jak mam do Ciebie mówić?",
-    emailLabel: "E-mail",
-    emailPlaceholder: "twoj@email.pl",
-    messageLabel: "Wiadomość",
-    messagePlaceholder: "Nad czym pracujesz?",
-    submit: "Wyślij",
-    mailSubject: (name) => `Wiadomość od ${name}`,
-    mailBody: (message, email) => `${message}\n\nE-mail zwrotny: ${email}`,
+    emailAction: "Napisz e-mail",
+    copyAction: "Kopiuj adres",
+    copiedAction: "Adres skopiowany",
+    copyError: "Nie udało się skopiować. Zaznacz adres powyżej i skopiuj go ręcznie.",
   },
   footer: {
     rights: "© 2026 Karol Znojkiewicz",

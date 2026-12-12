@@ -39,13 +39,13 @@ export function Atmosphere() {
     let ptrX = 0;
     let ptrY = 0;
 
-    // Slow volumes — cool depth + one warm fill near the figure axis
+    // Slow volumes — cool depth + warm fill + subtle teal accent
     const volumes: Volume[] = [
-      { x: 0.52, y: 0.32, r: 0.48, vx: 0.000004, vy: 0.000003, color: "30,58,95", depth: 0.25, a: 0.14 },
-      { x: 0.22, y: 0.58, r: 0.4, vx: -0.000003, vy: 0.000002, color: "17,28,48", depth: 0.55, a: 0.12 },
-      { x: 0.78, y: 0.55, r: 0.36, vx: -0.0000025, vy: -0.000002, color: "15,118,110", depth: 0.45, a: 0.06 },
-      { x: 0.48, y: 0.72, r: 0.42, vx: 0.000002, vy: -0.000003, color: "12,17,27", depth: 0.7, a: 0.18 },
-      { x: 0.6, y: 0.28, r: 0.22, vx: 0.000003, vy: 0.000002, color: "212,165,116", depth: 0.2, a: 0.035 },
+      { x: 0.52, y: 0.3, r: 0.5, vx: 0.000004, vy: 0.000003, color: "36,68,110", depth: 0.25, a: 0.2 },
+      { x: 0.2, y: 0.58, r: 0.42, vx: -0.000003, vy: 0.000002, color: "19,34,58", depth: 0.55, a: 0.16 },
+      { x: 0.8, y: 0.58, r: 0.38, vx: -0.0000025, vy: -0.000002, color: "20,128,118", depth: 0.45, a: 0.1 },
+      { x: 0.48, y: 0.74, r: 0.44, vx: 0.000002, vy: -0.000003, color: "12,17,27", depth: 0.7, a: 0.2 },
+      { x: 0.62, y: 0.26, r: 0.24, vx: 0.000003, vy: 0.000002, color: "212,165,116", depth: 0.2, a: 0.05 },
     ];
 
     const resize = () => {
@@ -136,6 +136,44 @@ export function Atmosphere() {
       ctx.restore();
     };
 
+    /**
+     * Unique signature layer: slow topographic contour lines (flow map).
+     * Nods to mapping chaotic processes into calm, ordered systems.
+     */
+    const paintTopography = (elapsed: number, parallax: number, px: number, py: number, animate: boolean) => {
+      const t = animate ? elapsed * 0.000035 : 0;
+      const lines = 16;
+      const span = Math.max(w, h) * 1.5;
+      const left = (w - span) / 2 + px * 0.35;
+      const top = (h - span) / 2 + parallax * 0.32 + py * 0.3;
+      const step = span / (lines - 1);
+
+      ctx.save();
+      ctx.lineWidth = 1;
+      for (let i = 0; i < lines; i++) {
+        const yBase = top + i * step;
+        const phase = i * 0.42 + t;
+        ctx.beginPath();
+        for (let s = 0; s <= 24; s++) {
+          const u = s / 24;
+          const x = left + u * span;
+          const wave =
+            Math.sin(u * 3.1 + phase) * 22 +
+            Math.cos(u * 5.7 - phase * 0.8 + i * 0.25) * 14 +
+            Math.sin(u * 1.4 + phase * 0.5) * 30;
+          const y = yBase + wave;
+          if (s === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        const fade = Math.sin((i / (lines - 1)) * Math.PI);
+        ctx.strokeStyle = i % 4 === 0
+          ? `rgba(88, 183, 176, ${0.085 * fade})`
+          : `rgba(110, 148, 196, ${0.06 * fade})`;
+        ctx.stroke();
+      }
+      ctx.restore();
+    };
+
     const paintFog = () => {
       const fog = ctx.createLinearGradient(0, 0, 0, h);
       fog.addColorStop(0, "rgba(12,17,27,0.4)");
@@ -149,6 +187,7 @@ export function Atmosphere() {
     const drawStatic = () => {
       paintBase(0, 0, 0);
       paintVolumes(0, 0, 0, 0, false);
+      paintTopography(0, 0, 0, 0, false);
       paintShafts(0, 0);
       paintFog();
     };
@@ -162,6 +201,7 @@ export function Atmosphere() {
 
       paintBase(parallax, px, py);
       paintVolumes(elapsed, parallax, px, py, !reduced);
+      paintTopography(elapsed, parallax, px, py, !reduced);
       paintShafts(parallax, px);
       paintFog();
 

@@ -51,14 +51,17 @@ export function SmoothScrollProvider({ children }: Props) {
     document.documentElement.classList.add("has-smooth-scroll");
 
     const lenis = new Lenis({
-      duration: 0.8,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      duration: 1.05,
+      // Quartic ease-out: smooth, weighted glide without a rubber-band tail
+      easing: (t) => 1 - Math.pow(1 - t, 4),
       smoothWheel: true,
-      touchMultiplier: 1.25,
+      touchMultiplier: 1.2,
     });
     lenisRef.current = lenis;
 
     lenis.on("scroll", ScrollTrigger.update);
+
+    let anchorTween: gsap.core.Tween | null = null;
 
     const onAnchorClick = (event: MouseEvent) => {
       const target = event.target as HTMLElement | null;
@@ -68,30 +71,44 @@ export function SmoothScrollProvider({ children }: Props) {
       if (!anchor) return;
       const id = anchor.getAttribute("href");
       if (!id || id === "#") return;
-      const el = document.querySelector(id);
+      const el = document.querySelector<HTMLElement>(id);
       if (!el) return;
       event.preventDefault();
       window.history.pushState(null, "", id);
-      ScrollTrigger.refresh();
 
-      requestAnimationFrame(() => {
-        const target = el as HTMLElement;
-        const targetY = () => window.scrollY + target.getBoundingClientRect().top;
-        lenis.scrollTo(targetY(), {
-          duration: 0.8,
-          force: true,
-          onComplete: () => {
-            // Pinned chapters can add spacing while ScrollTrigger refreshes.
-            // Correct any remaining offset once the first scroll settles.
-            const remaining = target.getBoundingClientRect().top;
-            if (Math.abs(remaining) > 48) {
-              lenis.scrollTo(window.scrollY + remaining, {
-                duration: 0.3,
-                force: true,
-              });
-            }
-          },
-        });
+      // Ensure a closing mobile menu never leaves body scroll locked
+      document.body.style.overflow = "";
+      anchorTween?.kill();
+
+      const getTargetY = () => {
+        const pinSpacer = el.closest<HTMLElement>(".pin-spacer");
+        const anchorEl = pinSpacer ?? el;
+        const desktopOffset = window.matchMedia("(min-width: 801px)").matches
+          ? Number(el.dataset.anchorDesktopOffset ?? 0)
+          : 0;
+        return Math.max(0, window.scrollY + anchorEl.getBoundingClientRect().top + desktopOffset);
+      };
+
+      // Drive the scroll with a per-frame target: pinned scenes can shift
+      // offsets mid-flight as ScrollTrigger activates/deactivates pins.
+      const state = { y: window.scrollY };
+      lenis.scrollTo(getTargetY(), {
+        duration: 1.0,
+        force: true,
+        easing: (t) => 1 - Math.pow(1 - t, 4),
+        onComplete: () => {
+          // Re-measure once pins settle, then correct any residual offset
+          ScrollTrigger.refresh();
+          const finalY = getTargetY();
+          anchorTween = gsap.to(state, {
+            y: finalY,
+            duration: 0.25,
+            ease: "power2.out",
+            onUpdate: () => {
+              lenis.scrollTo(state.y, { immediate: true, force: true });
+            },
+          });
+        },
       });
     };
     document.addEventListener("click", onAnchorClick);
@@ -112,6 +129,7 @@ export function SmoothScrollProvider({ children }: Props) {
       window.clearTimeout(refreshId);
       window.removeEventListener("resize", onResize);
       document.removeEventListener("click", onAnchorClick);
+      anchorTween?.kill();
       gsap.ticker.remove(onTick);
       lenis.destroy();
       lenisRef.current = null;

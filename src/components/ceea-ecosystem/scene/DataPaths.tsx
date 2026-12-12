@@ -55,7 +55,7 @@ export function DataPaths({
           -0.5,
         ),
         to: new THREE.Vector3(...adminPos).add(new THREE.Vector3(-0.3, 0.2, 0)),
-        color: COLORS.warm,
+        color: COLORS.cyan,
       },
       {
         from: new THREE.Vector3(...publicPos).add(new THREE.Vector3(0.2, -0.3, 0.2)),
@@ -71,7 +71,7 @@ export function DataPaths({
     () =>
       paths.map((p) => {
         const curve = makeCurve(p);
-        const geo = new THREE.TubeGeometry(curve, 48, 0.018, 6, false);
+        const geo = new THREE.TubeGeometry(curve, 64, 0.009, 6, false);
         const mat = new THREE.ShaderMaterial({
           transparent: true,
           depthWrite: false,
@@ -91,11 +91,20 @@ export function DataPaths({
             uniform float uTime;
             uniform vec3 uColor;
             varying vec2 vUv;
+
+            float comet(float x, float head, float tail) {
+              float d = mod(head - x + 1.0, 1.0);
+              float body = 1.0 - smoothstep(0.0, tail, d);
+              float tip = 1.0 - smoothstep(0.0, 0.025, d);
+              return body * body * 0.55 + tip * 0.75;
+            }
+
             void main() {
-              float dash = fract(vUv.x * 18.0 - uTime * 0.85);
-              float band = smoothstep(0.35, 0.5, dash) * (1.0 - smoothstep(0.5, 0.65, dash));
-              float core = 0.18 + band * 0.85;
-              gl_FragColor = vec4(uColor, core * 0.75);
+              float h1 = fract(uTime * 0.16);
+              float h2 = fract(uTime * 0.16 + 0.5);
+              float trail = comet(vUv.x, h1, 0.22) + comet(vUv.x, h2, 0.22);
+              float alpha = 0.09 + trail * 0.8;
+              gl_FragColor = vec4(uColor, alpha);
             }
           `,
         });
@@ -153,9 +162,9 @@ export function DataPaths({
         <pointsMaterial
           map={getGlowTexture()}
           color={COLORS.cyan}
-          size={0.12}
+          size={0.05}
           transparent
-          opacity={0.9}
+          opacity={0.45}
           depthWrite={false}
           blending={THREE.AdditiveBlending}
           sizeAttenuation

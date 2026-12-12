@@ -5,11 +5,10 @@ import type { Content, Locale } from "./types";
 export type {
   Content,
   Locale,
-  Thought,
+  JournalNote,
   Room,
   RoomScene,
   RoomSceneKind,
-  NowNote,
   CeeaEcosystemBeat,
   CeeaEcosystemContent,
 } from "./types";
@@ -35,5 +34,5 @@ export const SCENE = {
   useGlb: false,
   glbReady: false,
   glbPath: "/models/karol-head.glb",
-  portraitSrc: "/karol-portrait-cutout.png",
+  portraitSrc: "/karol-portrait-cutout.webp",
 } as const;

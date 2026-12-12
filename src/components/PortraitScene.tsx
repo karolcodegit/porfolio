@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import { useEffect, useRef, type MutableRefObject } from "react";
 import { SCENE } from "../content";
 import { useReducedMotion } from "../hooks/useReducedMotion";
@@ -41,20 +42,19 @@ export function PortraitScene({ alt, progressRef, reducedOverride }: Props) {
 
     let raf = 0;
     let last = -1;
-    const start = performance.now();
-    const emergeMs = 2800;
 
-    const apply = (p: number, now: number) => {
-      const emerge = Math.min(1, Math.max(0, (now - start) / emergeMs));
-      const e = easeOutCubic(emerge);
+    // Scroll-driven emergence: the person resolves out of the dark during phase 1
+    const apply = (p: number) => {
+      const enter = smoothstep(0.02, 0.22, p);
+      const e = easeOutCubic(enter);
       enteredRef.current = e >= 1;
 
-      const leave = smoothstep(0.4, 0.95, p);
-      const opacity = e * (1 - leave * 0.35);
-      const blur = (1 - e) * 12 + leave * 2;
-      const brightness = 0.28 + e * 0.74 - leave * 0.06;
-      const scale = 1.04 - e * 0.04 - leave * 0.012;
-      const y = (1 - e) * 20 + leave * -6;
+      const leave = smoothstep(0.86, 1, p);
+      const opacity = (0.16 + e * 0.84) * (1 - leave * 0.35);
+      const blur = (1 - e) * 10 + leave * 2;
+      const brightness = 0.38 + e * 0.64 - leave * 0.1;
+      const scale = 1.05 - e * 0.05 - leave * 0.015;
+      const y = (1 - e) * 26 + leave * -14;
 
       plane.style.opacity = String(opacity);
       plane.style.filter = `brightness(${brightness}) contrast(${0.96 + e * 0.05}) saturate(0.94) blur(${blur}px)`;
@@ -65,15 +65,14 @@ export function PortraitScene({ alt, progressRef, reducedOverride }: Props) {
       }
     };
 
-    apply(0, start);
+    apply(0);
 
-    const tick = (now: number) => {
+    const tick = () => {
       const p = progressRef.current;
-      const quantized =
-        Math.round((p + emergeProgress(now, start, emergeMs)) * 240) / 240;
-      if (quantized !== last || !enteredRef.current) {
+      const quantized = Math.round(p * 480) / 480;
+      if (quantized !== last) {
         last = quantized;
-        apply(p, now);
+        apply(p);
       }
       raf = requestAnimationFrame(tick);
     };
@@ -85,7 +84,7 @@ export function PortraitScene({ alt, progressRef, reducedOverride }: Props) {
   if (reduced) {
     return (
       <div className="portrait-scene is-static">
-        <div className="portrait-plane">
+        <div className="portrait-plane" style={{ opacity: 1 }}>
           <PortraitPhoto alt={alt} />
         </div>
       </div>
@@ -108,19 +107,17 @@ export function PortraitScene({ alt, progressRef, reducedOverride }: Props) {
 
 function PortraitPhoto({ alt }: { alt: string }) {
   return (
-    <img
+    <Image
       src={SCENE.portraitSrc}
       alt={alt}
       width={944}
       height={1300}
-      decoding="async"
+      priority
       fetchPriority="high"
+      sizes="(max-width: 800px) 70vw, 46vw"
+      decoding="async"
     />
   );
-}
-
-function emergeProgress(now: number, start: number, ms: number) {
-  return Math.min(1, Math.max(0, (now - start) / ms));
 }
 
 function easeOutCubic(t: number) {

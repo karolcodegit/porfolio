@@ -18,13 +18,44 @@ const syne = Syne({
 });
 
 const siteUrl = "https://karolznojkiewicz.pl";
-const portrait = "/karol-portrait-hoodie.png";
+const ogImage = {
+  url: "/brand/og-image.png",
+  width: 1200,
+  height: 630,
+  alt: "Karol Znojkiewicz — Systemy, automatyzacja i AI",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: pl.seo.title,
+  title: {
+    default: pl.seo.title,
+    template: "%s | Karol Znojkiewicz",
+  },
   description: pl.seo.description,
-  robots: { index: true, follow: true },
+  keywords: [
+    "automatyzacja procesów",
+    "systemy webowe",
+    "panele administracyjne",
+    "wdrożenia AI",
+    "Karol Znojkiewicz",
+    "Poznań",
+  ],
+  authors: [{ name: "Karol Znojkiewicz", url: siteUrl }],
+  creator: "Karol Znojkiewicz",
+  publisher: "Karol Znojkiewicz",
+  category: "technology",
+  manifest: "/manifest.webmanifest",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   alternates: {
     canonical: "/",
     languages: {
@@ -41,18 +72,13 @@ export const metadata: Metadata = {
     siteName: "Karol Znojkiewicz",
     title: pl.seo.title,
     description: pl.seo.description,
-    images: [
-      {
-        url: portrait,
-        alt: "Karol Znojkiewicz",
-      },
-    ],
+    images: [ogImage],
   },
   twitter: {
     card: "summary_large_image",
     title: pl.seo.title,
     description: pl.seo.description,
-    images: [portrait],
+    images: [ogImage.url],
   },
   icons: {
     icon: "/brand/kz-favicon.svg",
@@ -80,16 +106,20 @@ export default function RootLayout({
         "@id": `${siteUrl}/#person`,
         name: "Karol Znojkiewicz",
         url: siteUrl,
-        email: "karol@karolznojkiewicz.pl",
+        email: "kontakt@karolznojkiewicz.pl",
         telephone: "+48 534 814 344",
-        image: `${siteUrl}${portrait}`,
-        jobTitle: "Builder of systems, automation and AI for education",
+        image: `${siteUrl}/brand/og-image.png`,
+        jobTitle: "Systemy webowe, automatyzacja i AI",
+        description: pl.seo.description,
         knowsAbout: [
-          "Systems design",
-          "Automation",
-          "AI",
-          "Education technology",
+          "Projektowanie systemów webowych",
+          "Automatyzacja procesów biznesowych",
+          "Panele administracyjne",
+          "Integracje płatności i dokumentów",
+          "Sztuczna inteligencja",
           "React",
+          "Next.js",
+          "TypeScript",
         ],
         address: [
           {
@@ -109,14 +139,37 @@ export default function RootLayout({
         "@id": `${siteUrl}/#website`,
         url: siteUrl,
         name: "Karol Znojkiewicz",
+        description: pl.seo.description,
         inLanguage: ["pl", "en"],
         publisher: { "@id": `${siteUrl}/#person` },
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": `${siteUrl}/#ceea`,
+        name: "CEEA — cyfrowy ekosystem szkoleń",
+        applicationCategory: "EducationalApplication",
+        operatingSystem: "Web",
+        url: `${siteUrl}/#projekty`,
+        description:
+          "Publiczna strona z katalogiem szkoleń, rejestracja i płatności, panel uczestnika z materiałami, fakturami i certyfikatami oraz panel administracyjny.",
+        author: { "@id": `${siteUrl}/#person` },
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": `${siteUrl}/#bug-reporter`,
+        name: "Bug Reporter",
+        applicationCategory: "DeveloperApplication",
+        operatingSystem: "Web",
+        url: `${siteUrl}/#projects-more`,
+        description:
+          "Narzędzie do zgłaszania błędów i uwag do stron internetowych z opisem problemu i wskazaniem miejsca na stronie.",
+        author: { "@id": `${siteUrl}/#person` },
       },
     ],
   };
 
   return (
-    <html lang="pl" className={`${manrope.variable} ${syne.variable}`}>
+    <html lang="pl" className={`${manrope.variable} ${syne.variable}`} data-scroll-behavior="smooth">
       <head>
         <script
           type="application/ld+json"

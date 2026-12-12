@@ -6,6 +6,12 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import type { Content } from "../content";
 import { useReducedMotion } from "../hooks/useReducedMotion";
+import {
+  addMagneticPull,
+  APPLE_EASE,
+  SCRUB_WEIGHT,
+  splitMaskedLines,
+} from "../scroll/appleMotion";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -185,36 +191,67 @@ export function CeeaChapter({ content }: Props) {
     const section = sectionRef.current;
     if (!section || reduced) return;
 
+    const cleanups: Array<() => void> = [];
     const ctx = gsap.context(() => {
       const scenes = Array.from(section.querySelectorAll<HTMLElement>("[data-case-reveal]"));
       scenes.forEach((scene) => {
         const copy = Array.from(scene.querySelectorAll<HTMLElement>("[data-case-copy]"));
+        const headings = copy.flatMap((el) => Array.from(el.querySelectorAll<HTMLElement>("h2, h3")));
         const visual = scene.querySelector<HTMLElement>("[data-case-visual]");
         const nodes = Array.from(scene.querySelectorAll<SVGGElement | HTMLElement>("[data-case-node]"));
         const paths = Array.from(scene.querySelectorAll<SVGPathElement>("[data-case-flow-path]"));
         const packets = Array.from(scene.querySelectorAll<SVGCircleElement>("[data-case-packet]"));
 
+        const isScene = scene.classList.contains("project-case-scene");
+        const desktop = window.matchMedia("(min-width: 801px) and (min-height: 720px)").matches;
+        // Pin only scenes that fit entirely within one viewport — taller ones scrub in place
+        const canPin = isScene && desktop && scene.offsetHeight <= window.innerHeight;
+        const capabilityItems = Array.from(scene.querySelectorAll<HTMLElement>(".project-case-capabilities li"));
+
         const tl = gsap.timeline({
-          defaults: { ease: "power3.out" },
-          scrollTrigger: { trigger: scene, start: "top 76%", once: true },
+          defaults: { ease: APPLE_EASE },
+          scrollTrigger: canPin
+            ? {
+                trigger: scene,
+                start: "top top",
+                end: "+=160%",
+                pin: true,
+                scrub: 0.8,
+                anticipatePin: 1,
+                invalidateOnRefresh: true,
+              }
+            : {
+                trigger: scene,
+                start: "top 84%",
+                end: "top 24%",
+                scrub: SCRUB_WEIGHT,
+              },
         });
 
-        if (copy.length) {
-          tl.fromTo(copy, { y: 42, opacity: 0 }, { y: 0, opacity: 1, duration: 0.85, stagger: 0.08 }, 0);
+        if (capabilityItems.length) {
+          tl.fromTo(capabilityItems, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.18, stagger: 0.06 }, canPin ? 0.68 : 0.45);
         }
+        if (copy.length) {
+          tl.fromTo(copy, { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: canPin ? 0.24 : 0.45, stagger: 0.05 }, 0);
+        }
+        headings.forEach((heading, i) => {
+          const split = splitMaskedLines(heading);
+          cleanups.push(() => split.revert());
+          tl.fromTo(split.lines, { yPercent: 108 }, { yPercent: 0, duration: canPin ? 0.32 : 0.55, stagger: 0.05 }, 0.04 + i * 0.05);
+        });
         if (visual) {
-          tl.fromTo(visual, { y: 64, scale: 0.975, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 1.05 }, 0.08);
+          tl.fromTo(visual, { y: 72, scale: 0.93, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: canPin ? 0.38 : 0.6 }, canPin ? 0.18 : 0.1);
         }
         if (paths.length) {
-          tl.fromTo(paths, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.15, stagger: 0.08 }, 0.28);
+          tl.fromTo(paths, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: canPin ? 0.32 : 0.55, stagger: 0.05, ease: "none" }, canPin ? 0.4 : 0.3);
         }
         const svgNodes = nodes.filter((node): node is SVGGElement => node instanceof SVGGElement);
         const htmlNodes = nodes.filter((node): node is HTMLElement => node instanceof HTMLElement);
         if (svgNodes.length) {
-          tl.fromTo(svgNodes, { opacity: 0 }, { opacity: 1, duration: 0.72, stagger: 0.065 }, 0.34);
+          tl.fromTo(svgNodes, { scale: 0.86, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: canPin ? 0.26 : 0.45, stagger: 0.05 }, canPin ? 0.46 : 0.35);
         }
         if (htmlNodes.length) {
-          tl.fromTo(htmlNodes, { y: 28, scale: 0.94, opacity: 0, transformOrigin: "50% 50%" }, { y: 0, scale: 1, opacity: 1, duration: 0.72, stagger: 0.065 }, 0.34);
+          tl.fromTo(htmlNodes, { y: 28, scale: 0.94, opacity: 0, transformOrigin: "50% 50%" }, { y: 0, scale: 1, opacity: 1, duration: canPin ? 0.26 : 0.45, stagger: 0.05 }, canPin ? 0.46 : 0.35);
         }
 
         packets.forEach((packet, i) => {
@@ -241,21 +278,27 @@ export function CeeaChapter({ content }: Props) {
           });
         });
 
-        if (visual && window.matchMedia("(min-width: 801px)").matches) {
-          gsap.fromTo(visual, { yPercent: 2 }, {
-            yPercent: -2,
+        if (visual && window.matchMedia("(min-width: 801px)").matches && !(isScene && desktop)) {
+          gsap.fromTo(visual, { yPercent: 2.5 }, {
+            yPercent: -2.5,
             ease: "none",
-            scrollTrigger: { trigger: scene, start: "top bottom", end: "bottom top", scrub: 1 },
+            scrollTrigger: { trigger: scene, start: "top bottom", end: "bottom top", scrub: SCRUB_WEIGHT },
           });
         }
       });
+
+      const primaryLink = section.querySelector<HTMLElement>(".project-case-link--primary");
+      if (primaryLink) cleanups.push(addMagneticPull(primaryLink, 0.16));
     }, section);
 
-    return () => ctx.revert();
+    return () => {
+      cleanups.forEach((fn) => fn());
+      ctx.revert();
+    };
   }, [reduced, content.locale]);
 
   return (
-    <section className="scene project-case project-case--ceea" id="projects" ref={sectionRef} aria-labelledby="ceea-case-title">
+    <section className="scene project-case project-case--ceea" id={content.anchors.projects} ref={sectionRef} aria-labelledby="ceea-case-title">
       <article className="project-case-hero" id="project-ceea" data-case-reveal>
         <div className="project-case-shell">
           <p className="project-case-eyebrow" data-case-copy>{chapter.eyebrow}</p>

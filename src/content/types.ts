@@ -1,7 +1,9 @@
 export type Locale = "pl" | "en";
 
-export type Thought = {
+export type JournalNote = {
   id: string;
+  status: string;
+  title: string;
   text: string;
 };
 
@@ -49,11 +51,6 @@ export type Room = {
   scenes: RoomScene[];
 };
 
-export type NowNote = {
-  id: string;
-  text: string;
-};
-
 export type CeeaEcosystemBeat = {
   id: string;
   /** 0–1 scroll progress where this beat peaks. */
@@ -84,6 +81,13 @@ export type CeeaEcosystemContent = {
 
 export type Content = {
   locale: Locale;
+  /** Localized section hashes (e.g. #kontakt in PL, #contact in EN) */
+  anchors: {
+    projects: string;
+    about: string;
+    now: string;
+    contact: string;
+  };
   seo: {
     title: string;
     description: string;
@@ -93,7 +97,7 @@ export type Content = {
     home: string;
     about: string;
     projects: string;
-    thoughts: string;
+    now: string;
     contact: string;
     menu: string;
     close: string;
@@ -104,13 +108,18 @@ export type Content = {
     name: string;
     headline: string;
     supporting: string;
+    projectsCta: string;
+    contactCta: string;
     scroll: string;
     scrollAria: string;
     portraitAlt: string;
   };
   about: {
     anchor: string;
-    /** Process story beats — how Karol approaches problems (not biography). */
+    title: string;
+    lead: string;
+    principle: string;
+    /** Three concise process steps shown together without a pinned narrative. */
     scenes: Array<{
       id: "problem" | "understanding" | "system" | "automation" | "ai" | "result";
       step: string;
@@ -158,15 +167,11 @@ export type Content = {
     anchor: string;
     items: Room[];
   };
-  thoughts: {
-    anchor: string;
-    items: Thought[];
-  };
   now: {
     anchor: string;
     title: string;
     lead: string;
-    notes: NowNote[];
+    notes: JournalNote[];
   };
   invite: {
     anchor: string;
@@ -176,15 +181,10 @@ export type Content = {
     phone: string;
     phoneHref: string;
     locations: string;
-    nameLabel: string;
-    namePlaceholder: string;
-    emailLabel: string;
-    emailPlaceholder: string;
-    messageLabel: string;
-    messagePlaceholder: string;
-    submit: string;
-    mailSubject: (name: string) => string;
-    mailBody: (message: string, email: string) => string;
+    emailAction: string;
+    copyAction: string;
+    copiedAction: string;
+    copyError: string;
   };
   footer: {
     rights: string;

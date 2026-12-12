@@ -6,6 +6,11 @@ import { useEffect, useRef } from "react";
 import type { Content } from "../content";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 import { PortraitScene } from "./PortraitScene";
+import {
+  addMagneticPull,
+  APPLE_EASE,
+  splitMaskedLines,
+} from "../scroll/appleMotion";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -13,9 +18,19 @@ type Props = {
   content: Content;
 };
 
+function ArrowIcon() {
+  return (
+    <svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true">
+      <path d="M3 9h11M9.5 4.5 14 9l-4.5 4.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 /**
- * Asymmetric poster — Person (right) → Statement (left) → KAROL → ZNOJKIEWICZ.
- * Diagonal bridge: KAROL up-left → figure → ZNOJKIEWICZ down-right.
+ * Pinned scroll sequence (CSS sticky stage):
+ * Phase 1 (0–32%) — person emerges from the dark + name surfaces.
+ * Phase 2 (36–78%) — headline unmasks line by line, then lead and CTAs.
+ * Phase 3 (80–100%) — gentle exit drift before About.
  */
 export function Hero({ content }: Props) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -24,10 +39,12 @@ export function Hero({ content }: Props) {
   const familyRef = useRef<HTMLParagraphElement>(null);
   const statementRef = useRef<HTMLDivElement>(null);
   const portraitWrapRef = useRef<HTMLDivElement>(null);
+  const hintRef = useRef<HTMLSpanElement>(null);
   const progressRef = useRef(0);
   const pointerRef = useRef({ x: 0, y: 0 });
   const headlineRef = useRef<HTMLHeadingElement>(null);
   const supportingRef = useRef<HTMLParagraphElement>(null);
+  const actionsRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const t = content.hero;
   const [headlineLine1, headlineLine2] = t.headline.split("\n");
@@ -41,104 +58,93 @@ export function Hero({ content }: Props) {
     const family = familyRef.current;
     const statement = statementRef.current;
     const portrait = portraitWrapRef.current;
-    if (!section || !stage || reduced) return;
+    const headline = headlineRef.current;
+    const supporting = supportingRef.current;
+    const actions = actionsRef.current;
+    const hint = hintRef.current;
+    if (!section || !stage || !given || !family || !statement || !portrait || !headline || !supporting || !actions || reduced) return;
 
     let raf = 0;
+    let refreshRaf = 0;
+    const finePointer = window.matchMedia("(pointer: fine)").matches;
+
     const applyParallax = () => {
       const p = progressRef.current;
-      const leave = smoothstep(0.06, 0.88, p);
-      const mx = pointerRef.current.x;
-      const my = pointerRef.current.y;
+      const enter = smoothstep(0.02, 0.2, p);
+      const leave = smoothstep(0.86, 1, p);
+      const mx = finePointer ? pointerRef.current.x : 0;
+      const my = finePointer ? pointerRef.current.y : 0;
 
-      if (portrait) {
-        portrait.style.transform = `translate3d(${mx * -5}px, calc(${p * -3.5}vh + ${my * -3}px), 0) scale(${1 - leave * 0.02})`;
-        portrait.style.opacity = String(1 - leave * 0.35);
-      }
-      if (given) {
-        given.style.transform = `translate3d(calc(${mx * 7}px + ${p * -1.1}vw), ${my * 3}px, 0)`;
-        given.style.opacity = String(0.55 * (1 - leave * 0.6));
-      }
-      if (family) {
-        family.style.transform = `translate3d(calc(${mx * 10}px + ${p * -1.8}vw), ${my * 5}px, 0)`;
-        family.style.opacity = String(0.36 * (1 - leave * 0.65));
-      }
-      if (statement) {
-        statement.style.transform = `translate3d(${mx * -2}px, calc(${p * -1.4}vh + ${my * -2}px), 0)`;
-        statement.style.opacity = String(1 - leave * 0.9);
-      }
-      stage.style.filter = `blur(${leave * 2.5}px)`;
-      stage.style.opacity = String(1 - leave * 0.4);
+      portrait.style.transform = `translate3d(${mx * -4}px, calc(${leave * -2.5}vh + ${my * -2}px), 0) scale(${1 - leave * 0.015})`;
+      portrait.style.opacity = String(1 - leave * 0.35);
+      given.style.transform = `translate3d(calc(${mx * 5}px + ${leave * -0.7}vw), calc(${(1 - enter) * 26 + leave * -14}px + ${my * 2}px), 0)`;
+      family.style.transform = `translate3d(calc(${mx * 7}px + ${leave * -1.1}vw), calc(${(1 - enter) * 34 + leave * -20}px + ${my * 3}px), 0)`;
+      statement.style.transform = `translate3d(0, calc(${leave * -2.2}vh + ${my * -1}px), 0)`;
+      statement.style.opacity = String(1 - leave * 0.35);
+      stage.style.opacity = String(1 - leave * 0.2);
     };
 
-    const st = ScrollTrigger.create({
-      trigger: section,
-      start: "top top",
-      end: "bottom top",
-      scrub: 0.7,
-      onUpdate: (self) => {
-        progressRef.current = self.progress;
-        applyParallax();
-      },
-    });
-
     const onPointer = (event: PointerEvent) => {
-      const w = window.innerWidth || 1;
-      const h = window.innerHeight || 1;
-      pointerRef.current.x = (event.clientX / w - 0.5) * 2;
-      pointerRef.current.y = (event.clientY / h - 0.5) * 2;
+      pointerRef.current.x = (event.clientX / window.innerWidth - 0.5) * 2;
+      pointerRef.current.y = (event.clientY / window.innerHeight - 0.5) * 2;
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(applyParallax);
     };
 
-    window.addEventListener("pointermove", onPointer, { passive: true });
-    requestAnimationFrame(() => ScrollTrigger.refresh());
+    const cleanups: Array<() => void> = [];
+    const ctx = gsap.context(() => {
+      // Prevent any unstyled flash before SplitText measures lines
+      gsap.set(headline, { opacity: 0 });
+      const split = splitMaskedLines(headline, {}, (lines) => {
+        gsap.set(lines, { yPercent: 112, rotate: 2.5 });
+      });
+      cleanups.push(() => split.revert());
+      gsap.set(split.lines, { yPercent: 112, rotate: 2.5 });
+      gsap.set(headline, { opacity: 1 });
+      gsap.set([supporting, actions], { opacity: 0, y: 24 });
+      gsap.set([given, family], { opacity: 0.04 });
+      if (hint) gsap.set(hint, { opacity: 1 });
+
+      const tl = gsap.timeline({
+        defaults: { ease: APPLE_EASE },
+        scrollTrigger: {
+          trigger: section,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: 0.65,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            progressRef.current = self.progress;
+            applyParallax();
+          },
+        },
+      });
+
+      if (hint) tl.to(hint, { opacity: 0, duration: 0.08, ease: "none" }, 0);
+      // Phase 1 (0 → 30%): portrait + full name emerge first, alone on screen
+      tl.to([given, family], { opacity: 0.85, duration: 0.2, stagger: 0.03 }, 0.04);
+      // Phase 2 (30% → 48%): headline unmasks only after the face + name are established
+      tl.to(split.lines, { yPercent: 0, rotate: 0, duration: 0.15, stagger: 0.04 }, 0.3);
+      tl.to(supporting, { opacity: 1, y: 0, duration: 0.12 }, 0.44);
+      tl.to(actions, { opacity: 1, y: 0, duration: 0.12 }, 0.54);
+      // Phase 3: long hold with crisp, static CTAs before exit (0.66 → 0.86)
+      tl.to({}, { duration: 0.2 }, 0.66);
+
+      const primaryCta = actions.querySelector<HTMLElement>(".hero-cta--primary");
+      if (primaryCta) cleanups.push(addMagneticPull(primaryCta));
+    }, section);
+
+    if (finePointer) window.addEventListener("pointermove", onPointer, { passive: true });
+    refreshRaf = requestAnimationFrame(() => ScrollTrigger.refresh());
     applyParallax();
 
     return () => {
-      st.kill();
+      cleanups.forEach((fn) => fn());
+      ctx.revert();
       cancelAnimationFrame(raf);
-      window.removeEventListener("pointermove", onPointer);
-      stage.style.filter = "";
-      stage.style.opacity = "";
-      if (portrait) {
-        portrait.style.transform = "";
-        portrait.style.opacity = "";
-      }
-      if (given) {
-        given.style.transform = "";
-        given.style.opacity = "";
-      }
-      if (family) {
-        family.style.transform = "";
-        family.style.opacity = "";
-      }
-      if (statement) {
-        statement.style.transform = "";
-        statement.style.opacity = "";
-      }
-    };
-  }, [reduced, content.locale]);
-
-  // Reveal: Person → Statement → KAROL → ZNOJKIEWICZ
-  useEffect(() => {
-    if (reduced) return;
-    const given = givenRef.current;
-    const family = familyRef.current;
-    const headline = headlineRef.current;
-    const supporting = supportingRef.current;
-    if (!given || !family || !headline || !supporting) return;
-
-    gsap.set([given, family], { opacity: 0 });
-    gsap.set([headline, supporting], { opacity: 0, y: 18, filter: "blur(4px)" });
-
-    const tl = gsap.timeline({ defaults: { ease: "power2.out" } });
-    tl.to(headline, { opacity: 1, y: 0, filter: "blur(0px)", duration: 1 }, 1.35)
-      .to(supporting, { opacity: 0.78, y: 0, filter: "blur(0px)", duration: 0.85 }, 1.65)
-      .to(given, { opacity: 0.55, duration: 1.15 }, 1.9)
-      .to(family, { opacity: 0.36, duration: 1.2 }, 2.15);
-
-    return () => {
-      tl.kill();
+      cancelAnimationFrame(refreshRaf);
+      if (finePointer) window.removeEventListener("pointermove", onPointer);
+      gsap.set([stage, portrait, given, family, statement], { clearProps: "transform,opacity,filter" });
     };
   }, [reduced, content.locale]);
 
@@ -149,48 +155,37 @@ export function Hero({ content }: Props) {
       ref={sectionRef}
     >
       <div className="hero-stage" ref={stageRef}>
-        {/* Diagonal name bridge — KAROL up-left, ZNOJKIEWICZ down-right */}
         <div className="hero-name-layer" aria-hidden="true">
-          <p className="hero-name hero-name--given" ref={givenRef}>
-            {givenName}
-          </p>
-          <p className="hero-name hero-name--family" ref={familyRef}>
-            {familyName}
-          </p>
+          <p className="hero-name hero-name--given" ref={givenRef}>{givenName}</p>
+          <p className="hero-name hero-name--family" ref={familyRef}>{familyName}</p>
         </div>
 
-        {/* Person — right of center */}
         <div className="hero-portrait-slot" ref={portraitWrapRef}>
-          <PortraitScene
-            alt={t.portraitAlt}
-            progressRef={progressRef}
-            reducedOverride={reduced || undefined}
-          />
+          <PortraitScene alt={t.portraitAlt} progressRef={progressRef} reducedOverride={reduced || undefined} />
           <span className="hero-figure-haze" aria-hidden="true" />
           <span className="hero-contact-shadow" aria-hidden="true" />
         </div>
 
-        {/* Statement — left typography column, clear of the face */}
-        <div
-          className={`hero-statement${reduced ? " is-static" : ""}`}
-          ref={statementRef}
-        >
-          <h1
-            className="hero-greeting"
-            ref={reduced ? undefined : headlineRef}
-          >
+        <div className={`hero-statement${reduced ? " is-static" : ""}`} ref={statementRef}>
+          <h1 className="hero-greeting" ref={headlineRef}>
             <span className="hero-greeting-line">{headlineLine1}</span>
-            {headlineLine2 ? (
-              <span className="hero-greeting-line">{headlineLine2}</span>
-            ) : null}
+            {headlineLine2 ? <span className="hero-greeting-line">{headlineLine2}</span> : null}
           </h1>
-          <p
-            className={`hero-supporting${reduced ? " is-static" : ""}`}
-            ref={reduced ? undefined : supportingRef}
-          >
+          <p className={`hero-supporting${reduced ? " is-static" : ""}`} ref={supportingRef}>
             {t.supporting}
           </p>
+          <div className="hero-actions" ref={actionsRef}>
+            <a className="hero-cta hero-cta--primary" href={`#${content.anchors.projects}`}>
+              <span>{t.projectsCta}</span>
+              <ArrowIcon />
+            </a>
+            <a className="hero-cta hero-cta--secondary" href={`#${content.anchors.contact}`}>{t.contactCta}</a>
+          </div>
         </div>
+
+        {!reduced ? (
+          <span className="hero-scroll-hint" ref={hintRef} aria-hidden="true">{t.scroll}</span>
+        ) : null}
       </div>
     </section>
   );

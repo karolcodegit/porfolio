@@ -150,6 +150,7 @@ export function CeeaEcosystemExperience({ locale }: Props) {
           <CeeaEcosystemCanvas
             progressRef={progressRef}
             ariaLabel={content.canvasAria}
+            locale={locale}
           />
 
           <div className="ceea-hud" aria-live="polite">

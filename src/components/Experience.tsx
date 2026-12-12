@@ -9,7 +9,6 @@ import { Invite } from "@/components/Invite";
 import { Nav } from "@/components/Nav";
 import { Now } from "@/components/Now";
 import { Rooms } from "@/components/Rooms";
-import { Thoughts } from "@/components/Thoughts";
 import type { Locale } from "@/content";
 import { useLocale } from "@/hooks/useLocale";
 import { SmoothScrollProvider } from "@/scroll/SmoothScroll";
@@ -28,8 +27,8 @@ type Props = {
 };
 
 /**
- * Approved IA:
- * Hero → About → Selected Projects → My Thinking → Now → Contact → Footer
+ * Current reading order:
+ * Hero → Selected Projects → About → Work Journal → Contact → Footer
  */
 export function Experience({ locale }: Props) {
   const { content } = useLocale(locale);
@@ -41,10 +40,9 @@ export function Experience({ locale }: Props) {
         <Nav content={content} />
         <main>
           <Hero content={content} />
-          <About content={content} />
           <CeeaChapter content={content} />
           <Rooms content={content} />
-          <Thoughts content={content} />
+          <About content={content} />
           <Now content={content} />
           <Invite content={content} />
         </main>
