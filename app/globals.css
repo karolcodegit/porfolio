@@ -6144,3 +6144,164 @@ textarea {
 .mock-chat .is-bot { align-self: flex-start; max-width: 88%; background: rgb(88 183 176 / 0.1); color: #d5ece9; border-bottom-left-radius: 3px; }
 .mock-chat-input { display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; border: 1px solid rgb(255 255 255 / 0.1); border-radius: 8px; color: #7f8b9b; font-size: 10.5px; }
 .mock-chat-input b { color: #5eead4; }
+
+/* ——— Email signature studio (noindex helper page) ——— */
+
+.email-studio {
+  min-height: 100svh;
+  background:
+    radial-gradient(ellipse 80% 50% at 80% -10%, rgb(212 165 116 / 0.08), transparent 50%),
+    var(--bg);
+  color: var(--fg);
+}
+
+.email-studio-inner {
+  width: min(920px, calc(100% - 2.5rem));
+  margin: 0 auto;
+  padding: 5.5rem 0 4.5rem;
+}
+
+.email-studio-kicker {
+  margin: 0 0 0.85rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.email-studio-title {
+  margin: 0 0 1rem;
+  font-family: var(--display);
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.email-studio-lead {
+  margin: 0 0 1.75rem;
+  max-width: 38rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.email-studio-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 2.25rem;
+}
+
+.email-studio-btn {
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.8rem 1.25rem;
+  background: var(--accent);
+  color: #1a140e;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.email-studio-btn--ghost {
+  background: transparent;
+  color: var(--fg);
+  box-shadow: inset 0 0 0 1px var(--glass-border);
+}
+
+.email-studio-error {
+  margin: -1.25rem 0 1.75rem;
+  color: #e8b4b4;
+  font-size: 0.9rem;
+}
+
+.email-studio-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem;
+}
+
+.email-studio-card {
+  margin: 0;
+  border: 1px solid var(--glass-border);
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background: rgb(255 255 255 / 0.03);
+}
+
+.email-studio-card figcaption {
+  padding: 0.85rem 1.1rem 0.15rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.email-studio-frame {
+  display: block;
+  width: 100%;
+  height: 200px;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+.email-studio-install {
+  margin-top: 2.75rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.email-studio-install h2 {
+  margin: 0 0 1.1rem;
+  font-family: var(--display);
+  font-size: 1.35rem;
+}
+
+.email-studio-install dl {
+  margin: 0;
+}
+
+.email-studio-install dt {
+  margin: 1rem 0 0.3rem;
+  color: var(--accent-soft);
+  font-weight: 600;
+}
+
+.email-studio-install dd {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.email-studio-note {
+  margin: 1.5rem 0 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.email-studio-home {
+  display: inline-flex;
+  margin-top: 2.5rem;
+  color: var(--accent-soft);
+  font-size: 0.92rem;
+}
+
+@media (max-width: 800px) {
+  .email-studio-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .email-studio-frame {
+    height: 228px;
+  }
+
+  .email-studio-inner {
+    width: min(920px, calc(100% - 2rem));
+    padding-top: 4.25rem;
+  }
+}
