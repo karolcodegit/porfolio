@@ -29,9 +29,11 @@ const ui = {
     gmailSteps: "Ustawienia → Wszystkie ustawienia → Ogólne → Podpis. Wklej (Ctrl/⌘ + V). Nie wklejaj jako zwykły tekst.",
     apple: "Apple Mail",
     appleSteps: "Ustawienia → Podpisy. Nowy podpis, odznacz „Zawsze dopasowuj do mojej czcionki domyślnej”, wklej.",
-    outlook: "Outlook",
-    outlookSteps: "Plik → Opcje → Poczta → Podpisy. Nowy podpis i wklej. W nowym Outlooku: Ustawienia → Konta → Podpisy.",
-    note: "Wklejona stopka ładuje portret i znak KZ z karolznojkiewicz.pl, więc po publikacji wygląda tak samo w każdej skrzynce.",
+    outlook: "Outlook (komputer)",
+    outlookSteps: "Nowy Outlook: Ustawienia → Konta → Podpisy. Wklej HTML. Nie włączaj „Zawsze używaj mojej domyślnej czcionki”.",
+    outlookMobile: "Outlook na telefonie",
+    outlookMobileSteps: "Nie twórz osobnego podpisu w aplikacji — nadpisze HTML zwykłym tekstem. Zostaw podpis z konta (ten z komputera). iOS: Ustawienia → Konto → Podpis → użyj podpisu konta. Android: Ustawienia → Poczta → Podpis → wyłącz lokalny podpis. W wiadomości: pobierz obrazy / „Zawsze pobieraj obrazy”.",
+    note: "Po zmianie stopki skopiuj ją ponownie. Zdjęcia ładują się z karolznojkiewicz.pl, więc na telefonie widać je dopiero po publikacji strony.",
     home: "Wróć na stronę",
   },
   en: {
@@ -49,9 +51,11 @@ const ui = {
     gmailSteps: "Settings → See all settings → General → Signature. Paste (Ctrl/⌘ + V). Do not paste as plain text.",
     apple: "Apple Mail",
     appleSteps: "Settings → Signatures. New signature, uncheck “Always match my default font”, then paste.",
-    outlook: "Outlook",
-    outlookSteps: "File → Options → Mail → Signatures. New signature, then paste. New Outlook: Settings → Accounts → Signatures.",
-    note: "The pasted signature loads the portrait and KZ mark from karolznojkiewicz.pl, so it matches this preview in every inbox after publish.",
+    outlook: "Outlook (desktop)",
+    outlookSteps: "New Outlook: Settings → Accounts → Signatures. Paste the HTML. Do not force the default compose font onto the signature.",
+    outlookMobile: "Outlook on phone",
+    outlookMobileSteps: "Do not create a separate signature in the app — it replaces the HTML with plain text. Keep the account signature from desktop. iOS: Settings → Account → Signature → use the account signature. Android: Settings → Mail → Signature → turn off the local signature. In a message: download images / Always download images.",
+    note: "Copy the signature again after this update. Images load from karolznojkiewicz.pl, so they appear on the phone only after the site is published.",
     home: "Back to the site",
   },
 } as const;
@@ -161,6 +165,8 @@ export function EmailSignatureStudio({ locale }: Props) {
             <dd>{t.appleSteps}</dd>
             <dt>{t.outlook}</dt>
             <dd>{t.outlookSteps}</dd>
+            <dt>{t.outlookMobile}</dt>
+            <dd>{t.outlookMobileSteps}</dd>
           </dl>
           <p className="email-studio-note">{t.note}</p>
         </section>
