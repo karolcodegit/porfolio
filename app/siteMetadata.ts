@@ -36,14 +36,14 @@ export const sharedMetadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "48x48" },
-      { url: "/brand/kz-favicon-48.png", sizes: "48x48", type: "image/png" },
-      { url: "/brand/kz-favicon-96.png", sizes: "96x96", type: "image/png" },
-      { url: "/brand/kz-favicon-192.png", sizes: "192x192", type: "image/png" },
-      { url: "/brand/kz-favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico?v=3", sizes: "48x48" },
+      { url: "/brand/kz-favicon-48.png?v=3", sizes: "48x48", type: "image/png" },
+      { url: "/brand/kz-favicon-96.png?v=3", sizes: "96x96", type: "image/png" },
+      { url: "/brand/kz-favicon-192.png?v=3", sizes: "192x192", type: "image/png" },
+      { url: "/brand/kz-favicon.svg?v=3", type: "image/svg+xml" },
     ],
-    shortcut: "/favicon.ico",
-    apple: "/brand/kz-favicon-180.png",
+    shortcut: "/favicon.ico?v=3",
+    apple: "/brand/kz-favicon-180.png?v=3",
   },
 };
 

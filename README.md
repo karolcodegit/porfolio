@@ -86,7 +86,7 @@ The live site is a Next.js build served behind Cloudflare. Build with `npm run b
 - Sitemap entries include `hreflang` for `pl`, `en`, and `x-default`
 - JSON-LD is emitted from the locale layouts (`app/jsonLd.ts`)
 
-Google Search expects a crawlable favicon at the site root and a square icon whose size is a multiple of 48px. Keep the dark KZ mark on a transparent or light-readable background so the icon stays visible on a light results page.
+Google Search expects a crawlable favicon at the site root and a square icon whose size is a multiple of 48px. The icons use a white KZ mark on a dark `#0C111B` tile so the mark stays visible in the browser tab and on a light search badge.
 
 ## License and contact
 
