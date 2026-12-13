@@ -17,7 +17,7 @@ const ui = {
   pl: {
     kicker: "Stopka e-mail",
     title: "Ten sam wizerunek. Każda skrzynka.",
-    lead: "Portret ze strony, złoty akcent KZ i układ, który zostaje czytelny w Gmailu, Apple Mail i Outlooku — w jasnym i ciemnym motywie.",
+    lead: "Portret bez tła, znak KZ czarny na jasnym i biały na ciemnym, układ czytelny w Gmailu, Apple Mail i Outlooku.",
     light: "Jasny motyw",
     dark: "Ciemny motyw",
     copyHtml: "Kopiuj stopkę HTML",
@@ -37,7 +37,7 @@ const ui = {
   en: {
     kicker: "Email signature",
     title: "The same likeness. Every inbox.",
-    lead: "The site portrait, the gold KZ mark, and a layout that stays readable in Gmail, Apple Mail and Outlook — in light and dark.",
+    lead: "A cut-out portrait, KZ black on light and white on dark, readable in Gmail, Apple Mail and Outlook.",
     light: "Light theme",
     dark: "Dark theme",
     copyHtml: "Copy HTML signature",
