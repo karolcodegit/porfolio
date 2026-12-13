@@ -169,7 +169,12 @@ export function Hero({ content }: Props) {
         <div className={`hero-statement${reduced ? " is-static" : ""}`} ref={statementRef}>
           <h1 className="hero-greeting" ref={headlineRef}>
             <span className="hero-greeting-line">{headlineLine1}</span>
-            {headlineLine2 ? <span className="hero-greeting-line">{headlineLine2}</span> : null}
+            {headlineLine2 ? (
+              <>
+                {" "}
+                <span className="hero-greeting-line">{headlineLine2}</span>
+              </>
+            ) : null}
           </h1>
           <p className={`hero-supporting${reduced ? " is-static" : ""}`} ref={supportingRef}>
             {t.supporting}

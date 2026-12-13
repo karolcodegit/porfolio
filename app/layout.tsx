@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: pl.seo.title,
-    template: "%s | Karol Znojkiewicz",
+    template: "%s",
   },
   description: pl.seo.description,
   keywords: [
@@ -81,8 +81,14 @@ export const metadata: Metadata = {
     images: [ogImage.url],
   },
   icons: {
-    icon: "/brand/kz-favicon.svg",
-    shortcut: "/brand/kz-favicon.ico",
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/brand/kz-favicon-48.png", sizes: "48x48", type: "image/png" },
+      { url: "/brand/kz-favicon-96.png", sizes: "96x96", type: "image/png" },
+      { url: "/brand/kz-favicon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/brand/kz-favicon.svg", type: "image/svg+xml" },
+    ],
+    shortcut: "/favicon.ico",
     apple: "/brand/kz-favicon-180.png",
   },
 };
@@ -108,7 +114,7 @@ export default function RootLayout({
         url: siteUrl,
         email: "kontakt@karolznojkiewicz.pl",
         telephone: "+48 534 814 344",
-        image: `${siteUrl}/brand/og-image.png`,
+        image: `${siteUrl}/karol-portrait-cutout.webp`,
         jobTitle: "Systemy webowe, automatyzacja i AI",
         description: pl.seo.description,
         knowsAbout: [
@@ -140,7 +146,7 @@ export default function RootLayout({
         url: siteUrl,
         name: "Karol Znojkiewicz",
         description: pl.seo.description,
-        inLanguage: ["pl", "en"],
+        inLanguage: "pl",
         publisher: { "@id": `${siteUrl}/#person` },
       },
       {

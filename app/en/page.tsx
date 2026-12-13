@@ -16,6 +16,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+    type: "website",
     locale: "en_GB",
     alternateLocale: ["pl_PL"],
     url: `${siteUrl}/en`,
