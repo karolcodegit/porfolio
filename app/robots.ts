@@ -5,6 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
+      disallow: ["/stopka", "/en/signature"],
     },
     sitemap: "https://karolznojkiewicz.pl/sitemap.xml",
   };
