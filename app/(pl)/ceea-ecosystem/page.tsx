@@ -57,7 +57,7 @@ export default function CeeaEcosystemPage() {
         "@id": `${siteUrl}/ceea-ecosystem#showcase`,
         name: "CEEA Digital Ecosystem",
         description: ceeaEcosystemPl.seo.description,
-        inLanguage: ["pl", "en"],
+        inLanguage: "pl",
         url: `${siteUrl}/ceea-ecosystem`,
         creator: { "@type": "Person", name: "Karol Znojkiewicz", url: siteUrl },
       },

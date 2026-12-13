@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         languages: {
           pl: "https://karolznojkiewicz.pl/",
           en: "https://karolznojkiewicz.pl/en",
+          "x-default": "https://karolznojkiewicz.pl/",
         },
       },
     },
@@ -20,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         languages: {
           pl: "https://karolznojkiewicz.pl/",
           en: "https://karolznojkiewicz.pl/en",
+          "x-default": "https://karolznojkiewicz.pl/",
         },
       },
     },
@@ -30,6 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         languages: {
           pl: "https://karolznojkiewicz.pl/ceea-ecosystem",
           en: "https://karolznojkiewicz.pl/en/ceea-ecosystem",
+          "x-default": "https://karolznojkiewicz.pl/ceea-ecosystem",
         },
       },
     },
@@ -40,6 +43,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         languages: {
           pl: "https://karolznojkiewicz.pl/ceea-ecosystem",
           en: "https://karolznojkiewicz.pl/en/ceea-ecosystem",
+          "x-default": "https://karolznojkiewicz.pl/ceea-ecosystem",
         },
       },
     },
