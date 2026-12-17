@@ -1,0 +1,22 @@
+[[redirects]]
+  from = "https://www.karolznojkiewicz.pl/*"
+  to = "https://karolznojkiewicz.pl/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/kontakt"
+  to = "/#kontakt"
+  status = 301
+
+[[redirects]]
+  from = "/kontakt/"
+  to = "/#kontakt"
+  status = 301
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
