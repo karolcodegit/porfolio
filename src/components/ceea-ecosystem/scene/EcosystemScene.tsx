@@ -9,11 +9,14 @@ import {
   type MutableRefObject,
 } from "react";
 import * as THREE from "three";
+import type { CeeaEcosystemBeat } from "../../../content";
 import { DataPaths } from "./DataPaths";
 import { COLORS, getGlowTexture } from "./materials";
 
+export type StageId = CeeaEcosystemBeat["id"];
+
 export type MockupStage = {
-  id: "public" | "participant" | "certificate" | "admin" | "automation" | "ai";
+  id: StageId;
   position: [number, number, number];
   rotationX: number;
   rotationY: number;
@@ -28,9 +31,26 @@ type CameraBridge = {
   stages: MockupStage[];
 };
 
-const PUBLIC: [number, number, number] = [-3.7, 0.35, 0];
-const PARTICIPANT: [number, number, number] = [0, 0.35, 0];
-const ADMIN: [number, number, number] = [3.7, 0.35, 0];
+export const DESKTOP_STATIONS: Record<StageId, [number, number, number]> = {
+  public: [-3.75, 0.05, 0],
+  automation: [-1.9, 0.1, 0.1],
+  participant: [0, 0.05, 0],
+  certificate: [1.8, 0.1, 0.15],
+  admin: [3.75, 0.05, 0],
+  ai: [3.75, 0.1, 0.15],
+};
+
+export const COMPACT_STATION: [number, number, number] = [0, 1.3, 0];
+
+/** Natural CSS pixel widths of the mockup components. */
+const MOCKUP_WIDTHS: Record<StageId, number> = {
+  public: 660,
+  automation: 350,
+  participant: 620,
+  certificate: 420,
+  admin: 620,
+  ai: 350,
+};
 
 type CamKey = {
   pos: THREE.Vector3;
@@ -59,132 +79,154 @@ function sampleCamera(keys: CamKey[], t: number) {
   return { pos: last.pos.clone(), look: last.look.clone() };
 }
 
-function visibility(p: number, enterAt: number, exitAt: number) {
-  const enter = enterAt <= 0 ? 1 : THREE.MathUtils.smoothstep(p, enterAt - 0.07, enterAt);
-  const exit = exitAt >= 1 ? 0 : THREE.MathUtils.smoothstep(p, exitAt, exitAt + 0.07);
+/**
+ * Each stage owns a disjoint scroll window. The previous card fully fades out
+ * before the next one enters, leaving a short camera-glide gap in between.
+ */
+function stageVisibility(
+  p: number,
+  [start, end]: [number, number],
+  isFirst: boolean,
+  isLast: boolean,
+) {
+  const gap = 0.012;
+  const fade = 0.034;
+  const enter = isFirst
+    ? 1
+    : THREE.MathUtils.smoothstep(p, start + gap, start + gap + fade);
+  const exit = isLast
+    ? 0
+    : THREE.MathUtils.smoothstep(p, end - gap - fade, end - gap);
   return Math.max(0, enter - exit);
 }
 
 type Props = {
   progressRef: MutableRefObject<number>;
   mobile: boolean;
+  wide: boolean;
+  beats: CeeaEcosystemBeat[];
   bridgeRef: MutableRefObject<CameraBridge>;
 };
 
-export function EcosystemScene({ progressRef, mobile, bridgeRef }: Props) {
+export function EcosystemScene({ progressRef, mobile, wide, beats, bridgeRef }: Props) {
   const camTarget = useRef(new THREE.Vector3());
   const lookTarget = useRef(new THREE.Vector3());
   const glowRefs = useRef<Array<THREE.Sprite | null>>([]);
 
   const keys = useMemo<CamKey[]>(() => {
-    if (mobile) {
-      return [
-        { at: 0, pos: new THREE.Vector3(0, 0.65, 6.4), look: new THREE.Vector3(0, 0.55, 0) },
-        { at: 0.35, pos: new THREE.Vector3(0, 0.6, 6.1), look: new THREE.Vector3(0, 0.5, 0) },
-        { at: 0.7, pos: new THREE.Vector3(0, 0.7, 6.2), look: new THREE.Vector3(0, 0.55, 0) },
-        { at: 1, pos: new THREE.Vector3(0, 0.6, 5.9), look: new THREE.Vector3(0, 0.5, 0) },
-      ];
+    if (!wide) {
+      // Compact layout: mockups are centred above the bottom HUD; add a gentle
+      // dolly-and-pan arc between stages so the scene still travels.
+      return beats.flatMap((beat, i) => {
+        const mid = (beat.window[0] + beat.window[1]) / 2;
+        const end = i === beats.length - 1 ? 1 : beat.window[1];
+        return [
+          {
+            at: beat.window[0],
+            pos: new THREE.Vector3(i % 2 === 0 ? -0.35 : 0.35, 0.55, 7.1),
+            look: new THREE.Vector3(0, 0.62, 0),
+          },
+          {
+            at: mid,
+            pos: new THREE.Vector3(0, 0.6, 6.55),
+            look: new THREE.Vector3(0, 0.58, 0),
+          },
+          {
+            at: end,
+            pos: new THREE.Vector3(i % 2 === 0 ? 0.35 : -0.35, 0.55, 7.1),
+            look: new THREE.Vector3(0, 0.62, 0),
+          },
+        ];
+      });
     }
-    return [
-      { at: 0, pos: new THREE.Vector3(-4.4, 1.35, 5.9), look: new THREE.Vector3(-3.2, 0.02, 0) },
-      { at: 0.24, pos: new THREE.Vector3(-2.2, 1.4, 6.0), look: new THREE.Vector3(-1.6, 0.02, 0) },
-      { at: 0.36, pos: new THREE.Vector3(0.25, 1.4, 5.8), look: new THREE.Vector3(0.05, 0.02, 0) },
-      { at: 0.52, pos: new THREE.Vector3(2.2, 1.45, 6.2), look: new THREE.Vector3(2.4, 0.02, 0) },
-      { at: 0.68, pos: new THREE.Vector3(3.0, 1.45, 6.2), look: new THREE.Vector3(3.4, 0.05, 0) },
-      { at: 0.84, pos: new THREE.Vector3(3.2, 1.4, 6.0), look: new THREE.Vector3(3.6, 0.05, 0) },
-      { at: 1, pos: new THREE.Vector3(3.5, 1.4, 5.9), look: new THREE.Vector3(3.7, 0.05, 0) },
-    ];
-  }, [mobile]);
 
-  const particleCount = mobile ? 36 : 90;
-  const softParticleCount = mobile ? 40 : 100;
+    // Wide layout: frame the active mockup right of centre, leaving room for
+    // the editorial HUD on the left. Pull back slightly while travelling.
+    const result: CamKey[] = [];
+    beats.forEach((beat, i) => {
+      const [sx, sy] = DESKTOP_STATIONS[beat.id];
+      const [start, end] = beat.window;
+      const mid = (start + end) / 2;
+      const prevX = i > 0 ? DESKTOP_STATIONS[beats[i - 1].id][0] : sx - 1.4;
+      const nextX =
+        i < beats.length - 1 ? DESKTOP_STATIONS[beats[i + 1].id][0] : sx + 0.6;
+
+      result.push({
+        at: start,
+        pos: new THREE.Vector3((prevX + sx) / 2 - 1.2, 1.35, 7.2),
+        look: new THREE.Vector3((prevX + sx) / 2 - 1.2, 0.15, 0),
+      });
+      result.push({
+        at: mid,
+        pos: new THREE.Vector3(sx - 1.15, 1.05, 6.35),
+        look: new THREE.Vector3(sx - 1.2, 0.02, 0),
+      });
+      result.push({
+        at: end,
+        pos: new THREE.Vector3((sx + nextX) / 2 - 1.2, 1.35, 7.2),
+        look: new THREE.Vector3((sx + nextX) / 2 - 1.2, 0.15, 0),
+      });
+    });
+    return result;
+  }, [beats, wide]);
+
+  const particleCount = mobile ? 30 : 90;
+  const softParticleCount = mobile ? 32 : 100;
 
   useFrame((state, delta) => {
     const dt = Math.min(delta, 0.05);
     const p = progressRef.current;
     const { pos, look } = sampleCamera(keys, p);
-    camTarget.current.lerp(pos, 1 - Math.exp(-2.6 * dt));
-    lookTarget.current.lerp(look, 1 - Math.exp(-2.4 * dt));
+    camTarget.current.lerp(pos, 1 - Math.exp(-3.2 * dt));
+    lookTarget.current.lerp(look, 1 - Math.exp(-3 * dt));
     state.camera.position.copy(camTarget.current);
     state.camera.lookAt(lookTarget.current);
     bridgeRef.current.camera = state.camera as THREE.PerspectiveCamera;
 
     const t = state.clock.elapsedTime;
+    const camera = state.camera as THREE.PerspectiveCamera;
+    const dist = camera.position.distanceTo(lookTarget.current);
+    const pixelsPerUnit =
+      state.size.height / (2 * Math.tan((camera.fov * Math.PI) / 360) * Math.max(dist, 0.1));
+    const compactWidthPx = Math.min(state.size.width * 0.9, 460);
+    const maxCompactHeightPx = state.size.height * 0.29;
 
-    // Disjoint chapters: at most one hero card + one small side card at a time
-    const vPublic = visibility(p, 0, 0.2);
-    const vPart = visibility(p, 0.25, 0.44);
-    const vAdmin = visibility(p, 0.48, 0.63);
-    const vAuto = visibility(p, 0.51, 0.61);
-    const vCert = visibility(p, 0.66, 0.79);
-    const vAi = visibility(p, 0.82, 1);
+    const bob = (i: number) => Math.sin(t * 0.7 + i * 1.3) * 0.03;
+    const drift = Math.sin(t * 0.4) * 0.02;
+    const stages: MockupStage[] = beats.map((beat, i) => {
+      const visibility = stageVisibility(p, beat.window, i === 0, i === beats.length - 1);
+      const base = wide ? DESKTOP_STATIONS[beat.id] : COMPACT_STATION;
+      const isMini = beat.id === "automation" || beat.id === "ai";
+      const cssWidth = MOCKUP_WIDTHS[beat.id];
+      const compactScale =
+        Math.min(compactWidthPx, maxCompactHeightPx / 0.78) /
+        (cssWidth * Math.max(pixelsPerUnit, 1));
+      const baseScale = wide ? (isMini ? 0.0054 : 0.0058) : compactScale;
 
-    const bob = (i: number) => Math.sin(t * 0.65 + i * 1.4) * 0.035;
-    const drift = Math.sin(t * 0.4) * 0.025;
-    const sideX = mobile ? 0 : 2.65;
-    const cardW = mobile ? 0.0042 : 0.0056;
-
-    const stages: MockupStage[] = [
-      {
-        id: "public",
-        position: [PUBLIC[0], PUBLIC[1] + (1 - vPublic) * -0.3 + bob(0), 0],
-        rotationX: mobile ? 0 : 0.09,
-        rotationY: mobile ? 0 : 0.3 + (1 - vPublic) * 0.16 + drift,
-        rotationZ: mobile ? 0 : -0.02,
-        scale: cardW * (mobile ? 0.92 : 1.04) * (0.92 + vPublic * 0.08),
-        visibility: vPublic,
-      },
-      {
-        id: "participant",
-        position: [PARTICIPANT[0], PARTICIPANT[1] + (1 - vPart) * -0.3 + bob(1), 0.1],
-        rotationX: mobile ? 0 : 0.08,
-        rotationY: mobile ? 0 : -0.22 + (1 - vPart) * 0.16 - drift,
-        rotationZ: mobile ? 0 : 0.018,
-        scale: cardW * (mobile ? 0.96 : 1.06) * (0.92 + vPart * 0.08),
-        visibility: vPart,
-      },
-      {
-        id: "admin",
-        position: [ADMIN[0], ADMIN[1] + (1 - vAdmin) * -0.3 + bob(3), 0],
-        rotationX: mobile ? 0 : 0.08,
-        rotationY: mobile ? 0 : -0.28 + (1 - vAdmin) * 0.16 - drift,
-        rotationZ: mobile ? 0 : 0.02,
-        scale: cardW * (mobile ? 0.96 : 1.06) * (0.92 + vAdmin * 0.08),
-        visibility: vAdmin,
-      },
-      {
-        id: "automation",
-        position: [mobile ? 0 : ADMIN[0] - sideX, mobile ? 1.65 : 0.85 + (1 - vAuto) * -0.3 + bob(4), 0.9],
-        rotationX: mobile ? 0 : 0.1,
-        rotationY: mobile ? 0 : 0.24 - drift,
-        rotationZ: mobile ? 0 : -0.03,
-        scale: cardW * (mobile ? 0.9 : 0.95),
-        visibility: vAuto,
-      },
-      {
-        id: "certificate",
-        position: [mobile ? 0 : ADMIN[0] - 0.15, 0.35 + (1 - vCert) * -0.3 + bob(2), 0.25],
-        rotationX: mobile ? 0 : 0.07,
-        rotationY: mobile ? 0 : -0.24 + (1 - vCert) * 0.2 + drift,
-        rotationZ: mobile ? 0 : -0.02,
-        scale: cardW * 1.08,
-        visibility: vCert,
-      },
-      {
-        id: "ai",
-        position: [mobile ? 0 : ADMIN[0] - 0.1, 0.35 + (1 - vAi) * -0.3 + bob(5), 0.3],
-        rotationX: mobile ? 0 : 0.08,
-        rotationY: mobile ? 0 : -0.26 + (1 - vAi) * 0.16 - drift,
-        rotationZ: mobile ? 0 : 0.02,
-        scale: cardW * (mobile ? 1.0 : 1.12),
-        visibility: vAi,
-      },
-    ];
+      return {
+        id: beat.id,
+        position: [
+          base[0],
+          base[1] + (1 - visibility) * -0.28 + bob(i),
+          base[2],
+        ],
+        rotationX: wide ? 0.07 : 0,
+        rotationY: wide ? (i % 2 === 0 ? 0.18 : -0.18) + (1 - visibility) * 0.14 + drift : 0,
+        rotationZ: wide ? (i % 2 === 0 ? -0.012 : 0.012) : 0,
+        scale: baseScale * (0.93 + visibility * 0.07),
+        visibility,
+      };
+    });
     bridgeRef.current.stages = stages;
 
-    const glows = [vPublic, vPart, vCert, vAdmin, vAi];
-    glowRefs.current.forEach((sprite, i) => {
-      if (sprite) sprite.material.opacity = 0.16 * (glows[i] ?? 0);
+    const activeIndex = beats.findIndex((b) => p >= b.window[0] && p <= b.window[1]);
+    glowRefs.current.length = glowStations.length;
+    glowRefs.current.forEach((sprite) => {
+      if (!sprite) return;
+      const active =
+        activeIndex >= 0 && stages[activeIndex]?.visibility > 0.05 ? 1 : 0.35;
+      const target = active * (0.11 + 0.06 * (stages[activeIndex]?.visibility ?? 0));
+      sprite.material.opacity = THREE.MathUtils.lerp(sprite.material.opacity, target, 0.08);
     });
   });
 
@@ -194,30 +236,40 @@ export function EcosystemScene({ progressRef, mobile, bridgeRef }: Props) {
     lookTarget.current.copy(look);
   }, [keys]);
 
-  const stagePositions = mobile ? [0, 0, 0, 0, 0] : [PUBLIC[0], PARTICIPANT[0], 2.4, ADMIN[0], 3.4];
+  const glowStations = wide
+    ? beats.map((b) => DESKTOP_STATIONS[b.id][0])
+    : [0];
+
+  const pathPoints = wide
+    ? beats.slice(0, 5).map((b) => DESKTOP_STATIONS[b.id])
+    : [
+        [0, 2.2, -0.4] as [number, number, number],
+        [0, 1.3, -0.4] as [number, number, number],
+        [0, 0.35, -0.4] as [number, number, number],
+      ];
 
   return (
     <>
       <color attach="background" args={[COLORS.bg]} />
-      <fog attach="fog" args={[COLORS.fog, mobile ? 7 : 9, mobile ? 18 : 24]} />
+      <fog attach="fog" args={[COLORS.fog, wide ? 9 : 8, wide ? 24 : 18]} />
 
-      <ambientLight intensity={0.32} />
+      <ambientLight intensity={0.34} />
       <directionalLight position={[4, 8, 3]} intensity={0.6} color="#c9d7ef" />
       <directionalLight position={[-5, 3, -2]} intensity={0.28} color={COLORS.warm} />
 
-      {!mobile ? <LightShafts /> : null}
+      {wide ? <LightShafts /> : null}
       <SoftField count={softParticleCount} />
 
-      {stagePositions.map((x, i) => (
+      {glowStations.map((x, i) => (
         <sprite
           key={i}
           ref={(el) => { glowRefs.current[i] = el; }}
-          position={[x, -0.65, -0.4]}
-          scale={[4.6, 2.4, 1]}
+          position={[x, wide ? -0.65 : 0.5, -0.5]}
+          scale={[5.2, 2.6, 1]}
         >
           <spriteMaterial
             map={getGlowTexture()}
-            color={i === 2 ? COLORS.warm : COLORS.cyan}
+            color={i >= 4 ? COLORS.warm : COLORS.cyan}
             transparent
             opacity={0}
             depthWrite={false}
@@ -226,14 +278,7 @@ export function EcosystemScene({ progressRef, mobile, bridgeRef }: Props) {
         </sprite>
       ))}
 
-      {!mobile ? (
-        <DataPaths
-          publicPos={PUBLIC}
-          participantPos={PARTICIPANT}
-          adminPos={ADMIN}
-          particleCount={particleCount}
-        />
-      ) : null}
+      <DataPaths points={pathPoints} particleCount={particleCount} />
 
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.25, 0]}>
         <planeGeometry args={[28, 18]} />
@@ -259,17 +304,17 @@ function LightShafts() {
   const tex = getGlowTexture();
   return (
     <group>
-      {[
-        { pos: [-3.7, 2.4, -0.8] as const, color: COLORS.cyan, s: [1.4, 5.5, 1] as const },
-        { pos: [0.0, 2.6, -1] as const, color: COLORS.cyanDeep, s: [1.2, 5.8, 1] as const },
-        { pos: [3.7, 2.5, -0.8] as const, color: COLORS.blue, s: [1.5, 5.2, 1] as const },
-      ].map((shaft, i) => (
-        <sprite key={i} position={[...shaft.pos]} scale={[...shaft.s]}>
+      {[-3.75, -1.9, 0, 1.8, 3.75].map((x, i) => (
+        <sprite
+          key={x}
+          position={[x, 2.5, -1]}
+          scale={[i === 2 ? 1.3 : 1.1, 5.6, 1]}
+        >
           <spriteMaterial
             map={tex}
-            color={shaft.color}
+            color={i === 3 || i === 4 ? COLORS.blue : COLORS.cyanDeep}
             transparent
-            opacity={0.14}
+            opacity={0.11}
             depthWrite={false}
             blending={THREE.AdditiveBlending}
           />

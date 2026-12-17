@@ -9,8 +9,8 @@ import {
   type MutableRefObject,
 } from "react";
 import { Vector3, type PerspectiveCamera } from "three";
-import type { Locale } from "../../content";
-import { EcosystemScene, type MockupStage } from "./scene/EcosystemScene";
+import type { CeeaEcosystemBeat, Locale } from "../../content";
+import { EcosystemScene, type MockupStage, type StageId } from "./scene/EcosystemScene";
 import {
   AdminMockup,
   AiMockup,
@@ -22,8 +22,10 @@ import {
 
 type Props = {
   progressRef: MutableRefObject<number>;
+  activeBeat: number;
   ariaLabel: string;
   locale: Locale;
+  beats: CeeaEcosystemBeat[];
 };
 
 type CameraBridge = {
@@ -31,10 +33,24 @@ type CameraBridge = {
   stages: MockupStage[];
 };
 
-const STAGE_IDS = ["public", "participant", "certificate", "admin", "automation", "ai"] as const;
+const MOCKUPS: Record<StageId, (props: { locale: Locale }) => React.JSX.Element> = {
+  public: PublicSiteMockup,
+  automation: AutomationCard,
+  participant: ParticipantMockup,
+  certificate: CertificateMockup,
+  admin: AdminMockup,
+  ai: AiMockup,
+};
 
-export function CeeaEcosystemCanvas({ progressRef, ariaLabel, locale }: Props) {
-  const mobile = useMobileQuality();
+export function CeeaEcosystemCanvas({
+  progressRef,
+  activeBeat,
+  ariaLabel,
+  locale,
+  beats,
+}: Props) {
+  const mobile = useMediaQuery("(max-width: 800px), (pointer: coarse)");
+  const wide = useMediaQuery("(min-width: 1024px)");
   const bridgeRef = useRef<CameraBridge>({ camera: null, stages: [] });
   const cardRefs = useRef<Array<HTMLDivElement | null>>([]);
 
@@ -47,9 +63,9 @@ export function CeeaEcosystemCanvas({ progressRef, ariaLabel, locale }: Props) {
       if (camera) {
         const w = window.innerWidth;
         const h = window.innerHeight;
-        for (let i = 0; i < STAGE_IDS.length; i++) {
+        for (let i = 0; i < beats.length; i++) {
           const el = cardRefs.current[i];
-          const stage = stages.find((s) => s.id === STAGE_IDS[i]);
+          const stage = stages.find((s) => s.id === beats[i].id);
           if (!el || !stage) continue;
 
           worldPos.set(stage.position[0], stage.position[1], stage.position[2]);
@@ -61,9 +77,9 @@ export function CeeaEcosystemCanvas({ progressRef, ariaLabel, locale }: Props) {
           const fovRad = (camera.fov * Math.PI) / 180;
           const pixelsPerUnit = h / (2 * Math.tan(fovRad / 2) * Math.max(dist, 0.1));
 
-          const opacity = Math.max(0, Math.min(1, (stage.visibility - 0.04) / 0.6));
+          const opacity = Math.max(0, Math.min(1, stage.visibility));
           el.style.opacity = String(opacity);
-          el.style.display = opacity > 0.01 ? "block" : "none";
+          el.style.display = opacity > 0.005 ? "block" : "none";
           el.style.zIndex = String(Math.round(stage.visibility * 10));
           el.style.transform = `translate(-50%, -50%) translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) scale(${(pixelsPerUnit * stage.scale).toFixed(4)}) rotateZ(${stage.rotationZ.toFixed(4)}rad) rotateY(${stage.rotationY.toFixed(4)}rad) rotateX(${stage.rotationX.toFixed(4)}rad)`;
         }
@@ -72,13 +88,18 @@ export function CeeaEcosystemCanvas({ progressRef, ariaLabel, locale }: Props) {
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, []);
+  }, [beats]);
 
   return (
     <div className="ceea-canvas" role="img" aria-label={ariaLabel}>
       <Canvas
-        dpr={mobile ? [1, 1.1] : [1, 1.5]}
-        camera={{ position: [0, 0.5, 6.8], fov: mobile ? 50 : 42, near: 0.1, far: 40 }}
+        dpr={mobile ? [1, 1.25] : [1, 1.5]}
+        camera={{
+          position: wide ? [-4.9, 1.05, 6.35] : [0, 0.6, 6.55],
+          fov: mobile ? 50 : 42,
+          near: 0.1,
+          far: 40,
+        }}
         gl={{
           antialias: !mobile,
           alpha: false,
@@ -90,44 +111,44 @@ export function CeeaEcosystemCanvas({ progressRef, ariaLabel, locale }: Props) {
         style={{ width: "100%", height: "100%" }}
       >
         <Suspense fallback={null}>
-          <EcosystemScene progressRef={progressRef} mobile={mobile} bridgeRef={bridgeRef} />
+          <EcosystemScene
+            progressRef={progressRef}
+            mobile={mobile}
+            wide={wide}
+            beats={beats}
+            bridgeRef={bridgeRef}
+          />
         </Suspense>
       </Canvas>
 
       <div className="ceea-mockup-layer" aria-hidden="true">
-        <div ref={(el) => { cardRefs.current[0] = el; }} className="ceea-proj-card">
-          <PublicSiteMockup locale={locale} />
-        </div>
-        <div ref={(el) => { cardRefs.current[1] = el; }} className="ceea-proj-card">
-          <ParticipantMockup locale={locale} />
-        </div>
-        <div ref={(el) => { cardRefs.current[2] = el; }} className="ceea-proj-card">
-          <CertificateMockup locale={locale} />
-        </div>
-        <div ref={(el) => { cardRefs.current[3] = el; }} className="ceea-proj-card">
-          <AdminMockup locale={locale} />
-        </div>
-        <div ref={(el) => { cardRefs.current[4] = el; }} className="ceea-proj-card">
-          <AutomationCard locale={locale} />
-        </div>
-        <div ref={(el) => { cardRefs.current[5] = el; }} className="ceea-proj-card">
-          <AiMockup locale={locale} />
-        </div>
+        {beats.map((beat, i) => {
+          const Mockup = MOCKUPS[beat.id];
+          return (
+            <div
+              key={beat.id}
+              ref={(el) => { cardRefs.current[i] = el; }}
+              className={`ceea-proj-card${i === activeBeat ? " is-active" : ""}`}
+            >
+              <Mockup locale={locale} />
+            </div>
+          );
+        })}
       </div>
     </div>
   );
 }
 
-function useMobileQuality() {
-  const [mobile, setMobile] = useState(false);
+function useMediaQuery(query: string) {
+  const [matches, setMatches] = useState(false);
   useEffect(() => {
-    const mq = window.matchMedia("(max-width: 800px), (pointer: coarse)");
-    const sync = () => setMobile(mq.matches);
+    const mq = window.matchMedia(query);
+    const sync = () => setMatches(mq.matches);
     sync();
     mq.addEventListener("change", sync);
     return () => mq.removeEventListener("change", sync);
-  }, []);
-  return mobile;
+  }, [query]);
+  return matches;
 }
 
 export default CeeaEcosystemCanvas;

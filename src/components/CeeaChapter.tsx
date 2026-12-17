@@ -34,62 +34,89 @@ function ExternalIcon() {
   );
 }
 
-function EcosystemVisual({ chapter }: { chapter: Chapter }) {
+function EcosystemDiagram({ chapter, stacked = false }: { chapter: Chapter; stacked?: boolean }) {
   const v = chapter.visuals;
+  const suffix = stacked ? "-stacked" : "";
+  const core = stacked ? { x: 300, y: 170 } : { x: 600, y: 350 };
+  const nodes = stacked
+    ? [
+        { x: 32, y: 330, title: v.publicSite, detail: v.publicSiteDetail },
+        { x: 32, y: 510, title: v.participantPortal, detail: v.participantPortalDetail },
+        { x: 32, y: 690, title: v.administration, detail: v.administrationDetail },
+      ]
+    : [
+        { x: 80, y: 80, title: v.publicSite, detail: v.publicSiteDetail },
+        { x: 760, y: 80, title: v.participantPortal, detail: v.participantPortalDetail },
+        { x: 420, y: 510, title: v.administration, detail: v.administrationDetail },
+      ];
+  const paths = stacked
+    ? [
+        { d: "M300 286V330", x: 300, y: 286 },
+        { d: "M300 478V510", x: 300, y: 478 },
+        { d: "M300 658V690", x: 300, y: 658 },
+      ]
+    : [
+        { d: "M360 230C430 260 472 290 520 320", x: 360, y: 230 },
+        { d: "M840 230C770 260 728 290 680 320", x: 840, y: 230 },
+        { d: "M600 510V430", x: 600, y: 510 },
+      ];
+
+  return (
+    <svg
+      className={`case-visual-svg ${stacked ? "case-ecosystem-svg--stacked" : "case-ecosystem-svg--wide"}`}
+      viewBox={stacked ? "0 0 600 870" : "0 0 1200 720"}
+      role="img"
+      aria-labelledby={`ceea-system-title${suffix} ceea-system-desc${suffix}`}
+    >
+      <title id={`ceea-system-title${suffix}`}>{chapter.product}</title>
+      <desc id={`ceea-system-desc${suffix}`}>{chapter.summary}</desc>
+      <defs>
+        <pattern id={`ceea-case-grid${suffix}`} width="48" height="48" patternUnits="userSpaceOnUse">
+          <path d="M48 0H0V48" fill="none" stroke="currentColor" strokeWidth="0.65" className="case-grid-line" />
+        </pattern>
+      </defs>
+      <rect className="case-visual-ground" x="1" y="1" width={stacked ? 598 : 1198} height={stacked ? 868 : 718} rx={stacked ? 24 : 28} />
+      <rect className="case-grid" x="1" y="1" width={stacked ? 598 : 1198} height={stacked ? 868 : 718} rx={stacked ? 24 : 28} fill={`url(#ceea-case-grid${suffix})`} />
+
+      <g className="case-orbits" aria-hidden="true">
+        <ellipse cx={core.x} cy={core.y} rx={stacked ? 215 : 238} ry={stacked ? 104 : 116} />
+        <ellipse cx={core.x} cy={core.y} rx={stacked ? 145 : 158} ry={stacked ? 70 : 76} />
+      </g>
+
+      <g className="case-flow-lines" aria-hidden="true">
+        {paths.map((path) => (
+          <path key={path.d} className="case-flow-path" data-case-flow-path pathLength="1" d={path.d} />
+        ))}
+        {paths.map((path) => (
+          <circle key={path.d} className="case-flow-packet" data-case-packet r="5" cx={path.x} cy={path.y} />
+        ))}
+      </g>
+
+      <g className="case-system-core" data-case-node transform={`translate(${core.x} ${core.y})`}>
+        <path className="case-core-top" d="m0-92 112 58L0 22-112-34Z" />
+        <path className="case-core-left" d="M-112-34 0 22v94l-112-58Z" />
+        <path className="case-core-right" d="M112-34 0 22v94l112-58Z" />
+        <text className="case-core-label" x="0" y="-30" textAnchor="middle">CEEA</text>
+        <text className="case-core-sub" x="0" y="73" textAnchor="middle">ONE SYSTEM</text>
+      </g>
+
+      {nodes.map((node) => (
+        <g className="case-system-node" data-case-node key={node.title} transform={`translate(${node.x} ${node.y})`}>
+          <rect width={stacked ? 536 : 360} height={stacked ? 148 : 150} rx="18" />
+          <path className="case-node-glyph" d={stacked ? "M30 30h42M30 42h66M30 54h52" : "M28 38h42M28 51h66M28 64h52"} />
+          <text className="case-node-title" x={stacked ? 30 : 28} y={stacked ? 102 : 100}>{node.title}</text>
+          <text className="case-node-detail" x={stacked ? 30 : 28} y={stacked ? 132 : 126}>{node.detail}</text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+function EcosystemVisual({ chapter }: { chapter: Chapter }) {
   return (
     <figure className="case-figure case-figure--ecosystem" data-case-visual>
-      <svg className="case-visual-svg" viewBox="0 0 1200 720" role="img" aria-labelledby="ceea-system-title ceea-system-desc">
-        <title id="ceea-system-title">{chapter.product}</title>
-        <desc id="ceea-system-desc">{chapter.summary}</desc>
-        <defs>
-          <pattern id="ceea-case-grid" width="48" height="48" patternUnits="userSpaceOnUse">
-            <path d="M48 0H0V48" fill="none" stroke="currentColor" strokeWidth="0.65" className="case-grid-line" />
-          </pattern>
-        </defs>
-        <rect className="case-visual-ground" x="1" y="1" width="1198" height="718" rx="28" />
-        <rect className="case-grid" x="1" y="1" width="1198" height="718" rx="28" fill="url(#ceea-case-grid)" />
-
-        <g className="case-orbits" aria-hidden="true">
-          <ellipse cx="600" cy="350" rx="238" ry="116" />
-          <ellipse cx="600" cy="350" rx="158" ry="76" />
-        </g>
-
-        <g className="case-flow-lines" aria-hidden="true">
-          <path className="case-flow-path" data-case-flow-path pathLength="1" d="M360 230C430 260 472 290 520 320" />
-          <path className="case-flow-path" data-case-flow-path pathLength="1" d="M840 230C770 260 728 290 680 320" />
-          <path className="case-flow-path" data-case-flow-path pathLength="1" d="M600 510V430" />
-          <circle className="case-flow-packet" data-case-packet r="5" cx="360" cy="230" />
-          <circle className="case-flow-packet" data-case-packet r="5" cx="840" cy="230" />
-          <circle className="case-flow-packet" data-case-packet r="5" cx="600" cy="510" />
-        </g>
-
-        <g className="case-system-core" data-case-node transform="translate(600 350)">
-          <path className="case-core-top" d="m0-92 112 58L0 22-112-34Z" />
-          <path className="case-core-left" d="M-112-34 0 22v94l-112-58Z" />
-          <path className="case-core-right" d="M112-34 0 22v94l112-58Z" />
-          <text className="case-core-label" x="0" y="-30" textAnchor="middle">CEEA</text>
-          <text className="case-core-sub" x="0" y="73" textAnchor="middle">ONE SYSTEM</text>
-        </g>
-
-        <g className="case-system-node" data-case-node transform="translate(80 80)">
-          <rect width="360" height="150" rx="18" />
-          <path className="case-node-glyph" d="M28 38h42M28 51h66M28 64h52" />
-          <text className="case-node-title" x="28" y="100">{v.publicSite}</text>
-          <text className="case-node-detail" x="28" y="126">{v.publicSiteDetail}</text>
-        </g>
-        <g className="case-system-node" data-case-node transform="translate(760 80)">
-          <rect width="360" height="150" rx="18" />
-          <path className="case-node-glyph" d="M28 38h42M28 51h66M28 64h52" />
-          <text className="case-node-title" x="28" y="100">{v.participantPortal}</text>
-          <text className="case-node-detail" x="28" y="126">{v.participantPortalDetail}</text>
-        </g>
-        <g className="case-system-node" data-case-node transform="translate(420 510)">
-          <rect width="360" height="150" rx="18" />
-          <path className="case-node-glyph" d="M28 38h42M28 51h66M28 64h52" />
-          <text className="case-node-title" x="28" y="100">{v.administration}</text>
-          <text className="case-node-detail" x="28" y="126">{v.administrationDetail}</text>
-        </g>
-      </svg>
+      <EcosystemDiagram chapter={chapter} />
+      <EcosystemDiagram chapter={chapter} stacked />
       <figcaption>{chapter.summary}</figcaption>
     </figure>
   );

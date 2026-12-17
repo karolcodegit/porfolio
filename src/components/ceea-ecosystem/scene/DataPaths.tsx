@@ -5,72 +5,35 @@ import { useMemo, useRef } from "react";
 import * as THREE from "three";
 import { COLORS, getGlowTexture } from "./materials";
 
-type PathDef = {
-  from: THREE.Vector3;
-  mid: THREE.Vector3;
-  to: THREE.Vector3;
-  color: string;
-};
-
-function makeCurve(p: PathDef) {
-  return new THREE.QuadraticBezierCurve3(p.from, p.mid, p.to);
-}
-
-/** Curved glowing registration paths + instanced flowing particles. */
+/** Curved glowing data paths + instanced flowing particles along the journey. */
 export function DataPaths({
-  publicPos,
-  participantPos,
-  adminPos,
+  points,
   particleCount,
 }: {
-  publicPos: [number, number, number];
-  participantPos: [number, number, number];
-  adminPos: [number, number, number];
+  points: [number, number, number][];
   particleCount: number;
 }) {
-  const dashMats = useRef<THREE.ShaderMaterial[]>([]);
   const particleRef = useRef<THREE.Points>(null);
 
-  const paths = useMemo<PathDef[]>(
-    () => [
-      {
-        from: new THREE.Vector3(...publicPos).add(new THREE.Vector3(0.4, 0.2, 0)),
-        mid: new THREE.Vector3(
-          (publicPos[0] + participantPos[0]) / 2,
-          1.2,
-          0.8,
-        ),
-        to: new THREE.Vector3(...participantPos).add(
-          new THREE.Vector3(-0.3, 0.1, 0),
-        ),
-        color: COLORS.cyan,
-      },
-      {
-        from: new THREE.Vector3(...participantPos).add(
-          new THREE.Vector3(0.4, -0.1, 0),
-        ),
-        mid: new THREE.Vector3(
-          (participantPos[0] + adminPos[0]) / 2,
-          1.4,
-          -0.5,
-        ),
-        to: new THREE.Vector3(...adminPos).add(new THREE.Vector3(-0.3, 0.2, 0)),
-        color: COLORS.cyan,
-      },
-      {
-        from: new THREE.Vector3(...publicPos).add(new THREE.Vector3(0.2, -0.3, 0.2)),
-        mid: new THREE.Vector3(0, 0.2, 1.6),
-        to: new THREE.Vector3(...adminPos).add(new THREE.Vector3(-0.5, -0.2, 0.3)),
-        color: COLORS.cyanDeep,
-      },
-    ],
-    [publicPos, participantPos, adminPos],
-  );
+  const curves = useMemo(() => {
+    const vecs = points.map((p) => new THREE.Vector3(...p));
+    if (vecs.length < 2) return [];
+    const list: THREE.CatmullRomCurve3[] = [];
+    for (let i = 0; i < vecs.length - 1; i++) {
+      const a = vecs[i];
+      const b = vecs[i + 1];
+      const mid = a.clone().lerp(b, 0.5);
+      // Arch above and toward the viewer so connections read as flowing data.
+      mid.y += Math.max(0.45, Math.abs(b.x - a.x) * 0.28);
+      mid.z += 0.75;
+      list.push(new THREE.CatmullRomCurve3([a, mid, b]));
+    }
+    return list;
+  }, [points]);
 
   const tubes = useMemo(
     () =>
-      paths.map((p) => {
-        const curve = makeCurve(p);
+      curves.map((curve, i) => {
         const geo = new THREE.TubeGeometry(curve, 64, 0.009, 6, false);
         const mat = new THREE.ShaderMaterial({
           transparent: true,
@@ -78,7 +41,7 @@ export function DataPaths({
           blending: THREE.AdditiveBlending,
           uniforms: {
             uTime: { value: 0 },
-            uColor: { value: new THREE.Color(p.color) },
+            uColor: { value: new THREE.Color(i >= 3 ? COLORS.warm : COLORS.cyan) },
           },
           vertexShader: /* glsl */ `
             varying vec2 vUv;
@@ -100,52 +63,50 @@ export function DataPaths({
             }
 
             void main() {
-              float h1 = fract(uTime * 0.16);
-              float h2 = fract(uTime * 0.16 + 0.5);
+              float h1 = fract(uTime * 0.18);
+              float h2 = fract(uTime * 0.18 + 0.5);
               float trail = comet(vUv.x, h1, 0.22) + comet(vUv.x, h2, 0.22);
-              float alpha = 0.09 + trail * 0.8;
+              float alpha = 0.08 + trail * 0.8;
               gl_FragColor = vec4(uColor, alpha);
             }
           `,
         });
         return { geo, mat };
       }),
-    [paths],
+    [curves],
   );
 
   const particleData = useMemo(() => {
     const positions = new Float32Array(particleCount * 3);
-    const meta: { path: number; t: number; speed: number }[] = [];
-    const curves = paths.map(makeCurve);
+    const meta: { curve: number; t: number; speed: number }[] = [];
     for (let i = 0; i < particleCount; i++) {
-      const path = i % curves.length;
+      const curve = curves.length ? i % curves.length : 0;
       const t = Math.random();
       const speed = 0.08 + Math.random() * 0.12;
-      meta.push({ path, t, speed });
-      const pt = curves[path].getPoint(t);
+      meta.push({ curve, t, speed });
+      const pt = curves[curve]?.getPoint(t) ?? new THREE.Vector3();
       positions[i * 3] = pt.x;
       positions[i * 3 + 1] = pt.y;
       positions[i * 3 + 2] = pt.z;
     }
     const geo = new THREE.BufferGeometry();
     geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-    return { geo, meta, curves };
-  }, [paths, particleCount]);
+    return { geo, meta };
+  }, [curves, particleCount]);
 
   useFrame((_, delta) => {
     const dt = Math.min(delta, 0.05);
     tubes.forEach(({ mat }) => {
       mat.uniforms.uTime.value += dt;
     });
-    dashMats.current = tubes.map((t) => t.mat);
 
     const pts = particleRef.current;
-    if (!pts) return;
+    if (!pts || !curves.length) return;
     const arr = pts.geometry.attributes.position.array as Float32Array;
-    const { meta, curves } = particleData;
-    for (let i = 0; i < meta.length; i++) {
-      meta[i].t = (meta[i].t + meta[i].speed * dt) % 1;
-      const pt = curves[meta[i].path].getPoint(meta[i].t);
+    for (let i = 0; i < particleData.meta.length; i++) {
+      const m = particleData.meta[i];
+      m.t = (m.t + m.speed * dt) % 1;
+      const pt = curves[m.curve].getPoint(m.t);
       arr[i * 3] = pt.x;
       arr[i * 3 + 1] = pt.y;
       arr[i * 3 + 2] = pt.z;

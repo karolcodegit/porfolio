@@ -2731,6 +2731,7 @@ textarea {
 
 .ceea-root {
   min-height: 100svh;
+  overflow: clip;
   background: #0c111b;
   color: var(--fg);
 }
@@ -2755,12 +2756,13 @@ textarea {
 .ceea-chrome {
   position: fixed;
   inset: 0 0 auto;
-  z-index: 30;
+  z-index: 40;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1.1rem clamp(1rem, 3vw, 2rem);
+  padding: 1.1rem clamp(1.25rem, 4vw, 3rem) 2rem;
   pointer-events: none;
+  background: linear-gradient(to bottom, rgb(12 17 27 / 0.88), transparent);
 }
 
 .ceea-chrome a {
@@ -2775,6 +2777,98 @@ textarea {
   color: var(--fg);
 }
 
+.ceea-section-shell {
+  width: min(100% - clamp(2rem, 8vw, 9rem), 1200px);
+  margin-inline: auto;
+}
+
+/* Intro */
+.ceea-intro {
+  position: relative;
+  min-height: 92svh;
+  display: flex;
+  align-items: center;
+  padding: 7.5rem 0 4rem;
+  background:
+    radial-gradient(ellipse 55% 50% at 78% 28%, rgb(30 58 95 / 0.38), transparent 65%),
+    radial-gradient(ellipse 40% 40% at 18% 82%, rgb(94 234 212 / 0.06), transparent 60%);
+}
+
+.ceea-intro-inner h1,
+.ceea-intro--reduced h1 {
+  max-width: 15ch;
+  margin: 0 0 1.5rem;
+  font-family: var(--display);
+  font-size: clamp(2.35rem, 5.4vw, 4.6rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+
+.ceea-section-lead {
+  max-width: 44rem;
+  margin: 0;
+  color: rgb(243 239 231 / 0.74);
+  font-size: clamp(1.02rem, 1.5vw, 1.2rem);
+  line-height: 1.65;
+}
+
+.ceea-intro-steps {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.7rem;
+  margin: 3rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ceea-intro-steps button {
+  width: 100%;
+  height: 100%;
+  padding: 1rem 0.95rem 1.1rem;
+  border: 1px solid rgb(180 205 215 / 0.14);
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.02);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+
+.ceea-intro-steps button:hover,
+.ceea-intro-steps button:focus-visible {
+  border-color: rgb(94 234 212 / 0.45);
+  background: rgb(94 234 212 / 0.05);
+  transform: translateY(-2px);
+}
+
+.ceea-intro-steps span {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-family: ui-monospace, monospace;
+  font-size: 0.72rem;
+  color: #5eead4;
+}
+
+.ceea-intro-steps strong {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: rgb(243 239 231 / 0.78);
+}
+
+.ceea-intro-cue {
+  margin: 2.5rem 0 0;
+  font-size: 0.76rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgb(243 239 231 / 0.45);
+}
+
+/* Pinned 3D stage */
 .ceea-stage {
   position: relative;
   height: 100svh;
@@ -2822,30 +2916,37 @@ textarea {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: clamp(1.25rem, 4vw, 3rem);
-  padding-bottom: clamp(1.75rem, 5vw, 3.5rem);
+  padding: 1.25rem clamp(1rem, 4vw, 2rem) 1.5rem;
   pointer-events: none;
   background: linear-gradient(
     to top,
-    rgb(12 17 27 / 0.78) 0%,
-    rgb(12 17 27 / 0.2) 38%,
-    transparent 62%
+    rgb(12 17 27 / 0.96) 0%,
+    rgb(12 17 27 / 0.82) 30%,
+    transparent 60%
   );
+}
+
+.ceea-hud-main {
+  width: 100%;
+  max-width: 38rem;
+  margin-inline: auto;
 }
 
 .ceea-scroll-hint {
   position: absolute;
-  top: 48%;
+  top: 44%;
   left: 50%;
   transform: translate(-50%, -50%);
   margin: 0;
-  font-size: 0.78rem;
+  max-width: 18rem;
+  font-size: 0.74rem;
   letter-spacing: 0.18em;
+  line-height: 1.6;
+  text-align: center;
   text-transform: uppercase;
-  color: rgb(243 239 231 / 0.45);
+  color: rgb(243 239 231 / 0.55);
   opacity: 0;
   transition: opacity 0.45s ease;
-  white-space: nowrap;
 }
 
 .ceea-scroll-hint.is-visible {
@@ -2853,116 +2954,281 @@ textarea {
 }
 
 .ceea-beat {
-  max-width: min(34rem, 92vw);
   animation: ceea-beat-in 0.55s ease both;
+}
+
+.ceea-step-count {
+  margin: 0 0 0.5rem;
+  font-family: ui-monospace, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  color: rgb(243 239 231 / 0.48);
 }
 
 .ceea-label {
   margin: 0 0 0.55rem;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 600;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.18em;
+  line-height: 1.4;
   text-transform: uppercase;
   color: #5eead4;
 }
 
 .ceea-title {
-  margin: 0 0 0.55rem;
+  margin: 0 0 0.8rem;
   font-family: var(--display);
-  font-size: clamp(1.7rem, 4vw, 2.65rem);
+  font-size: clamp(1.55rem, 2.7vw, 2.4rem);
   font-weight: 700;
   line-height: 1.1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 .ceea-body {
   margin: 0;
-  max-width: 32rem;
-  font-size: clamp(0.95rem, 1.5vw, 1.08rem);
-  line-height: 1.55;
-  color: rgb(243 239 231 / 0.72);
+  font-size: clamp(0.92rem, 1.15vw, 1.02rem);
+  line-height: 1.62;
+  color: rgb(243 239 231 / 0.76);
+}
+
+.ceea-details {
+  display: grid;
+  gap: 0.45rem;
+  margin: 1.05rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ceea-details li {
+  position: relative;
+  padding-left: 1.1rem;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: rgb(243 239 231 / 0.9);
+}
+
+.ceea-details li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #5eead4;
+  box-shadow: 0 0 10px rgb(94 234 212 / 0.5);
 }
 
 .ceea-progress {
+  pointer-events: auto;
   display: flex;
-  gap: 0.4rem;
+  gap: 0.45rem;
   margin-top: 1.4rem;
 }
 
-.ceea-progress span {
-  width: 1.6rem;
-  height: 2px;
-  background: rgb(243 239 231 / 0.18);
-  transition: background 0.3s ease, width 0.3s ease;
+.ceea-progress button {
+  flex: 1;
+  max-width: 5rem;
+  padding: 0.35rem 0 0;
+  border: 0;
+  background: transparent;
+  color: rgb(243 239 231 / 0.4);
+  text-align: left;
+  cursor: pointer;
 }
 
-.ceea-progress span.is-active {
-  width: 2.4rem;
+.ceea-progress-bar {
+  display: block;
+  height: 3px;
+  border-radius: 99px;
+  background: rgb(243 239 231 / 0.16);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ceea-progress-num {
+  display: block;
+  margin-top: 0.4rem;
+  font-family: ui-monospace, monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  transition: color 0.3s ease;
+}
+
+.ceea-progress button.is-active .ceea-progress-bar {
   background: #5eead4;
+  box-shadow: 0 0 12px rgb(94 234 212 / 0.45);
 }
 
-.ceea-runway {
-  height: 0;
-  pointer-events: none;
-}
-
-.ceea-reduced {
-  width: min(100% - 2.5rem, 40rem);
-  margin: 0 auto;
-  padding: 6rem 0 4rem;
-}
-
-.ceea-kicker {
-  margin: 0 0 0.75rem;
-  font-size: 0.72rem;
-  letter-spacing: 0.22em;
+.ceea-progress button.is-active .ceea-progress-num,
+.ceea-progress button:hover .ceea-progress-num {
   color: #5eead4;
 }
 
-.ceea-reduced h1 {
-  margin: 0 0 1rem;
-  font-family: var(--display);
-  font-size: clamp(1.8rem, 4vw, 2.6rem);
-  line-height: 1.15;
+/* Editorial flow + systems + outro */
+.ceea-flow-section,
+.ceea-systems-section {
+  padding: clamp(4.5rem, 9vw, 8rem) 0;
+  border-top: 1px solid rgb(180 205 215 / 0.1);
 }
 
-.ceea-reduced-body {
-  margin: 0 0 2rem;
-  color: rgb(243 239 231 / 0.72);
+.ceea-flow-section h2,
+.ceea-systems-section h2,
+.ceea-outro h2 {
+  max-width: 22ch;
+  margin: 0 0 1.25rem;
+  font-family: var(--display);
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.ceea-flow-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 3rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ceea-flow-card {
+  position: relative;
+  padding: 1.5rem;
+  border: 1px solid rgb(180 205 215 / 0.14);
+  border-radius: 16px;
+  background: rgb(255 255 255 / 0.02);
+}
+
+.ceea-flow-route {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.85rem;
+  font-size: 0.92rem;
+}
+
+.ceea-flow-route span { color: rgb(243 239 231 / 0.62); }
+.ceea-flow-route i { color: #5eead4; font-style: normal; }
+.ceea-flow-route strong { color: #9edbd4; font-weight: 600; }
+.ceea-flow-card p {
+  margin: 0;
+  color: rgb(243 239 231 / 0.74);
+  font-size: 0.95rem;
   line-height: 1.6;
 }
 
-.ceea-reduced-beats {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.ceea-systems-grid {
   display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.25rem;
+  margin-top: 3rem;
 }
 
-.ceea-reduced-beats li {
-  display: grid;
-  gap: 0.25rem;
-  padding-top: 1rem;
-  border-top: 1px solid rgb(243 239 231 / 0.12);
+.ceea-system-card {
+  padding: 1.75rem;
+  border: 1px solid rgb(180 205 215 / 0.14);
+  border-radius: 18px;
+  background: linear-gradient(160deg, rgb(24 33 49 / 0.55), rgb(15 22 36 / 0.25));
 }
 
-.ceea-reduced-beats strong {
+.ceea-system-card h3 {
+  margin: 0 0 0.85rem;
   font-family: var(--display);
-  font-size: 1.15rem;
+  font-size: 1.35rem;
 }
 
-.ceea-reduced-beats span:last-child {
-  color: rgb(243 239 231 / 0.65);
-  line-height: 1.5;
+.ceea-system-card p {
+  margin: 0 0 1.25rem;
+  color: rgb(243 239 231 / 0.72);
+  font-size: 0.95rem;
+  line-height: 1.6;
 }
+
+.ceea-system-card ul {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 1rem 0 0;
+  border-top: 1px solid rgb(180 205 215 / 0.1);
+  list-style: none;
+}
+
+.ceea-system-card li {
+  font-size: 0.86rem;
+  color: #9edbd4;
+}
+
+.ceea-outro {
+  padding: clamp(4.5rem, 9vw, 7.5rem) 0 3rem;
+  border-top: 1px solid rgb(180 205 215 / 0.1);
+  background: radial-gradient(ellipse 60% 70% at 50% 100%, rgb(30 58 95 / 0.35), transparent 70%);
+}
+
+.ceea-outro-inner > p {
+  max-width: 38rem;
+  margin: 0;
+  color: rgb(243 239 231 / 0.74);
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.ceea-outro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 2rem;
+}
+
+.ceea-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.8rem 1.35rem;
+  border: 1px solid rgb(180 205 215 / 0.2);
+  border-radius: 999px;
+  color: var(--fg);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.ceea-btn:hover { transform: translateY(-2px); border-color: rgb(94 234 212 / 0.5); }
+.ceea-btn--primary { background: #58b7b0; border-color: #58b7b0; color: #0c111b; }
+.ceea-btn--primary:hover { border-color: #7adcd3; }
 
 .ceea-credit {
-  margin-top: 2.5rem;
-  font-size: 0.85rem;
-  color: var(--accent);
-  letter-spacing: 0.04em;
+  margin: 3.5rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgb(180 205 215 / 0.1);
+  font-size: 0.8rem;
+  color: rgb(243 239 231 / 0.5);
 }
+
+/* Reduced-motion fallback */
+.ceea-intro--reduced { min-height: 0; padding-bottom: 2rem; }
+.ceea-static-beat {
+  width: min(100% - 2.5rem, 1200px);
+  margin: 0 auto;
+  padding: 3.5rem 0;
+  border-top: 1px solid rgb(180 205 215 / 0.1);
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.ceea-static-visual {
+  overflow: hidden;
+  padding: 1.5rem;
+  border: 1px solid rgb(180 205 215 / 0.12);
+  border-radius: 18px;
+  background: #0a0f18;
+}
+
+.ceea-static-mockup { zoom: 0.78; }
 
 @keyframes ceea-beat-in {
   from {
@@ -2977,17 +3243,53 @@ textarea {
   }
 }
 
-@media (max-width: 800px) {
-  .ceea-scroll-hint {
-    white-space: normal;
-    text-align: center;
-    max-width: 16rem;
-    top: 42%;
+@media (min-width: 1024px) {
+  .ceea-hud {
+    justify-content: center;
+    padding: 0 clamp(2rem, 5vw, 5.5rem);
+    background: linear-gradient(
+      to right,
+      rgb(12 17 27 / 0.94) 0%,
+      rgb(12 17 27 / 0.65) 30%,
+      transparent 55%
+    );
   }
 
-  .ceea-hud {
-    padding-bottom: 1.5rem;
+  .ceea-hud-main {
+    width: min(27rem, 36vw);
+    max-width: none;
+    margin: 0;
   }
+
+  .ceea-scroll-hint { top: 86%; left: 33%; }
+}
+
+@media (max-width: 1023px) {
+  .ceea-intro-steps { grid-template-columns: repeat(3, 1fr); }
+  .ceea-systems-grid { grid-template-columns: 1fr; }
+  .ceea-static-beat { grid-template-columns: 1fr; gap: 2rem; }
+}
+
+@media (max-width: 640px) {
+  .ceea-intro-steps { grid-template-columns: repeat(2, 1fr); }
+  .ceea-flow-grid { grid-template-columns: 1fr; }
+  .ceea-static-mockup { zoom: 0.48; }
+}
+
+@media (max-width: 800px) {
+  .ceea-scroll-hint { top: 15%; }
+  .ceea-hud { padding-bottom: 1.25rem; }
+  .ceea-step-count { margin-bottom: 0.35rem; }
+  .ceea-title { margin-bottom: 0.6rem; font-size: clamp(1.45rem, 6.2vw, 1.9rem); }
+  .ceea-body { font-size: 0.9rem; line-height: 1.55; }
+  .ceea-details { gap: 0.35rem; margin-top: 0.8rem; }
+  .ceea-details li { font-size: 0.8rem; }
+  .ceea-progress { margin-top: 1rem; }
+}
+
+@media (max-height: 700px) and (max-width: 800px) {
+  .ceea-details { display: none; }
+  .ceea-body { font-size: 0.88rem; line-height: 1.5; }
 }
 
 /* ——— CEEA homepage system chapter ——— */
@@ -5639,6 +5941,11 @@ textarea {
 .case-node-glyph { fill: none; stroke: var(--case-accent); stroke-width: 2; stroke-linecap: round; }
 .case-node-title { fill: var(--case-text); font-size: 25px; font-weight: 600; }
 .case-node-detail { fill: var(--case-muted); font-size: 17px; }
+.case-ecosystem-svg--stacked { display: none; }
+.case-ecosystem-svg--stacked .case-node-title { font-size: 34px; }
+.case-ecosystem-svg--stacked .case-node-detail { font-size: 25px; }
+.case-ecosystem-svg--stacked .case-core-label { font-size: 40px; }
+.case-ecosystem-svg--stacked .case-core-sub { font-size: 18px; }
 
 .case-journey-baseline { fill: none; stroke: rgb(88 183 176 / 0.12); stroke-width: 22; stroke-linecap: round; }
 .case-journey-path { stroke-width: 2.5; }
@@ -5837,6 +6144,16 @@ textarea {
 .project-case-scene--bug-process .project-case-scene-grid { grid-template-columns: minmax(18rem, 0.72fr) minmax(0, 1.28fr); }
 .project-case-scene--bug-process .case-figure { height: min(58svh, 38rem); min-height: 26rem; }
 
+@media (max-width: 1023px) {
+  .case-figure--ecosystem { height: auto; min-height: 0; }
+  .case-ecosystem-svg--wide { display: none; }
+  .case-ecosystem-svg--stacked {
+    display: block;
+    max-width: 520px;
+    margin-inline: auto;
+  }
+}
+
 @media (max-width: 1100px) {
   .project-case-intro { grid-template-columns: minmax(0, 1fr) minmax(17rem, 0.75fr); gap: 3rem; }
   .project-case-scene-grid,
@@ -5860,11 +6177,8 @@ textarea {
   .case-figure { height: auto; min-height: 0; margin-top: 2.5rem; }
   .case-figure .case-visual-svg { height: auto; }
   .case-figure--participant { height: 34rem; }
-  .case-node-title, .case-journey-label, .bug-process-label { font-size: 38px; }
+  .case-journey-label, .bug-process-label { font-size: 38px; }
   .case-admin-node-title { font-size: 42px; }
-  .case-node-detail { font-size: 31px; }
-  .case-core-label { font-size: 48px; }
-  .case-core-sub { font-size: 22px; }
   .case-journey-index, .case-admin-node-index, .bug-process-index { font-size: 26px; }
   .bug-report-title { font-size: 45px; }
   .bug-report-kicker, .bug-site-label { font-size: 25px; }
@@ -6144,6 +6458,67 @@ textarea {
 .mock-chat .is-bot { align-self: flex-start; max-width: 88%; background: rgb(88 183 176 / 0.1); color: #d5ece9; border-bottom-left-radius: 3px; }
 .mock-chat-input { display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; border: 1px solid rgb(255 255 255 / 0.1); border-radius: 8px; color: #7f8b9b; font-size: 10.5px; }
 .mock-chat-input b { color: #5eead4; }
+
+/* Micro-interactions inside the active 3D showcase card */
+.ceea-proj-card.is-active .mock-btn--accent {
+  animation: mock-btn-glow 2.2s ease-in-out infinite;
+}
+
+.ceea-proj-card.is-active .mock--automation li {
+  opacity: 0;
+  animation: mock-item-in 0.5s ease forwards;
+}
+.ceea-proj-card.is-active .mock--automation li:nth-child(2) { animation-delay: 0.3s; }
+.ceea-proj-card.is-active .mock--automation li:nth-child(3) { animation-delay: 0.6s; }
+
+.ceea-proj-card.is-active .mock-progress i {
+  animation: mock-bar-grow 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ceea-proj-card.is-active .mock-bars i {
+  transform-origin: bottom;
+  animation: mock-col-grow 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.ceea-proj-card.is-active .mock-bars i:nth-child(2n) { animation-delay: 0.08s; }
+.ceea-proj-card.is-active .mock-bars i:nth-child(3n) { animation-delay: 0.16s; }
+.ceea-proj-card.is-active .mock-bars i:nth-child(4n) { animation-delay: 0.24s; }
+
+.ceea-proj-card.is-active .mock-chat p {
+  opacity: 0;
+  animation: mock-item-in 0.55s ease forwards;
+}
+.ceea-proj-card.is-active .mock-chat p.is-bot { animation-delay: 0.45s; }
+
+@keyframes mock-btn-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(20 184 166 / 0.45); }
+  50% { box-shadow: 0 0 0 6px rgb(20 184 166 / 0); }
+}
+
+@keyframes mock-item-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes mock-bar-grow {
+  from { width: 0; }
+  to { width: 75%; }
+}
+
+@keyframes mock-col-grow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ceea-proj-card.is-active .mock-btn--accent,
+  .ceea-proj-card.is-active .mock--automation li,
+  .ceea-proj-card.is-active .mock-progress i,
+  .ceea-proj-card.is-active .mock-bars i,
+  .ceea-proj-card.is-active .mock-chat p {
+    animation: none;
+    opacity: 1;
+  }
+}
 
 /* ——— Email signature studio (noindex helper page) ——— */
 

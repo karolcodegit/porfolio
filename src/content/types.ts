@@ -52,12 +52,16 @@ export type Room = {
 };
 
 export type CeeaEcosystemBeat = {
-  id: string;
+  id: "public" | "automation" | "participant" | "certificate" | "admin" | "ai";
+  step: string;
   /** 0–1 scroll progress where this beat peaks. */
   at: number;
+  /** Scroll window [enter, exit] during which this stage owns the stage. */
+  window: [number, number];
   label: string;
   title: string;
   body: string;
+  details: string[];
 };
 
 export type CeeaEcosystemContent = {
@@ -70,7 +74,41 @@ export type CeeaEcosystemContent = {
   backToSite: string;
   langLabel: string;
   langAria: string;
+  intro: {
+    kicker: string;
+    title: string;
+    lead: string;
+  };
   scrollHint: string;
+  stageKicker: string;
+  flow: {
+    kicker: string;
+    title: string;
+    lead: string;
+    steps: Array<{
+      from: string;
+      to: string;
+      description: string;
+    }>;
+  };
+  systems: {
+    kicker: string;
+    title: string;
+    items: Array<{
+      name: string;
+      description: string;
+      features: string[];
+    }>;
+  };
+  outro: {
+    title: string;
+    body: string;
+    primaryLabel: string;
+    primaryHref: string;
+    secondaryLabel: string;
+    secondaryHref: string;
+    credit: string;
+  };
   reducedMotionTitle: string;
   reducedMotionBody: string;
   /** Screen-reader / text alternative for the 3D experience. */
